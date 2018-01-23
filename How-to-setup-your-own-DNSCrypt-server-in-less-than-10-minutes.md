@@ -20,9 +20,9 @@ I then chose "Docker" as an image, and made sure that "allocate a public IP" was
 
 ## Ensure that the system is up-to-date
 
-After a new instance of a base image spawned, it might not be a bad idea to update the system.
+After a new instance of a base image has been spawned, it might not be a bad idea to update the system.
 
-`apt update; apt dist-upgrade` confirmed that it was worth it.
+`apt update; apt dist-upgrade` confirmed that it was well worth it.
 
 ![3](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/3.jpg)
 
@@ -30,7 +30,7 @@ Looks like the Scaleway Docker image comes with a change to the default Docker c
 
 ![4](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/4.jpg)
 
-These changes look pretty legit, so I didn't want to overwrite them, and just chose "No, keep the file as it is".
+These changes look pretty legit, so I didn't want to overwrite them, and just chose "No, keep the file as is".
 
 ![5](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/5.jpg)
 
@@ -48,6 +48,7 @@ jedisct1/unbound-dnscrypt-server init -N example.com -E 51.15.38.62:443
 ![7](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/7.jpg)
 
 `51.15.38.62` is the external IP address of the server; the one I ssh'd to.
+
 `example.com` is the name of my forthcoming brand new shiny DNSCrypt server. That's a pretty bad name. Try to be more creative, and more unique.
 
 The command quickly downloads and configures the image.
@@ -76,7 +77,7 @@ docker update --restart=unless-stopped
 
 ## Done
 
-If you are using dnscrypt-proxy 2, add the stamp of your new server to the configuration file, and its name to the list of servers to use:
+If you are using dnscrypt-proxy 2, and you should, add the stamp of your new server to the configuration file, and its name to the list of servers to use:
 
 ```toml
 server_names = ['scaleway-ams']
