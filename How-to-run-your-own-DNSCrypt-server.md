@@ -64,3 +64,12 @@ Boom, the server is configured. Keep a copy of what the command just printed, su
 docker start dnscrypt-server
 ```
 
+Done. Your DNSCrypt server is up and running. It's doing caching, DNSSEC validation, it supports the latest version of the DNSCrypt protocol, it monitors itself.
+
+If you want to make it start automatically after the server reboots, just type:
+
+```sh
+docker update --restart=unless-stopped
+```
+
+![10](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/10.jpg)
