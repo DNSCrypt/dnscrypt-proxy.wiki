@@ -2,7 +2,7 @@ The easiest way to run your own server is probably to use the [unbound-dnscrypt-
 
 Here is how to get from zero to a full working server in less than 10 minutes.
 
-The following procedure was made on a [Scaleway](https://www.scaleway.com/) server, but they can be easily adapted to other cloud providers.
+The following procedure was made on a [Scaleway](https://www.scaleway.com/) server, but this can be easily adapted to other cloud providers.
 
 ## Get a VPS or a cheap bare-metal server
 
