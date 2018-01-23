@@ -73,3 +73,15 @@ docker update --restart=unless-stopped
 ```
 
 ![10](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/10.jpg)
+
+## Done
+
+If you are using dnscrypt-proxy 2, add the stamp of your new server to the configuration file, and its name to the list of servers to use:
+
+```toml
+server_names = ['scaleway-ams']
+
+[servers]
+  [servers.'scaleway-ams']
+  stamp = 'sdns://AQECAAAAAAAADzUxLjE1LjM4LjYyOjQ0MyAoYoU8wLCvBo9-4ZoJZg_zGYPC0uWTQl9fdRTDpgn7xsyLmRuc2NyeXB0LWNlcnQuZXhhbXBsZS5jb20'
+```
