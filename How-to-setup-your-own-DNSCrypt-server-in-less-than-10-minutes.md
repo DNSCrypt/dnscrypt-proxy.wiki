@@ -57,13 +57,13 @@ The command quickly downloads and configures the image.
 
 Boom, the server is configured. Keep a copy of what the command just printed, such as the stamp. This is what you will need to give to clients so they can connect.
 
-![9](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/9.jpg)
-
 ## Start the server
 
 ```sh
 docker start dnscrypt-server
 ```
+
+![9](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/9.jpg)
 
 Done. Your DNSCrypt server is up and running. It's doing caching, DNSSEC validation, it supports the latest version of the DNSCrypt protocol, it monitors itself.
 
