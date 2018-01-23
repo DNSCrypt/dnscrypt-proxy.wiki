@@ -17,3 +17,50 @@ I then chose "Docker" as an image, and made sure that "allocate a public IP" was
 1 minute later, the host was up and running, my public IP was allocated, and I could ssh to it right away.
 
 ![2](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/2.jpg)
+
+## Ensure that the system is up-to-date
+
+After a new instance of a base image spawned, it might not be a bad idea to update the system.
+
+`apt update; apt dist-upgrade` confirmed that it was worth it.
+
+![3](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/3.jpg)
+
+Looks like the Scaleway Docker image comes with a change to the default Docker configuration, so `apt` asked whether that change should be kept.
+
+![4](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/4.jpg)
+
+These changes look pretty legit, so I didn't want to overwrite them, and just chose "No, keep the file as it is".
+
+![5](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/5.jpg)
+
+At that point, you can use `apt autoremove` to remove unneeded packages if you like. Then, reboot the system. Not strictly necessary, but since nothing's running on the server yet, now is a good time to check that it can still boot perfectly.
+
+![6](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/6.jpg)
+
+## Install the DNSCrypt server
+
+```sh
+docker run --name=dnscrypt-server -p 443:443/udp -p 443:443/tcp --net=host \
+jedisct1/unbound-dnscrypt-server init -N example.com -E 51.15.38.62:443
+```
+
+![7](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/7.jpg)
+
+`51.15.38.62` is the external IP address of the server; the one I ssh'd to.
+`example.com` is the name of my forthcoming brand new shiny DNSCrypt server. That's a pretty bad name. Try to be more creative, and more unique.
+
+The commands quickly downloads and configures the image.
+
+![8](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/8.jpg)
+
+Boom, the server is configured. Keep a copy of what the command just printed, such as the stamp. This is what you will need to give to clients so they can connect.
+
+![9](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/9.jpg)
+
+## Start the server
+
+```sh
+docker start dnscrypt-server
+```
+
