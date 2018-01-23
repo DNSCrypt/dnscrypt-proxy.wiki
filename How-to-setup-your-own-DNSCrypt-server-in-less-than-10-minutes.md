@@ -85,3 +85,5 @@ server_names = ['scaleway-ams']
   [servers.'scaleway-ams']
   stamp = 'sdns://AQECAAAAAAAADzUxLjE1LjM4LjYyOjQ0MyAoYoU8wLCvBo9-4ZoJZg_zGYPC0uWTQl9fdRTDpgn7xsyLmRuc2NyeXB0LWNlcnQuZXhhbXBsZS5jb20'
 ```
+
+Enjoy your new server, and share it with the world!
