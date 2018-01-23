@@ -87,3 +87,5 @@ server_names = ['scaleway-ams']
 ```
 
 Enjoy your new server, and share it with the world!
+
+![11](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/11.jpg)
