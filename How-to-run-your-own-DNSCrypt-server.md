@@ -12,3 +12,8 @@ I chose a Scaleway VC1S. For Eur 2.99 (~ $3.67) a month, this gets you unlimited
 
 ![1](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/1.jpg)
 
+I then chose "Docker" as an image, and made sure that "allocate a public IP" was checked.
+
+1 minute later, the host was up and running, my public IP was allocated, and I could ssh to it right away.
+
+![2](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/2.jpg)
