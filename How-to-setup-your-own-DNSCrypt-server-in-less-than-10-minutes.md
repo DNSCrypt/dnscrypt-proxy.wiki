@@ -50,7 +50,7 @@ jedisct1/unbound-dnscrypt-server init -N example.com -E 51.15.38.62:443
 `51.15.38.62` is the external IP address of the server; the one I ssh'd to.
 `example.com` is the name of my forthcoming brand new shiny DNSCrypt server. That's a pretty bad name. Try to be more creative, and more unique.
 
-The commands quickly downloads and configures the image.
+The command quickly downloads and configures the image.
 
 ![8](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/8.jpg)
 
