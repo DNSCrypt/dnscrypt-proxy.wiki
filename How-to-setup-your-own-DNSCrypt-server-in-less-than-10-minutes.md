@@ -49,7 +49,7 @@ jedisct1/unbound-dnscrypt-server init -N example.com -E 51.15.38.62:443
 
 `51.15.38.62` is the external IP address of the server; the one I ssh'd to.
 
-`example.com` is the name of my forthcoming brand new shiny DNSCrypt server. That's a pretty bad name. Try to be more creative, and more unique.
+`example.com` is the name of my forthcoming brand new shiny DNSCrypt server. That's a pretty bad name. Try to be more creative, and more unique. It doesn't have to be an existing domain name.
 
 The command quickly downloads and configures the image.
 
@@ -86,6 +86,8 @@ server_names = ['scaleway-ams']
   [servers.'scaleway-ams']
   stamp = 'sdns://AQECAAAAAAAADzUxLjE1LjM4LjYyOjQ0MyAoYoU8wLCvBo9-4ZoJZg_zGYPC0uWTQl9fdRTDpgn7xsyLmRuc2NyeXB0LWNlcnQuZXhhbXBsZS5jb20'
 ```
+
+Note that the name can be different from the one used in the certificate (the `-N` parameter used when setting up the service). That name is just for people to be able to refer to a specific server. A certificate, on the other hand, can be reused on multiple servers.
 
 Enjoy your new server, and share it with the world!
 
