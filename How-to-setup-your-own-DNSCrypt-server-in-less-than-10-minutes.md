@@ -45,6 +45,8 @@ docker run --name=dnscrypt-server -p 443:443/udp -p 443:443/tcp --net=host \
 jedisct1/dnscrypt-server init -N example.com -E 51.15.38.62:443
 ```
 
+Note: `unbound-dnscrypt-server` was renamed `dnscrypt-server`. This screenshot needs an update. Use the command above.
+
 ![7](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/7.jpg)
 
 `51.15.38.62` is the external IP address of the server; the one I ssh'd to.
