@@ -1,4 +1,4 @@
-The easiest way to run your own server is probably to use the [unbound-dnscrypt-server docker image](https://github.com/jedisct1/dnscrypt-server-docker).
+The easiest way to run your own server is probably to use the [jedisct1/dnscrypt-server docker image](https://github.com/jedisct1/dnscrypt-server-docker).
 
 Here is how to get from zero to a full working server in less than 10 minutes.
 
@@ -42,7 +42,7 @@ At that point, you can use `apt autoremove` to remove unneeded packages if you l
 
 ```sh
 docker run --name=dnscrypt-server -p 443:443/udp -p 443:443/tcp --net=host \
-jedisct1/unbound-dnscrypt-server init -N example.com -E 51.15.38.62:443
+jedisct1/dnscrypt-server init -N example.com -E 51.15.38.62:443
 ```
 
 ![7](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/7.jpg)
