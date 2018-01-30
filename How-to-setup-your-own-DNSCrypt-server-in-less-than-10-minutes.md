@@ -94,3 +94,21 @@ Note that the name can be different from the one used in the certificate (the `-
 Enjoy your new server, and share it with the world!
 
 ![11](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/11.jpg)
+
+## Backuping important data
+
+The only thing you may want to backup is the content of the `/opt/dnscrypt-wrapper/etc/keys` folder, located in the container. This folder contains the secret keys for your DNSCrypt service. These files are all you need to update the image or reinstall the container from scratch. These can also be mounted as a volume.
+
+```sh
+docker cp dnscrypt-server:/opt/dnscrypt-wrapper/etc/keys /tmp/keys
+```
+
+This makes a copy of the containers' `key` directory into a local directory. Maybe use a safer directory than `/tmp`. Keep that copy encrypted in the safest physical location you can think about.
+
+After having upgraded or reinstalled the image, just copy the keys back:
+
+```sh
+docker cp /tmp/keys dnscrypt-server:/opt/dnscrypt-wrapper/etc/keys
+```
+
+And restart the container.
