@@ -34,3 +34,10 @@
 | Systemd support                                             | Yes, but don't complain about it                                             | Yes, but don't complain about it either                                                                       |
 | Stamps, as a simple way to provide server parameters        | No                                                                           | Yes                                                                                                           |
 | Supported protocols                                         | DNSCrypt v1, DNSCrypt v2                                                     | DNSCrypt v1, DNSCrypt v2, DNS-over-HTTP/2                                                                     |
+
+## Planned features
+
+* Offline responses
+* Local DNSSEC validation
+* Support for the V1 plugin API
+* Real documentation
