@@ -44,7 +44,7 @@ Format:
 `addr` is the IP address of the server. It can be an empty string, or just a port number.
 In that case, the host name will be resolved to an IP address using another resolver.
 
-`vlen(x)` is equal to `len(x)` if `x` is the last element of a set, and `0x80 | len(x)` there are more elements in the set.
+`vlen(x)` is equal to `len(x)` if `x` is the last element of a set, and `0x80 | len(x)` if there are more elements in the set.
 
 `hash0` is the SHA256 digest of one of the TBS certificate found in the validation chain,
 typically the certificate used to sign the resolver's certificate.
