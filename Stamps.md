@@ -51,6 +51,6 @@ typically the certificate used to sign the resolver's certificate.
 
 Multiple hashes will be encoded as `vlen(hash0) || hash0 || ... || vlen(hashN) || hashN`, which is equivalent to `(0x80 | len(hash0)) || hash0 || ... || len(hashN) || hashN`.
 
-`hostname` is the server host name.
+`hostname` is the server host name which will also be used as a SNI name.
 
 `path` is the absolute URI path, such as `/.well-known/dns-query`.
