@@ -14,7 +14,9 @@ The 5$ variant is quite sufficient
 
 ![](https://raw.githubusercontent.com/bitbeans/docs/master/img/vultr.com/step3.PNG)
 
-**Add the following startscript (type Boot):** [dnscrypt_install.sh](https://gist.githubusercontent.com/bitbeans/89c0b430f48a35cd39164aaa07fc15f2/raw/9fa59875891fc3b5830f6aa4dab9bc7f692c7df8/dnscrypt_install.sh)
+**Add the following startscript (type Boot):** [dnscrypt_install.sh](https://gist.githubusercontent.com/bitbeans/89c0b430f48a35cd39164aaa07fc15f2/raw/17040e10d7d422c2a8f7e43156af83bb80d5c384/dnscrypt_install.sh)
+
+![](https://raw.githubusercontent.com/bitbeans/docs/master/img/vultr.com/script.PNG)
 
 ![](https://raw.githubusercontent.com/bitbeans/docs/master/img/vultr.com/step4.PNG)
 
@@ -35,4 +37,12 @@ You can find your stamp (and all other keys) here: `cat /root/keys/provider-info
 
 ![](https://raw.githubusercontent.com/bitbeans/docs/master/img/vultr.com/final2.PNG)
 
+
+Firewall rules can be found here: `/etc/sysconfig/iptables`
+
+Reload firewall: `systemctl reload iptables`
+
+To disable the firewall completely: `yum remove -y firewalld`
+
 enjoy :)
+
