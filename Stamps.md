@@ -5,7 +5,8 @@ Think about stamps as QR code, but for DNS.
 
 Format:
 ```
-base64url(0x01 || props || len(addr) || addr || len(pk) || pk || len(providerName) || providerName)
+base64url(0x01 || props || len(addr) || addr || len(pk) ||
+          pk || len(providerName) || providerName)
 ```
 
 `props` is a small-endian 64 bit value that represents informal properties about the resolver. It is a logical `OR` combination of the following values:
