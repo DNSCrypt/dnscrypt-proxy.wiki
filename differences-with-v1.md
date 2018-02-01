@@ -37,7 +37,7 @@
 
 ## In-progress
 
-Time-based access control
+* Time-based access control
 
 ## Planned features
 
