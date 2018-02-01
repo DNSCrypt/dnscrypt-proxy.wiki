@@ -34,10 +34,7 @@
 | Systemd support                                             | Yes, but don't complain about it                                             | Yes, but don't complain about it either                                                                       |
 | Stamps, as a simple way to provide server parameters        | No                                                                           | Yes                                                                                                           |
 | Supported protocols                                         | DNSCrypt v1, DNSCrypt v2                                                     | DNSCrypt v1, DNSCrypt v2, DNS-over-HTTP/2                                                                     |
-
-## In-progress
-
-* Time-based access control
+| Time-based access control                                   | No                                                          | Yes, per domain, with multiple weekly schedules                                                               |
 
 ## Planned features
 
