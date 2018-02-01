@@ -35,6 +35,10 @@
 | Stamps, as a simple way to provide server parameters        | No                                                                           | Yes                                                                                                           |
 | Supported protocols                                         | DNSCrypt v1, DNSCrypt v2                                                     | DNSCrypt v1, DNSCrypt v2, DNS-over-HTTP/2                                                                     |
 
+## In-progress
+
+Time-based access control
+
 ## Planned features
 
 * Offline responses
