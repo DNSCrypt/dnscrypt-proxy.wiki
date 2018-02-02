@@ -3,9 +3,9 @@ Think about stamps as QR code, but for DNS.
 
 ## Online DNS stamp calculator
 
-Stamps can be quickly viewed/modified/created using this [https://github.com/jedisct1/vue-dnsstamp](web component).
+Stamps can be quickly viewed/modified/created using this [VueJS component](https://github.com/jedisct1/vue-dnsstamp).
 
-An online version is accessible here: [https://stamps.dnscrypt.info](https://stamps.dnscrypt.info)
+An online demo is accessible here: [https://stamps.dnscrypt.info](https://stamps.dnscrypt.info)
 
 ## DNSCrypt stamps
 
