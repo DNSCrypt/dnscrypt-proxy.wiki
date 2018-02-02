@@ -1,6 +1,12 @@
 Server stamps encode all the parameters required to connect to a secure DNS server as a single string.
 Think about stamps as QR code, but for DNS.
 
+## Online DNS stamp calculator
+
+Stamps can be quickly viewed/modified/created using this [https://github.com/jedisct1/vue-dnsstamp](web component).
+
+An online version is accessible here: [https://stamps.dnscrypt.info](https://stamps.dnscrypt.info)
+
 ## DNSCrypt stamps
 
 Format:
