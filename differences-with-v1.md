@@ -35,7 +35,7 @@
 | Stamps, as a simple way to provide server parameters        | No                                                                           | Yes                                                                                                           |
 | Supported protocols                                         | DNSCrypt v1, DNSCrypt v2                                                     | DNSCrypt v1, DNSCrypt v2, DNS-over-HTTP/2                                                                     |
 | Time-based access control                                   | No                                                          | Yes, per domain, with multiple weekly schedules                                                               |
-| Cloaking (like a HOSTS file on steroids)                    | No                                                                                    | Yes, can also return IPs from other names & flatten CNAME records                                             |
+| Cloaking (like a HOSTS file for the network)                | No                                                                                    | Yes, can also return IPs from other names & flatten CNAME records                                             |
 
 ## Planned features
 
