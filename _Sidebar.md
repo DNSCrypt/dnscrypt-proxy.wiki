@@ -1,7 +1,7 @@
 * [Home](home)
 * [Installation](installation)
 * [Server sources](DNS-server-sources)
-* [Public blacklists](blacklists)
+* [Public blacklists](public-blacklists)
 * Run your own DNSCrypt server
   - [On Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Vultr](DNSCrypt-server-with-vultr.com)
