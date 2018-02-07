@@ -27,7 +27,30 @@ This setup procedure is compatible with Windows, Linux (systemd, Upstart, SysV),
 
 Other commands include `stop`, `restart` (useful after a configuration change) and `uninstall`.
 
-## Running it as a non-root user on Linux
+### Installing dnscrypt-proxy on Arch linux as a system service
+
+Arch Linux has a package for v2 in its AUR repository:
+
+1. Install it with : 
+```
+yaourt -S dnscrypt-proxy-go
+```
+2. Activate & Start the service:
+```
+systemctl enable dnscrypt-proxy.service
+systemctl start dnscrypt-proxy.service
+```
+3. Check succesfull service start:
+```
+systemctl status dnscrypt-proxy.service
+```
+And look for the Log Line 
+```
+dnscrypt-proxy is ready - live servers:
+```
+dnscrypt-proxy is now listening on 127.0.0.1:53
+
+## Running it as a non-root user on Linux (manual installation)
 
 The following command adds the required attributes to the dnscrypt-proxy file so that it can run as a non-root user:
 
