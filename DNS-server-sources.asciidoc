@@ -29,5 +29,6 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 Country-specific feeds, maintained by @mastad0n
 
-https://mastad0n.github.io/
+URLs are available on that page: https://mastad0n.github.io/
+
 minisign key: `RWQ2ITcpSLrSUZKNN1WkheeG7A6vVkBSPbAUKQrTismFrpTjBuFELeZb`
