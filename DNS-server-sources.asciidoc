@@ -16,6 +16,7 @@ Use in coordination with cloaking rules in order to also sanitize search results
 Maintained by Frank Denis.
 
 URL: https://download.dnscrypt.info/dnscrypt-resolvers/v2/parental-control.md
+
 minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 ## Public resolvers
@@ -23,6 +24,7 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 A mixed set of public resolvers. Maintained by Frank Denis.
 
 URL: https://download.dnscrypt.info/dnscrypt-resolvers/v2/public-resolvers.md
+
 minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 ## Public resolvers sorted by country
