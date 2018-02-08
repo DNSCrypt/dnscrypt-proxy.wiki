@@ -50,6 +50,10 @@ dnscrypt-proxy is ready - live servers:
 ```
 dnscrypt-proxy is now listening on 127.0.0.1:53
 
+## Installation on pi-hole
+
+Pi-hole has a documentation page on how to set up dnscrypt-proxy 2: https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0
+
 ## Running it as a non-root user on Linux (manual installation)
 
 The following command adds the required attributes to the dnscrypt-proxy file so that it can run as a non-root user:
