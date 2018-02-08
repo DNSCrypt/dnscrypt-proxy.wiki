@@ -7,6 +7,7 @@ Here are some public feeds of DNS servers lists.
 DNSCrypt-enabled OpenNIC servers. List maintained by Frank Denis.
 
 URL: https://download.dnscrypt.info/dnscrypt-resolvers/v2/opennic.md
+
 minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 ## Parental control servers
