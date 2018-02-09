@@ -1,4 +1,5 @@
 * [Home](home)
+* [Building](building)
 * [Installation](installation)
 * [Server sources](DNS-server-sources)
 * [Public blacklists](public-blacklists)
