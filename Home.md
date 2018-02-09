@@ -12,5 +12,6 @@ Here is the list of people who contributed to this documentation so far:
 
 - Christian Hermann (@bitbeans)
 - Frank Denis (@jedisct1)
+- @Sporif
 
 Did you contribute? Feel free to add your name to the list above!
