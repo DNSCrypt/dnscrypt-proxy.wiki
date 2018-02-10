@@ -37,7 +37,7 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 Country-specific feeds
 
-List maintained by [mastad0n](https://github.com/mastad0n)
+List maintained by https://github.com/mastad0n[mastad0n]
 
 List of URLs are available here: https://mastad0n.github.io/
 
