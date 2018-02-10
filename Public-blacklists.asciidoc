@@ -1,4 +1,4 @@
-# Public blacklists and other presets for dnscrypt-proxy
+# Public blacklists and other presets for DNSCrypt-Proxy
 
 ## dnscrypt-proxy-config
 
@@ -6,7 +6,7 @@ https://github.com/CNMan/dnscrypt-proxy-config
 
 An extensive and constantly updated set of blacklists, forwarding and cloaking rules for Chinese users.
 
-Maintained by @CNMan.
+Maintained by https://github.com/CNMan)[CNMan].
 
 ## mybase
 
@@ -14,4 +14,12 @@ https://download.dnscrypt.info/blacklists/domains/
 
 A domain-based blacklist made by aggregating multiple public feeds. Blocks trackers, ads and malware.
 
-Updated daily. Maintained by Frank Denis.
+Updated daily and maintained by Frank Denis.
+
+## DNSCrypt-Proxyv2 Blacklist Filter
+
+https://github.com/CHEF-KOCH/dnscrypt-proxy-blacklist-filter
+
+A regexp blacklist filter and IP filter list for dnscrypt-proxyv2.
+
+Updated monthly and maintained by https://github.com/CHEF-KOCH[CHEF-KOCH].
