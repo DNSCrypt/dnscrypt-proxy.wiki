@@ -101,4 +101,4 @@ The binary should be inside `/home/<USERNAME>/dnscrypt-proxy-src/linux-amd64`
 
 The binary should be inside `/data/data/com.termux/files/home/dnscrypt-proxy-src/android-arm64`
 
-You will need root to access it directly (or even use dnscrypt-proxy). Otherwise you can try copying it to [internal storage](https://termux.com/storage.html). 
+You will need root to access it directly (or even use dnscrypt-proxy). Otherwise, you can try copying it to [internal storage](https://termux.com/storage.html). 
