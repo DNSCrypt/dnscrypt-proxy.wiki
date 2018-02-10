@@ -1,17 +1,20 @@
-# ![dnscrypt-proxy 2](https://raw.github.com/jedisct1/dnscrypt-proxy/master/logo.png?2)
+<p align="center">
+  <img src="https://raw.github.com/jedisct1/dnscrypt-proxy/master/logo.png?2">
+</p>
 
 ## [Download dnscrypt-proxy 2 here](https://github.com/jedisct1/dnscrypt-proxy/releases)
 
 ---
 
-This documentation is a wiki.
+This page is the official wiki and a documentation. 
 
 Anybody can update its content and add new pages to make it great and useful.
 
 Here is the list of people who contributed to this documentation so far:
 
-- Christian Hermann (@bitbeans)
-- Frank Denis (@jedisct1)
-- @Sporif
+- [Christian Hermann](https://github.com/bitbeans) (@bitbeans)
+- [Frank Denis](https://github.com/jedisct1) (@jedisct1)
+- [@Sporif](https://github.com/Sporif)
+- [CHEF-KOCH](https://github.com/CHEF-KOCH)
 
 Did you contribute? Feel free to add your name to the list above!
