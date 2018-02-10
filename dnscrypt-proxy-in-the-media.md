@@ -1,0 +1,13 @@
+### This page is designed to list some media reviews and guides which is directly related to the DNSCrypt-Proxy project. 
+
+* [ArchWiki DNSCrypt](https://wiki.archlinux.org/index.php/DNSCrypt)
+* [DNSCrypt Project Overview on Wikipedia](https://en.wikipedia.org/wiki/DNSCrypt)
+* [CK's Blog - DNSCrypt Setup Guides and project status overview](https://chefkochblog.wordpress.com/?s=dnscrypt)
+* [DNSCRYPT FÜR MEHR SICHERHEIT UND PRIVATSPHÄRE](https://itsecblog.de/dnscrypt-mehr-sicherheit-und-privatsphaere/)
+* [DNSCRypt-Proxyv2 /r/netsec via reddit](https://www.reddit.com/r/netsec/comments/7terks/dnscryptproxy_2/)
+
+
+Todo:
+1. Sort the list per Linux, Windows, (date?)
+2. Better look/view, maybe table?!
+3. Better link reference to get pingback to this GitHub
