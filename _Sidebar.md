@@ -9,3 +9,4 @@
 * [Differences with dnscrypt-proxy v1](https://github.com/jedisct1/dnscrypt-proxy/wiki/Differences-to-v1)
 * [Stamps specification](stamps)
 * [Public Blacklists and other configuration files](https://github.com/jedisct1/dnscrypt-proxy/wiki/Public-blacklists)
+* [DNSCrypt-Proxy in the media](dnscrypt-proxy-in-the-media)
