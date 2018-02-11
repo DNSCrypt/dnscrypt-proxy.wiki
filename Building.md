@@ -1,5 +1,11 @@
 ## How to build dnscrypt-proxy
 
+### Limitations:
+
+Building on a non-Android OS: You cannot build the android version without following this [guide](https://github.com/jedisct1/dnscrypt-proxy/wiki/Building-the-Android-version-on-non-Android-OS) first.
+
+Building on Android: You cannot build for an android/arch different to your device's, nor can you build for Linux/any arch. Windows with any arch seems to work however.
+
 ### 1. Build tools and starting up
 
 **Windows**: Install [git](https://gitforwindows.org/) and [go](https://golang.org/dl/). Or use [chocolatey](https://chocolatey.org):
