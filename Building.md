@@ -18,21 +18,21 @@ Now open a Powershell window (Win+X > Windows Powershell).
 pkg install git golang
 ```
 
-### 2. Create your working directory.
+### 2. Create your working directory
 
 ```
 mkdir dnscrypt-proxy-src
 cd dnscrypt-proxy-src
 ```
 
-###  3. Clone this repo:
+###  3. Clone this repo
 
 Must be cloned into a folder called src.
 ```
 git clone https://github.com/jedisct1/dnscrypt-proxy src
 ```
 
-### 4. Set environment variables:
+### 4. Set environment variables
 `GOOS` and `GOARCH` don't need to be set if you're only building for your current OS install, they're already set to the right values (see `go env  GOOS GOARCH`). Otherwise, possible values can be found [here](https://github.com/golang/go/blob/master/src/go/build/syslist.go).
 ```
 # Windows
