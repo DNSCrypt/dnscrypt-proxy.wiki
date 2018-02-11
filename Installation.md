@@ -52,6 +52,47 @@ dnscrypt-proxy is ready - live servers:
 ```
 dnscrypt-proxy is now listening on 127.0.0.1:53
 
+### Installing dnscrypt-proxy on Gentoo Linux as a system service
+
+Gentoo Linux has a package for v2 in its main repository:
+
+1. Install it with : 
+```
+emerge dnscrypt-proxy -av
+```
+2. Activate & Start the service:
+
+    * With OpenRC
+
+    ```
+    rc-update add dnscrypt-proxy default
+    rc-service dnscrypt-proxy start
+    ```
+    * With systemd
+    ```
+    sed -i 's|\['\''127\.0\.0\.1:53'\'', '\''\[::1\]:53'\''\]|\[\]|g' /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+    systemctl enable dnscrypt-proxy.service --now
+
+    ```
+3. Check succesfull service start:
+
+    * With OpenRC
+
+    ```
+    rc-service dnscrypt-proxy status
+     * status: started
+    ```
+    * With systemd
+    ```
+    systemctl status dnscrypt-proxy.service
+    ```
+4. Adjust your /etc/resolv.conf to query dnscrypt-proxy
+
+```
+nameserver 127.0.0.1
+```
+
+
 ## Installation on pi-hole
 
 Pi-hole has a documentation page on how to set up dnscrypt-proxy 2: https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0
