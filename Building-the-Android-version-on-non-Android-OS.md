@@ -4,21 +4,23 @@ First download and extract the [Android NDK r15c](https://github.com/android-ndk
 
 Now create the standalone toolchain. You'll need to install python if you don't have it already.
 ```
-# Set directories for extracted ndk and standalone toolchain
+# Set paths for the extracted ndk and standalone toolchain install
 
 # Windows (PowerShell)
 $NDK_TOOLS="android-ndk-r15c"
 $INSTALL_DIR="ndk-standalone-r15c"
+$MAKE_TOOLCHAIN="$NDK_TOOLS/build/tools/make_standalone_toolchain.py"
 
 # Linux
 NDK_TOOLS=android-ndk-r15c
 INSTALL_DIR=ndk-standalone-r15c
+MAKE_TOOLCHAIN=$NDK_TOOLS/build/tools/make_standalone_toolchain.py
 
 # Create standalone toolchain, omitting any archs you don't need.
-python $NDK_TOOLS/build/tools/make_standalone_toolchain.py --arch arm64 --install-dir $INSTALL_DIR/arm64
-python $NDK_TOOLS/build/tools/make_standalone_toolchain.py --arch arm --install-dir $INSTALL_DIR/arm
-python $NDK_TOOLS/build/tools/make_standalone_toolchain.py --arch x86_64 --install-dir $INSTALL_DIR/x86_64
-python $NDK_TOOLS/build/tools/make_standalone_toolchain.py --arch x86 --install-dir $INSTALL_DIR/x86
+python $MAKE_TOOLCHAIN --arch arm64  --install-dir $INSTALL_DIR/arm64
+python $MAKE_TOOLCHAIN --arch arm    --install-dir $INSTALL_DIR/arm
+python $MAKE_TOOLCHAIN --arch x86_64 --install-dir $INSTALL_DIR/x86_64
+python $MAKE_TOOLCHAIN --arch x86    --install-dir $INSTALL_DIR/x86
 ```
 
 **The next steps should be done during step 4 of the main guide, they are extra environment variables that need to be set**.
