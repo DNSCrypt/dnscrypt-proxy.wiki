@@ -1,5 +1,6 @@
 * [Home](home)
 * [Building](building)
+  - [Building the Android version on non Android OS](Building-the-Android-version-on-non-Android-OS)
 * [Installation](installation)
 * [Server sources](DNS-server-sources)
 * [Public blacklists](public-blacklists)
