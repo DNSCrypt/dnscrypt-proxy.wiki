@@ -25,7 +25,7 @@ python $MAKE_TOOLCHAIN --arch x86    --install-dir $INSTALL_DIR/x86
 
 **The next steps should be done during step 4 of the main guide, they are extra environment variables that need to be set**.
 
-Add the standalone NDK executables to path. Again, omit any archs you don't need. `NDK_STANDALONE` should be the full path.
+Add the standalone NDK executables to path. Again, omit any archs you don't need. `NDK_STANDALONE` should be the full path to `INSTALL_DIR` from the previous step.
 ```
 # Windows (PowerShell)
 $NDK_STANDALONE=
