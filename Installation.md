@@ -27,6 +27,8 @@ This setup procedure is compatible with Windows, Linux (systemd, Upstart, SysV),
 
 Other commands include `stop`, `restart` (useful after a configuration change) and `uninstall`.
 
+Note that on Linux, kernel 2.6.23 or later is required.
+
 ### Installing dnscrypt-proxy on Arch Linux as a system service
 
 Arch Linux has a package for v2 in its AUR repository:
