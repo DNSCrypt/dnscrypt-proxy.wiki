@@ -11,3 +11,4 @@
 * [Stamps specification](stamps)
 * [Public Blacklists and other configuration files](https://github.com/jedisct1/dnscrypt-proxy/wiki/Public-blacklists)
 * [DNSCrypt-Proxy in the media](dnscrypt-proxy-in-the-media)
+* [Planned Features](planned-features)
