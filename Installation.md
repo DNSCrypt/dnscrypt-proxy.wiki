@@ -19,6 +19,8 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 
 With administrator privileges, type `dnscrypt-proxy -service install` to register dnscrypt-proxy as a system service, and `dnscrypt-proxy -service start` to start it.
 
+If the file is in the current directory and not where other executable files are, use `./dnscrypt-proxy` instead of just `dnscrypt-proxy`.
+
 On Windows, this is not even required: you can just double-click on `server-install.bat` to install the service.
 
 Done. It will automatically start at boot.
