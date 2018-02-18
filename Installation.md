@@ -108,11 +108,11 @@ sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
 ```
 
 
-### Installing dnscrypt-proxy on MacOS as a system service
+## Installing dnscrypt-proxy on MacOS as a system service
 ```
 Download the dnscrypt-proxy-macos-2.x.x.tar.gz
 ```
-1. Unzip the tar.gz move the the location you would like to put it in. You can also rename the folder.
+1. Unzip the tar.gz move it to a location you would like to put it in. You can also rename the folder.
 ```
 Example:  Put it in the library directory and rename the folder to "Dnscrypt". 
 It will look like this for the Terminal "/User/YourUserName/Library/Dnscrypt"
