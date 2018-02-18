@@ -7,6 +7,7 @@
 * [Run your own DNSCrypt server](https://github.com/jedisct1/dnscrypt-proxy/wiki/How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes) in under 10 minutes
   - [On Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Vultr](DNSCrypt-server-with-vultr.com)
+  - [Manually updating your DNSCrypt server](Manually-updating-your-DNSCrypt-server)
 * [Differences with dnscrypt-proxy v1](https://github.com/jedisct1/dnscrypt-proxy/wiki/Differences-to-v1)
 * [Stamps specification](stamps)
 * [Public Blacklists and other configuration files](https://github.com/jedisct1/dnscrypt-proxy/wiki/Public-blacklists)
