@@ -128,7 +128,7 @@ sudo /User/YourUserName/Dnscrypt/Dnscrypt/dnscrypt-proxy -service start
 3. Now open Network Preferences and change the DNS server under Advanced and DNS tab.
 
 ```
-Change it to 127.0.0.1
+Change it to 127.0.0.1 or ::1
 ```
 
 
