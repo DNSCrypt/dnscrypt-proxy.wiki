@@ -31,7 +31,7 @@ Other commands include `stop`, `restart` (useful after a configuration change) a
 
 Note that on Linux, kernel 2.6.23 or later is required.
 
-### Installing dnscrypt-proxy on Arch Linux as a system service
+## Installing dnscrypt-proxy on Arch Linux as a system service
 
 Arch Linux has a package for v2 in its AUR repository:
 
@@ -54,7 +54,7 @@ dnscrypt-proxy is ready - live servers:
 ```
 dnscrypt-proxy is now listening on 127.0.0.1:53
 
-### Installing dnscrypt-proxy on Gentoo Linux as a system service
+## Installing dnscrypt-proxy on Gentoo Linux as a system service
 
 Gentoo Linux has a package for v2 in its main repository:
 
@@ -114,7 +114,7 @@ Download the dnscrypt-proxy-macos-2.x.x.tar.gz
 ```
 1. Unzip the tar.gz move it to a location you would like to put it in. You can also rename the folder.
 ```
-Example:  Put it in the home directory and rename the folder to "Dnscrypt". 
+Example: Put it in the home directory and rename the folder to "Dnscrypt". 
 It will look like this for the Terminal "/User/YourUserName/Dnscrypt"
 ```
 2. Start dnscrypt-proxy and install as a service by opening Terminal type:
@@ -138,7 +138,7 @@ Download the dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz
 ```
 1. Unzip the tar.gz move it to a location you would like to put it in. You can also rename the folder.
 ```
-Example:  Put it in the home directory and rename the folder to "Dnscrypt". 
+Example: Put it in the home directory and rename the folder to "Dnscrypt". 
 It will look like this for the Terminal "/home/YourUserName/Dnscrypt"
 ```
 2. Start dnscrypt-proxy and install as a service by opening Terminal type:
