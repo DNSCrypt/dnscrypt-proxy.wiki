@@ -120,6 +120,7 @@ Example:  Put it in the library directory and rename the folder to "Dnscrypt". I
 ```
 sudo /Users/YourUserName/Library/Dnscrypt/dnscrypt-proxy start
 ```
+```
 sudo /Users/YourUserName/Library/Dnscrypt/dnscrypt-proxy -service install
 ```
 sudo /Users/YourUserName/Library/Dnscrypt/dnscrypt-proxy -service start
