@@ -114,19 +114,54 @@ Download the dnscrypt-proxy-macos-2.x.x.tar.gz
 ```
 1. Unzip the tar.gz move it to a location you would like to put it in. You can also rename the folder.
 ```
-Example:  Put it in the library directory and rename the folder to "Dnscrypt". 
-It will look like this for the Terminal "/User/YourUserName/Library/Dnscrypt"
+Example:  Put it in the home directory and rename the folder to "Dnscrypt". 
+It will look like this for the Terminal "/User/YourUserName/Dnscrypt"
 ```
 2. Start dnscrypt-proxy and install as a service by opening Terminal type:
 ```
-sudo /Users/YourUserName/Library/Dnscrypt/dnscrypt-proxy start
+sudo /User/YourUserName/Dnscrypt/dnscrypt-proxy start
 
-sudo /Users/YourUserName/Library/Dnscrypt/dnscrypt-proxy -service install
+sudo /User/YourUserName/Dnscrypt/Dnscrypt/dnscrypt-proxy -service install
 
-sudo /Users/YourUserName/Library/Dnscrypt/dnscrypt-proxy -service start
+sudo /User/YourUserName/Dnscrypt/Dnscrypt/dnscrypt-proxy -service start
 ```
 3. Now open Network Preferences and change the DNS server under Advanced and DNS tab.
 
 ```
 Change it to 127.0.0.1
 ```
+
+
+## Installing dnscrypt-proxy on Ubuntu 16.04.3 LTS as a system service
+```
+Download the dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz
+```
+1. Unzip the tar.gz move it to a location you would like to put it in. You can also rename the folder.
+```
+Example:  Put it in the home directory and rename the folder to "Dnscrypt". 
+It will look like this for the Terminal "/home/YourUserName/Dnscrypt"
+```
+2. Start dnscrypt-proxy and install as a service by opening Terminal type:
+```
+sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy start
+
+sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service install
+
+sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service start
+```
+3. Now open Network Preferences and change the DNS server to 127.0.0.1 and you also need to add it to "/etc/network/interfaces" with the Terminal Type:
+```
+sudoedit /etc/network/interfaces
+```
+add dns-nameservers 127.0.0.1
+```
+Should look something like this:
+"#" interfaces(5) file used by ifup(8) and ifdown(8)
+auto lo
+iface lo inet loopback
+dns-nameservers 127.0.0.1
+```
+
+Save it and reboot
+
+
