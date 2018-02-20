@@ -12,17 +12,24 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 
 1. Extract and adjust the configuration file [dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml) to your needs. In case you started fresh, ensure you backup your modified `dnscrypt-proxy.toml` file.
 
-Note: You can choose a preferred server for DNSCrypt in the [dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/547e444afda34536a2520d7d770149efe266f2ee/dnscrypt-proxy/example-dnscrypt-proxy.toml#L25) look for:
+Note: You can choose a set of preferred servers in the `dnscrypt-proxy.toml` file. Look for:
 
-```
+```toml
 # server_names = ['scaleway-fr', 'google', 'yandex']
 ```
-Change to the server you would like to use and remove "#" Example:
-```
-server_names =['cisco']
+
+Change to the servers you would like to use and remove the leading `#`.
+
+Example:
+```toml
+server_names = ['google', 'cisco-ipv6']
 ```
 
-2. Make sure that nothing else is already listening to port 53 on your system and run (in a console with elevated privileges on Windows) the `dnscrypt-proxy` application. Change your DNS settings to the configured IP address and check that everything works as expected. A DNS query for `resolver.dnscrypt.info` should return one of the chosen DNS servers instead of your ISP's resolver.
+2. Make sure that nothing else is already listening to port 53 on your system and run (in a console with elevated privileges on Windows) the `dnscrypt-proxy` application. 
+
+Change your DNS settings to the configured IP address and check that everything works as expected.
+
+`./dnscrypt-proxy -resolve example.com` should return one of the chosen DNS servers instead of your ISP's resolver.
 
 3. Register as a system service (see below).
 
