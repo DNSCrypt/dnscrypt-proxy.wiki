@@ -142,8 +142,8 @@ Download the `dnscrypt-proxy-macos-2.x.x.tar.gz`
 
 1. Extract the `tar.gz` move it to a location you would like to put it in. You can also rename the folder.
 
-Example: Put it in the home directory and rename the folder to `"Dnscrypt"`. 
-It will look like this for the `Terminal` `"/User/YourUserName/Dnscrypt"`
+Example: Put it in the home directory and rename the folder to `Dnscrypt`. 
+It will look like this for the Terminal `/User/YourUserName/Dnscrypt`
 
 2. Start dnscrypt-proxy and install as a service by opening `Terminal` type:
 
@@ -166,7 +166,7 @@ Download the `dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz`
 1. Extract the `tar.gz` file; move it to a location you would like to put it in. You can also rename the folder.
 
 Example: Put it in the home directory and rename the folder to `Dnscrypt`. 
-It will look like this for the `Terminal` `/home/YourUserName/Dnscrypt`
+It will look like this for the Terminal `/home/YourUserName/Dnscrypt`
 
 2. Start dnscrypt-proxy and install as a service by opening `Terminal` type:
 
@@ -178,7 +178,7 @@ sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service install
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service start
 ```
 
-3. Now open Network Preferences and change the DNS server to `127.0.0.1` and you also need to add it to `"/etc/network/interfaces"` with the `Terminal` Type:
+3. Now open Network Preferences and change the DNS server to `127.0.0.1` and you also need to add it to `/etc/network/interfaces` with the `Terminal` Type:
 
 ```sh
 sudoedit /etc/network/interfaces
