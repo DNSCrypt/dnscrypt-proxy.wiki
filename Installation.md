@@ -11,6 +11,17 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 ### Setting up dnscrypt-proxy
 
 1. Extract and adjust the configuration file `dnscrypt-proxy.toml` to your needs. In case you started fresh, ensure you backup your modified dnscrypt-proxy.toml file.
+
+Note: You can choose a preferred server for DNSCrypt in the dnscrypt-proxy.toml look for:
+
+```
+# server_names = ['scaleway-fr', 'google', 'yandex']
+```
+Change to the server you would like to use and remove "#" Example:
+```
+server_names =['cisco']
+```
+
 2. Make sure that nothing else is already listening to port 53 on your system and run (in a console with elevated privileges on Windows) the `dnscrypt-proxy` application. Change your DNS settings to the configured IP address and check that everything works as expected. A DNS query for `resolver.dnscrypt.info` should return one of the chosen DNS servers instead of your ISP's resolver.
 
 3. Register as a system service (see below).
@@ -163,5 +174,4 @@ dns-nameservers 127.0.0.1
 ```
 
 Save it and reboot
-
 
