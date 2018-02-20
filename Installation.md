@@ -12,7 +12,9 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 
 1. Extract and adjust the configuration file [dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml) to your needs. In case you started fresh, ensure you backup your modified `dnscrypt-proxy.toml` file.
 
-Note: You can choose a set of preferred servers in the `dnscrypt-proxy.toml` file. Look for:
+Note: You can choose a set of preferred servers in the `dnscrypt-proxy.toml` file. 
+
+Look for:
 
 ```toml
 # server_names = ['scaleway-fr', 'google', 'yandex']
