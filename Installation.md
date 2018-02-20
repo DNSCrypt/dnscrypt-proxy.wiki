@@ -191,7 +191,7 @@ add dns-nameservers 127.0.0.1
 Should look something like this:
 
 ```text
-"#" interfaces(5) file used by ifup(8) and ifdown(8)
+# interfaces(5) file used by ifup(8) and ifdown(8)
 auto lo
 iface lo inet loopback
 dns-nameservers 127.0.0.1
