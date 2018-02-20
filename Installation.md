@@ -138,14 +138,14 @@ sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
 
 ## Installing dnscrypt-proxy on MacOS as a system service
 
-Download the dnscrypt-proxy-macos-2.x.x.tar.gz
+Download the `dnscrypt-proxy-macos-2.x.x.tar.gz`
 
-1. Unzip the tar.gz move it to a location you would like to put it in. You can also rename the folder.
+1. Unzip the `tar.gz` move it to a location you would like to put it in. You can also rename the folder.
 
-Example: Put it in the home directory and rename the folder to "Dnscrypt". 
-It will look like this for the Terminal "/User/YourUserName/Dnscrypt"
+Example: Put it in the home directory and rename the folder to `"Dnscrypt"`. 
+It will look like this for the `Terminal` `"/User/YourUserName/Dnscrypt"`
 
-2. Start dnscrypt-proxy and install as a service by opening Terminal type:
+2. Start dnscrypt-proxy and install as a service by opening `Terminal` type:
 
 ```sh
 sudo /User/YourUserName/Dnscrypt/dnscrypt-proxy start
@@ -161,14 +161,14 @@ Change it to `127.0.0.1` or `::1`.
 
 ## Installing dnscrypt-proxy on Ubuntu 16.04.3 LTS as a system service
 
-Download the dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz
+Download the `dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz`
 
 1. Unzip the `tar.gz` file; move it to a location you would like to put it in. You can also rename the folder.
 
 Example: Put it in the home directory and rename the folder to `Dnscrypt`. 
-It will look like this for the Terminal `/home/YourUserName/Dnscrypt`
+It will look like this for the `Terminal` `/home/YourUserName/Dnscrypt`
 
-2. Start dnscrypt-proxy and install as a service by opening Terminal type:
+2. Start dnscrypt-proxy and install as a service by opening `Terminal` type:
 
 ```sh
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy start
@@ -178,7 +178,7 @@ sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service install
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service start
 ```
 
-3. Now open Network Preferences and change the DNS server to 127.0.0.1 and you also need to add it to "/etc/network/interfaces" with the Terminal Type:
+3. Now open Network Preferences and change the DNS server to `127.0.0.1` and you also need to add it to `"/etc/network/interfaces"` with the `Terminal` Type:
 
 ```sh
 sudoedit /etc/network/interfaces
