@@ -16,5 +16,6 @@ Here is the list of people who contributed to this documentation so far:
 - [Frank Denis](https://github.com/jedisct1) (@jedisct1)
 - [@Sporif](https://github.com/Sporif)
 - [CHEF-KOCH](https://github.com/CHEF-KOCH)
+- [evilvibes](https://github.com/evilvibes)
 
 Did you contribute? Feel free to add your name to the list above!
