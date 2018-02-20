@@ -8,7 +8,7 @@
   - [Ubuntu 16.04.3 LTS](https://github.com/jedisct1/dnscrypt-proxy/wiki/installation#installing-dnscrypt-proxy-on-ubuntu-16043-lts-as-a-system-service)
 * [Server sources](DNS-server-sources)
 * [Public blacklists](public-blacklists)
-* [Run your own DNSCrypt server](https://github.com/jedisct1/dnscrypt-proxy/wiki/How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes) in under 10 minutes
+* [Run your own DNSCrypt serverin under 10 minutes](https://github.com/jedisct1/dnscrypt-proxy/wiki/How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Vultr](DNSCrypt-server-with-vultr.com)
   - [Manually updating your DNSCrypt server](Manually-updating-your-DNSCrypt-server)
