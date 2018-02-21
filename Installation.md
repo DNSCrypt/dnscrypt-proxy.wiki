@@ -150,9 +150,9 @@ It will look like this for the Terminal `/Users/YourUserName/Dnscrypt`
 ```sh
 sudo /Users/YourUserName/Dnscrypt/dnscrypt-proxy start
 
-sudo /Users/YourUserName/Dnscrypt/Dnscrypt/dnscrypt-proxy -service install
+sudo /Users/YourUserName/Dnscrypt/dnscrypt-proxy -service install
 
-sudo /Users/YourUserName/Dnscrypt/Dnscrypt/dnscrypt-proxy -service start
+sudo /Users/YourUserName/Dnscrypt/dnscrypt-proxy -service start
 ```
 
 3. Now open Network Preferences and change the DNS server under Advanced and DNS tab.
