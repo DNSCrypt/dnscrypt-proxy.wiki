@@ -140,7 +140,7 @@ sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
 
 Download the `dnscrypt-proxy-macos-2.x.x.tar.gz`
 
-1. Extract the `tar.gz` move it to a location you would like to put it in. You can also rename the folder.
+1. Extract the `tar.gz` file; move it to a location you would like to put it in. You can also rename the folder.
 
 Example: Put it in the home directory and rename the folder to `Dnscrypt`. 
 It will look like this for the Terminal `/Users/YourUserName/Dnscrypt`
