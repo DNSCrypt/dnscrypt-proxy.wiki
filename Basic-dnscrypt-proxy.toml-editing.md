@@ -131,6 +131,9 @@ To
     minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
     cache_file = 'opennic.md'
 ```
+
+Now if you have the toml set to `# server_names` the proxy will automatically pick the fastest, working servers from the opennic list only.
+
 --------------------------------------------------------------------------------------------------------
 
 More will be added feel free to add more.
