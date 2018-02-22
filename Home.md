@@ -14,7 +14,7 @@ Here is the list of people who contributed to this documentation so far:
 
 - [Christian Hermann](https://github.com/bitbeans) (@bitbeans)
 - [Frank Denis](https://github.com/jedisct1) (@jedisct1)
-- [@Sporif](https://github.com/Sporif)
+- [Sporif](https://github.com/Sporif)
 - [CHEF-KOCH](https://github.com/CHEF-KOCH)
 - [evilvibes](https://github.com/evilvibes)
 
