@@ -33,7 +33,8 @@ ipv4_servers = true
 ipv6_servers = false
 ```
 Example:
-If you want ipv6 only servers change `ipv4_servers = true` to `ipv4_servers = false`
+If you want ipv6 only servers change `ipv4_servers = true` to `ipv4_servers = false` and change `ipv6_servers = false` to `ipv6_servers = true`
+
 If you want both `ipv4` and `ipv6` change both to `true`
 
 --------------------------------------------------------------------------------------------------------
