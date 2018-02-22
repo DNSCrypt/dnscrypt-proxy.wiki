@@ -39,6 +39,52 @@ If you want both `ipv4` and `ipv6` change both to `true`
 
 --------------------------------------------------------------------------------------------------------
 
+Enabling and using a blacklist.
+```
+######################################################
+#        Pattern-based blocking (blacklists)        #
+######################################################
+
+## Blacklists are made of one pattern per line. Example of valid patterns:
+##
+##   example.com
+##   *sex*
+##   ads.*
+##   ads*.example.*
+##   ads*.example[0-9]*.com
+##
+## Example blacklist files can be found at https://download.dnscrypt.info/blacklists/
+## A script to build blacklists from public feeds can be found in the
+## `utils/generate-domains-blacklists` directory of the dnscrypt-proxy source code.
+
+[blacklist]
+
+  ## Path to the file of blocking rules (absolute, or relative to the same directory as the executable file)
+
+  # blacklist_file = 'blacklist.txt'
+```
+
+If you would like to use a blacklist you made or a pre made one like [Public Blacklist](https://github.com/jedisct1/dnscrypt-proxy/wiki/Public-blacklists) download a list you like to use.
+
+Example: [mybase.txt](https://download.dnscrypt.info/blacklists/domains/mybase.txt) This list is A domain-based blacklist made by aggregating multiple public feeds. Blocks trackers, ads and malware.
+Updated daily and maintained by Frank Denis.
+
+Add the `txt` file to your dnscrypt-proxy folder. Now you have to edit the `dnscrypr-proxy.toml`.
+
+Change:
+
+```
+# blacklist_file = 'blacklist.txt'
+```
+to
+```
+blacklist_file = 'mybase.txt'
+```
+
+Make sure you remove the leading `#`
+
+--------------------------------------------------------------------------------------------------------
+
 Changing `Remote lists of available servers`
 
 ```
