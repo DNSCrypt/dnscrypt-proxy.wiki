@@ -225,3 +225,5 @@ From golang's [minimum requirements](https://github.com/golang/go/wiki/MinimumRe
 - Linux/ARMv5 requires much newer kernels, at least v3.1 (for `__kuser_cmpxchg64`).
 - We don't support CentOS 5. The kernel is too old (2.6.18).
 - For little-endian MIPS64, kernel version 4.1 is known to fail, and 4.8 works.
+
+--------------------------------------------------------------------------------------------------------
