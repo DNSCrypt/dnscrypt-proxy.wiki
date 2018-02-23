@@ -1,5 +1,7 @@
 # Installation
 
+--------------------------------------------------------------------------------------------------------
+
 ## How do I install DNSCrypt?
 
 You can't. Because [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-protocol/blob/master/DNSCRYPT-V2-PROTOCOL.txt) is just a specification.
@@ -38,6 +40,8 @@ should return one of the chosen DNS servers instead of your ISP's resolver.
 
 3. Register as a system service (see below).
 
+--------------------------------------------------------------------------------------------------------
+
 ## Installing as a system service (Windows, Linux, MacOS)
 
 With administrator privileges, type `dnscrypt-proxy -service install` to register dnscrypt-proxy as a system service, and `dnscrypt-proxy -service start` to start it.
@@ -53,6 +57,8 @@ This setup procedure is compatible with Windows, Linux (systemd, Upstart, SysV),
 Other commands include `stop`, `restart` (useful after a configuration change) and `uninstall`.
 
 Note that on Linux, kernel 2.6.23 or later is required.
+
+--------------------------------------------------------------------------------------------------------
 
 ## Installing dnscrypt-proxy on Arch Linux as a system service
 
@@ -79,6 +85,8 @@ And look for the Log Line
 dnscrypt-proxy is ready - live servers:
 dnscrypt-proxy is now listening on 127.0.0.1:53
 ```
+
+--------------------------------------------------------------------------------------------------------
 
 ## Installing dnscrypt-proxy on Gentoo Linux as a system service
 
@@ -124,9 +132,13 @@ emerge dnscrypt-proxy -av
 nameserver 127.0.0.1
 ```
 
+--------------------------------------------------------------------------------------------------------
+
 ## Installation on pi-hole
 
 Pi-hole has a documentation page on how to set up dnscrypt-proxy 2: https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0
+
+--------------------------------------------------------------------------------------------------------
 
 ## Running it as a non-root user on Linux (manual installation)
 
@@ -135,6 +147,8 @@ The following command adds the required attributes to the dnscrypt-proxy file so
 ```sh
 sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
 ```
+
+--------------------------------------------------------------------------------------------------------
 
 ## Installing dnscrypt-proxy on MacOS as a system service
 
@@ -158,6 +172,8 @@ sudo /Users/YourUserName/Dnscrypt/dnscrypt-proxy -service start
 3. Now open Network Preferences and change the DNS server under Advanced and DNS tab.
 
 Change it to `127.0.0.1` or `::1`.
+
+--------------------------------------------------------------------------------------------------------
 
 ## Installing dnscrypt-proxy on Ubuntu 16.04.3 LTS as a system service
 
@@ -198,6 +214,8 @@ dns-nameservers 127.0.0.1
 ```
 
 Save it and reboot.
+
+--------------------------------------------------------------------------------------------------------
 
 ## Linux kernel requirements
 
