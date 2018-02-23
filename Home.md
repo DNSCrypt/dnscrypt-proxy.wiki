@@ -17,7 +17,7 @@ Here is the list of people who contributed to this documentation so far:
 - [Sporif](https://github.com/Sporif)
 - [CHEF-KOCH](https://github.com/CHEF-KOCH)
 - [evilvibes](https://github.com/evilvibes)
-- [Fahad Usman](http://fahadusman.com/computer-network-security/recon/dns-tips-and-tricks/encrypting-dns-traffic/)
+- [Fahad Usman](@fahadshery)(http://fahadusman.com/computer-network-security/recon/dns-tips-and-tricks/encrypting-dns-traffic/)
 
 <h1><strong>Setting it up on Kali Linux</strong></h1>
 If you are using <code>Kali</code>, here is how you could Encrypt your DNS traffic...
