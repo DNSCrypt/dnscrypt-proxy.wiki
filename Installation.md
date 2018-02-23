@@ -184,10 +184,7 @@ It will look like this for the Terminal `/home/YourUserName/Dnscrypt`
 2. Start dnscrypt-proxy and install as a service by opening `Terminal` type:
 
 ```sh
-sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy start
-
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service install
-
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service start
 ```
 
