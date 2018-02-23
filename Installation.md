@@ -163,10 +163,15 @@ It will look like this for the Terminal `/Users/YourUserName/Dnscrypt`
 
 ```sh
 sudo /Users/YourUserName/Dnscrypt/dnscrypt-proxy start
-
 sudo /Users/YourUserName/Dnscrypt/dnscrypt-proxy -service install
-
 sudo /Users/YourUserName/Dnscrypt/dnscrypt-proxy -service start
+```
+Or
+```sh
+cd Dnscrypt
+sudo ./dnscrypt-proxy start
+sudo ./dnscrypt-proxy -service install
+sudo ./dnscrypt-proxy -service start
 ```
 
 3. Now open Network Preferences and change the DNS server under Advanced and DNS tab.
@@ -188,10 +193,15 @@ It will look like this for the Terminal `/home/YourUserName/Dnscrypt`
 
 ```sh
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy start
-
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service install
-
 sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service start
+```
+Or
+```sh
+cd Dnscrypt
+sudo ./dnscrypt-proxy start
+sudo ./dnscrypt-proxy -service install
+sudo ./dnscrypt-proxy -service start
 ```
 
 3. Now open Network Preferences and change the DNS server to `127.0.0.1` and you also need to add it to `/etc/network/interfaces` with the `Terminal` Type:
