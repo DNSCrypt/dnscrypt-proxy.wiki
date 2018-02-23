@@ -14,6 +14,7 @@
   - [Manually updating your DNSCrypt server](Manually-updating-your-DNSCrypt-server)
 * [Differences with dnscrypt-proxy v1](https://github.com/jedisct1/dnscrypt-proxy/wiki/Differences-to-v1)
 * [Stamps specification](stamps)
+* [Example: Setting up dnscrypt proxy on Gentoo Linux based gateway](Setting up dnscrypt proxy on Gentoo Linux based gateway)
 * [Public Blacklists and other configuration files](https://github.com/jedisct1/dnscrypt-proxy/wiki/Public-blacklists)
 * [DNSCrypt-Proxy in the media](dnscrypt-proxy-in-the-media)
 * [Planned Features](planned-features)
