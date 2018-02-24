@@ -152,13 +152,22 @@ sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
 
 ## Installing dnscrypt-proxy on MacOS as a system service
 
-### Using Homebrew
+### Using Homebrew - [https://brew.sh](https://brew.sh)
+
+To install Homebrew type in `Terminal`:
+
+```sh
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+and to install [dnscrypt-proxy](http://formulae.brew.sh/formula/dnscrypt-proxy) with Homebrew type in `Terminal`:
 
 ```sh
 brew install dnscrypt-proxy
 ```
 
-And follow the instructions.
+**And follow the instructions.**
+
 
 ### Manual installation
 
