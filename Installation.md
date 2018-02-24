@@ -201,39 +201,38 @@ Change it to `127.0.0.1` or `::1`.
 
 ## Installing dnscrypt-proxy on Ubuntu 16.04.3 LTS as a system service
 
-Download the `dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz`
+Download the `dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz` (or whichever is appropriate for your system)
 
 1. Extract the `tar.gz` file; move it to a location you would like to put it in. You can also rename the folder.
 
-Example: Put it in the home directory and rename the folder to `Dnscrypt`. 
-It will look like this for the Terminal `/home/YourUserName/Dnscrypt`
+Example: Put it in the home directory and rename the folder to `Dnscrypt`.
 
-2. Start dnscrypt-proxy and install as a service by opening `Terminal` type:
+2. Install the dnscrypt-proxy service and start it by opening `Terminal` and entering:
 
 ```sh
-sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy start
-sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service install
-sudo /home/YourUserName/Dnscrypt/dnscrypt-proxy -service start
+sudo ~/Dnscrypt/dnscrypt-proxy -service install
+sudo ~/Dnscrypt/dnscrypt-proxy -service start
 ```
 Or
 ```sh
 cd Dnscrypt
-sudo ./dnscrypt-proxy start
 sudo ./dnscrypt-proxy -service install
 sudo ./dnscrypt-proxy -service start
 ```
 
-3. Now open Network Preferences and change the DNS server to `127.0.0.1` and you also need to add it to `/etc/network/interfaces` with the `Terminal` Type:
+3. Now to set the dns server in `/etc/network/interfaces`. Within the `Terminal` enter:
 
 ```sh
 sudoedit /etc/network/interfaces
 ```
 
+Then add the following to it:
+
 ```text
-add dns-nameservers 127.0.0.1
+dns-nameservers 127.0.0.1
 ```
 
-Should look something like this:
+It should now look something like this:
 
 ```text
 # interfaces(5) file used by ifup(8) and ifdown(8)
@@ -242,7 +241,11 @@ iface lo inet loopback
 dns-nameservers 127.0.0.1
 ```
 
-Save it and reboot.
+Save it, then either reboot or run the following command:
+
+```sh
+sudo ifdown lo && sudo ifup lo
+```
 
 --------------------------------------------------------------------------------------------------------
 
