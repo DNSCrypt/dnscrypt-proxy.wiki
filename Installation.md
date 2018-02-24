@@ -166,7 +166,7 @@ and to install [dnscrypt-proxy](http://formulae.brew.sh/formula/dnscrypt-proxy) 
 brew install dnscrypt-proxy
 ```
 
-**And follow the instructions.**
+And follow the **instructions** that are given in the `Terminal`.
 
 
 ### Manual installation
