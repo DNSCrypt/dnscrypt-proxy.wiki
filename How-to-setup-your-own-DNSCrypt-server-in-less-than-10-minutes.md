@@ -84,8 +84,8 @@ If you are using dnscrypt-proxy 2, and you should, add the stamp of your new ser
 ```toml
 server_names = ['scaleway-ams']
 
-[servers]
-  [servers.'scaleway-ams']
+[static]
+  [static.'scaleway-ams']
   stamp = 'sdns://AQECAAAAAAAADzUxLjE1LjM4LjYyOjQ0MyAoYoU8wLCvBo9-4ZoJZg_zGYPC0uWTQl9fdRTDpgn7xsyLmRuc2NyeXB0LWNlcnQuZXhhbXBsZS5jb20'
 ```
 
