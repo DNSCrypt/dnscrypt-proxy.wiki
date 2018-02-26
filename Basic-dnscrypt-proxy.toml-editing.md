@@ -136,4 +136,23 @@ Now if you have the toml set to `# server_names` the proxy will automatically pi
 
 --------------------------------------------------------------------------------------------------------
 
+How to add your own DNScrypt server stamp
+
+Find and edit:
+```
+## Optional, local, static list of additional servers
+## Mostly useful for testing your own servers.
+
+[static]
+
+# [static.'google']
+# stamp = 'sdns://AgUAAAAAAAAAACDyXGrcc5eNecJ8nomJCJq6eCLTEn6bHic0hWGUwYQaA5kbnMuZ29vZ2xlLmNvbQ0vZXhwZXJpbWVudGFs'
+```
+
+Change `[static.'google']` to a name you would like to use then also add it to `# server_names = ['scaleway-fr', 'google', 'yandex']` and replace the `stamp` with your server stamp.
+
+Don't forget to remove the leading `#`
+
+--------------------------------------------------------------------------------------------------------
+
 More will be added feel free to add more.
