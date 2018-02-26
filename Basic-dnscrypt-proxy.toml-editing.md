@@ -69,7 +69,7 @@ If you would like to use a blacklist you made or a pre made one like [Public Bla
 Example: [mybase.txt](https://download.dnscrypt.info/blacklists/domains/) This list is A domain-based blacklist made by aggregating multiple public feeds. Blocks trackers, ads and malware.
 Updated daily and maintained by [Frank Denis](https://github.com/jedisct1) (jedisct1).
 
-Add the `txt` file to your dnscrypt-proxy folder. Now you have to edit the `dnscrypr-proxy.toml`.
+Add the `txt` file to your dnscrypt-proxy folder. Now you have to edit the `dnscrypt-proxy.toml`.
 
 Change:
 
