@@ -75,7 +75,7 @@ systemctl enable dnscrypt-proxy.service
 systemctl start dnscrypt-proxy.service
 ```
 
-3. Check succesfull service start:
+3. Check successful service start:
 ```sh
 systemctl status dnscrypt-proxy.service
 ```
@@ -113,7 +113,7 @@ emerge dnscrypt-proxy -av
     systemctl enable dnscrypt-proxy.service --now
     ```
 
-3. Check succesfull service start:
+3. Check successful service start:
 
     * With OpenRC
     ```sh
