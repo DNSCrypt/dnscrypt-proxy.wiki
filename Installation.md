@@ -177,6 +177,8 @@ Download the `dnscrypt-proxy-macos-2.x.x.tar.gz`
 
 Example: Put it in the home directory and rename the folder to `Dnscrypt`.
 
+Note: Make sure you change `example-dnscrypt-proxy.toml` to `dnscrypt-proxy.toml` it's located in the folder.
+
 2. Install the dnscrypt-proxy service and start it by opening `Terminal` and entering:
 
 ```sh
@@ -204,7 +206,9 @@ Download the `dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz` (or whichever is appropr
 
 Example: Put it in the home directory and rename the folder to `Dnscrypt`.
 
-2. Install the dnscrypt-proxy service and start it by opening `Terminal` and entering:
+Note: Make sure you change `example-dnscrypt-proxy.toml` to `dnscrypt-proxy.toml` it's located in the folder.
+
+2. Install the dnscrypt-proxy service and start it by opening `Terminal` and enter:
 
 ```sh
 sudo ~/Dnscrypt/dnscrypt-proxy -service install
