@@ -1,4 +1,4 @@
-After you have registered at vultr. com and successfully logged in.
+After you have registered at vultr.com and successfully logged in.
 Click on **Deploy New Server**.
 
 Then you have to select the location of your server.
