@@ -72,7 +72,7 @@ Done. Your DNSCrypt server is up and running. It's doing caching, DNSSEC validat
 If you want to make it start automatically after the server reboots, just type:
 
 ```sh
-docker update --restart=unless-stopped
+docker update --restart=unless-stopped dnscrypt-server
 ```
 
 ![10](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/10.jpg)
