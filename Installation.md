@@ -198,7 +198,7 @@ Change it to `127.0.0.1` or `::1`.
 
 --------------------------------------------------------------------------------------------------------
 
-## Installing dnscrypt-proxy on Ubuntu 16.04.3 LTS as a system service
+## Installing dnscrypt-proxy on Ubuntu 16.04.3 LTS or Debian Jessie as a system service
 
 Download the `dnscrypt-proxy-linux_x86_64-2.x.x.tar.gz` (or whichever is appropriate for your system)
 
