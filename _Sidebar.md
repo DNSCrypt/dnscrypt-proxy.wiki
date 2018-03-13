@@ -6,7 +6,7 @@
   - [Gentoo Linux](https://github.com/jedisct1/dnscrypt-proxy/wiki/installation#installing-dnscrypt-proxy-on-gentoo-linux-as-a-system-service)
     - [Gentoo Linux based gateway](https://github.com/jedisct1/dnscrypt-proxy/wiki/Setting-up-dnscrypt-proxy-on-Gentoo-Linux-based-gateway)
   - [MacOS](https://github.com/jedisct1/dnscrypt-proxy/wiki/installation#installing-dnscrypt-proxy-on-macos-as-a-system-service)
-  - [Ubuntu 16.04.3 LTS or Debian Jessie](https://github.com/jedisct1/dnscrypt-proxy/wiki/installation#installing-dnscrypt-proxy-on-ubuntu-16043-lts-as-a-system-service)
+  - [Ubuntu 16.04.3 LTS or Debian Jessie](https://github.com/jedisct1/dnscrypt-proxy/wiki/installation#installing-dnscrypt-proxy-on-ubuntu-16043-lts-or-debian-jessie-as-a-system-service)
   - [Kali Linux](https://github.com/jedisct1/dnscrypt-proxy/wiki/Installation-on-Kali-Linux-(WIP))
 * [Basic dnscrypt-proxy.toml Editing](https://github.com/jedisct1/dnscrypt-proxy/wiki/Basic-dnscrypt-proxy.toml-editing)
 * [Server sources](DNS-server-sources)
