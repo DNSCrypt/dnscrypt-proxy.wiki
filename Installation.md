@@ -29,6 +29,10 @@ Example:
 server_names = ['google', 'cisco-ipv6']
 ```
 
+When doing this filters are ignored if you explicitly name the set of resolvers to use ['google', 'cisco-ipv6']
+
+Filters are used when the list is empty, which means "all resolvers from configured sources, matching the filters".
+
 2. Make sure that nothing else is already listening to port 53 on your system and run (in a console with elevated privileges on Windows) the `dnscrypt-proxy` application. 
 
 Change your DNS settings to the configured IP address and check that everything works as expected.
