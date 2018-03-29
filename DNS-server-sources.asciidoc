@@ -42,3 +42,13 @@ List maintained by https://github.com/mastad0n[mastad0n]
 List of URLs are available here: https://mastad0n.github.io/
 
 minisign_key: `RWQ2ITcpSLrSUZKNN1WkheeG7A6vVkBSPbAUKQrTismFrpTjBuFELeZb`
+
+## Alternative URLs list
+
+Alternative URLs maintained by: evilvibes
+
+Alternative URLs: https://www.evilvibes.com/list/
+
+Lists of public DNSCrypt-enabled resolvers maintained by: Frank Denis
+
+minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
