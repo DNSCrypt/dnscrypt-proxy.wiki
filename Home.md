@@ -18,5 +18,6 @@ Here is the list of people who contributed to this documentation so far:
 - [CHEF-KOCH](https://github.com/CHEF-KOCH)
 - [evilvibes](https://github.com/evilvibes)
 - [Fahad Usman](http://fahadusman.com/computer-network-security/recon/dns-tips-and-tricks/encrypting-dns-traffic/)(@fahadshery)
+- [Joss Brown](https://github.com/JayBrown) (@buckymsj)
 
 Did you contribute? Feel free to add your name to the list above!
