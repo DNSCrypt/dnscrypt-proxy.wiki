@@ -170,7 +170,7 @@ and to install [dnscrypt-proxy](http://formulae.brew.sh/formula/dnscrypt-proxy) 
 brew install dnscrypt-proxy
 ```
 
-And follow the **instructions** that are given in the `Terminal`. Make sure to use the `sudo` command, i.e. run
+And follow the **instructions** that are given in the `Terminal`. Please use the `sudo` command, i.e. run
 
 ```sh
 sudo brew services [start|stop|restart]
