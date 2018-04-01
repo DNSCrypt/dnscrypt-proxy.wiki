@@ -57,7 +57,13 @@ export GOOS=android
 export GOARCH=arm64
 ```
 
-### 5. Build dnscrypt-proxy
+### 5. Get dependencies
+```
+go get -d
+```
+`-d` is used to stop `go get` attempting to install `dnscrypt-proxy` and failing.
+
+### 6. Build dnscrypt-proxy
 
 Change the output path as appropriate for your OS/arch.
 ```
@@ -74,7 +80,7 @@ go build -ldflags="-s -w" -o $GOPATH/linux-amd64/dnscrypt-proxy
 go build -ldflags="-s -w" -o $GOPATH/android-arm64/dnscrypt-proxy
 ```
 
-### 6. Copy the example config and installation files
+### 7. Copy the example config and installation files
 
 Change the destination paths as appropriate.
 ```
@@ -90,7 +96,7 @@ cp $GOPATH/src/systemd/* $GOPATH/linux-amd64
 cp $GOPATH/src/dnscrypt-proxy/example-* $GOPATH/android-arm64
 ```
 
-### 7. Binary location
+### 8. Binary location
 
 **Windows**: 
 
