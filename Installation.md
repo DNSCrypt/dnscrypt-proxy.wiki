@@ -173,7 +173,7 @@ brew install dnscrypt-proxy
 And follow the **instructions** that are given in the `Terminal`. Please use the `sudo` command, i.e. run
 
 ```sh
-sudo brew services [start|stop|restart]
+sudo brew services [start|stop|restart] dnscrypt-proxy
 ```
 
 to ensure that the `dnscrypt-proxy` service has the necessary root privileges.
