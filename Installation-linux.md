@@ -70,8 +70,6 @@ There are quite a few files here, but you only need one, matching your operating
 
 So, download this file and extract it wherever you want. In can be in your home directory, in `/opt/dnscrypt-proxy`, or wherever you want, really.
 
-Some distributions, such as Fedora, will prevent you from running executables that are not within `/usr`, though.
-
 It is totally possible to have the executable file in one place, the configuration file in another place, the cache files elsewhere and the log files yet somewhere else. But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory. At least to start with, and to ensure that everything works as expected. Then, go crazy if you like. But please don't change everything before even starting the proxy once, and then complain that "it doesn't work". Start with something boring, and gradually tweak it. If you really need to.
 
 Also, do not change your DNS settings at this point.
