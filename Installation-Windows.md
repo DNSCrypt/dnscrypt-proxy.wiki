@@ -6,7 +6,7 @@ The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](http
 
 ## Overview
 
-### Step 1: Get a root shell
+### Step 1: Get a Powershell prompt
 
 Launch Powershell with Administrative privileges.
 

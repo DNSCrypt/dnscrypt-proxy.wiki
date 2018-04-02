@@ -36,7 +36,7 @@ Type the following command:
 ss -lp 'sport = :domain'
 ```
 
-THis may ouptut something similar to:
+This may ouptut something similar to:
 
 ```text
 tcp    LISTEN     0      128    127.0.0.1:domain                *:*                     users:(("unbound",pid=28146,fd=6))
@@ -45,9 +45,12 @@ tcp    LISTEN     0      128    127.0.0.1:domain                *:*             
 
 Uninstall the corresponding package (in the above example: `unbound`), with a distribution-specific command such as `apt-get uninstall` or `pacman -R`, then check again with `ss -lp 'sport = :domain'`: there shouldn't be anything listening to the `domain` port any more.
 
-You may also see the port being served by `systemd-resolved`. That one cannot be uninstalled, but can be disabled with the following command:
+You may also see the port being served by `systemd-resolve`. That one cannot be uninstalled, but can be disabled with the following commands:
 
-...
+```sh
+systemctl stop systemd-resolved
+systemctl disable systemd-resolved
+```
 
 Check that nothing is listening to port 53 any more:
 
