@@ -43,7 +43,7 @@ tcp    LISTEN     0      128    127.0.0.1:domain                *:*             
 tcp    LISTEN     0      128    127.0.0.1:domain                *:*                     users:(("unbound",pid=28146,fd=4))
 ```
 
-Uninstall the corresponding package (in the above example: `unbound`), with a distribution-specific command such as `apt-get uninstall` or `pacman -R`, then check again with `ss -lp 'sport = :domain'`: there shouldn't be anything listening to the `domain` port any more.
+Uninstall the corresponding package (in the above example: `unbound`), with a distribution-specific command such as `apt-get remove` or `pacman -R`, then check again with `ss -lp 'sport = :domain'`: there shouldn't be anything listening to the `domain` port any more.
 
 You may also see the port being served by `systemd-resolve`. That one cannot be uninstalled, but can be disabled with the following commands:
 
@@ -105,7 +105,7 @@ Don't close the terminal window yet. We're going to change the system DNS settin
 Does your system have a directory called `/etc/resolvconf` (not the `resolv.conf` file)? If this is the case, remove it:
 
 ```sh
-apt-get uninstall resolvconf
+apt-get remove resolvconf
 ```
 
 Now, make a backup of the `/etc/resolv.conf` file:
