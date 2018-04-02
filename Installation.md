@@ -1,7 +1,5 @@
 # Installation
 
----
-
 ## How do I install DNSCrypt?
 
 You can't. Because [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-protocol/blob/master/DNSCRYPT-V2-PROTOCOL.txt) is just a specification.
@@ -12,6 +10,7 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 
 ### OS-specific instructions
 
+* [Installation on Windows](Installation-Windows)
 * [Installation on macOS](Installation-macOS)
 * [Installation on Linux](Installation-linux) (including Pi-Hole)
 * [Installation on pfsense](Installation-pfsense)
