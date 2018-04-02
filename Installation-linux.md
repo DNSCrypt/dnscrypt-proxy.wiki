@@ -114,7 +114,13 @@ Now, make a backup of the `/etc/resolv.conf` file:
 cp /etc/resolv.conf /etc/resolv.conf.backup
 ```
 
-Then delete all the content of the `/etc/resolv.conf` file to replace it with:
+Then delete the `/etc/resolv.conf` file (important, since this can be a dangling link instead of an actual file):
+
+```sh
+rm -f /etc/resolv.conf
+```
+
+And create a new `/etc/resolv.conf` file with the following content:
 
 ```
 nameserver 127.0.0.1
