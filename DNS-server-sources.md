@@ -27,6 +27,8 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 A mixed set of public resolvers.
 
+Visible online here: https://download.dnscrypt.info/resolvers-list/
+
 List maintained by Frank Denis.
 
 URL: https://download.dnscrypt.info/dnscrypt-resolvers/v2/public-resolvers.md
@@ -37,18 +39,14 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 Country-specific feeds
 
-List maintained by https://github.com/mastad0n[mastad0n]
+List maintained by [mastad0n](https://github.com/mastad0n)
 
 List of URLs are available here: https://mastad0n.github.io/
 
 minisign_key: `RWQ2ITcpSLrSUZKNN1WkheeG7A6vVkBSPbAUKQrTismFrpTjBuFELeZb`
 
-## Alternative URLs list
+## Mirrors
 
-Alternative URLs maintained by: evilvibes
+Mirrors of Frank Denis lists' maintained by evilvibes
 
-Alternative URLs: https://www.evilvibes.com/list/
-
-Lists of public DNSCrypt-enabled resolvers maintained by: Frank Denis
-
-minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
+https://www.evilvibes.com/list/
