@@ -12,7 +12,9 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 
 ### OS-specific instructions
 
-* [Installing dnscrypt-proxy on Linux](Installation-linux)
+* [Installation on macOS](Installation-macOS)
+* [Installation on Linux](Installation-linux) (including Pi-Hole)
+* [Installation on pfsense](Installation-pfsense)
 
 ### Graphical front-ends
 
@@ -55,120 +57,8 @@ Change your DNS settings to the configured IP address and check that everything 
 
 should return one of the chosen DNS servers instead of your ISP's resolver.
 
-3.  Register as a system service (see below).
+3.  Register as a system service.
 
----
+--
 
-## Installing as a system service (Windows, Linux, MacOS)
-
-With administrator privileges, type `dnscrypt-proxy -service install` to register dnscrypt-proxy as a system service, and `dnscrypt-proxy -service start` to start it.
-
-If the file is in the current directory and not where other executable files are, use `./dnscrypt-proxy` instead of just `dnscrypt-proxy`.
-
-On Windows, this is not even required: you can just double-click on `server-install.bat` to install the service.
-
-Done. It will automatically start at boot.
-
-This setup procedure is compatible with Windows, Linux (systemd, Upstart, SysV), and macOS (launchd).
-
-Other commands include `stop`, `restart` (useful after a configuration change) and `uninstall`.
-
-Note that on Linux, kernel 2.6.23 or later is required.
-
-## Running it as a non-root user on Linux (manual installation)
-
-The following command adds the required attributes to the dnscrypt-proxy file so that it can run as a non-root user:
-
-```sh
-sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
-```
-
----
-
-## Installing dnscrypt-proxy on MacOS as a system service
-
-### Using Homebrew - [https://brew.sh](https://brew.sh)
-
-To install Homebrew type in `Terminal`:
-
-```sh
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
-
-and to install [dnscrypt-proxy](http://formulae.brew.sh/formula/dnscrypt-proxy) with Homebrew type in `Terminal`:
-
-```sh
-brew install dnscrypt-proxy
-```
-
-And follow the **instructions** that are given in the `Terminal`. Please use the `sudo` command, i.e. run
-
-```sh
-sudo brew services [start|stop|restart] dnscrypt-proxy
-```
-
-to ensure that the `dnscrypt-proxy` service has the necessary root privileges.
-
-### Manual installation
-
-Download the `dnscrypt-proxy-macos-2.x.x.tar.gz`
-
-1.  Extract the `tar.gz` file; move it to a location you would like to put it in. You can also rename the folder.
-
-Example: Put it in the home directory and rename the folder to `Dnscrypt`.
-
-Note: Make sure you change `example-dnscrypt-proxy.toml` to `dnscrypt-proxy.toml` it's located in the folder.
-
-2.  Install the dnscrypt-proxy service and start it by opening `Terminal` and entering:
-
-```sh
-sudo ~/Dnscrypt/dnscrypt-proxy -service install
-sudo ~/Dnscrypt/dnscrypt-proxy -service start
-```
-
-Or
-
-```sh
-cd Dnscrypt
-sudo ./dnscrypt-proxy -service install
-sudo ./dnscrypt-proxy -service start
-```
-
-3.  Now open Network Preferences and change the DNS server under Advanced and DNS tab.
-
-Change it to `127.0.0.1` or `::1`.
-
----
-
-## Installing dnscrypt-proxy on Pfsense (freebsd)
-
-### Installation
-
-```sh
-cd /tmp
-fetch -m https://github.com/jedisct1/dnscrypt-proxy/releases/download/2.0.8/dnscrypt-proxy-freebsd_arm-2.0.8.tar.gz
-mkdir dnscrypt-proxy-freebsd_arm-2.0.8
-tar -zxf dnscrypt-proxy-freebsd_arm-2.0.8.tar.gz -C dnscrypt-proxy-freebsd_arm-2.0.8
-mv dnscrypt-proxy-freebsd_arm-2.0.8/freebsd-arm/dnscrypt-proxy /usr/local/bin/dnscrypt-proxy
-chown root:root /usr/local/bin/dnscrypt-proxy
-chmod +x /usr/local/bin/dnscrypt-proxy
-cp dnscrypt-proxy-freebsd_arm-2.0.8/freebsd-arm/example-dnscrypt-proxy.toml /usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml
-```
-
-Adapt the configuration `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml` to your need.
-
-### Launch dnscrypt-proxy at boot
-
-Add this script to `/usr/local/etc/rc.d/dnscrypt-proxy.sh` and set execution permissions `chmod +x /usr/local/etc/rc.d/dnscrypt-proxy.sh`
-
-```sh
-#!/bin/sh
-
-# REQUIRE: NETWORKING
-
-set -e
-
-exec /usr/local/bin/dnscrypt-proxy -config /usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml
-```
-
----
+Are these instructions not clear? Wrong? Insufficient? This documentation page is a Wiki, so feel free to improve it!

@@ -1,7 +1,7 @@
 * [Home](home)
 * [Installation](installation)
   * [Linux](Installation-linux)
-  * [MacOS](https://github.com/jedisct1/dnscrypt-proxy/wiki/installation#installing-dnscrypt-proxy-on-macos-as-a-system-service)
+  * [macOS](https://github.com/jedisct1/dnscrypt-proxy/wiki/installation#installing-dnscrypt-proxy-on-macos-as-a-system-service)
 * [Basic dnscrypt-proxy.toml Editing](https://github.com/jedisct1/dnscrypt-proxy/wiki/Basic-dnscrypt-proxy.toml-editing)
 * [Server sources](DNS-server-sources)
 * [Public Blacklists and other configuration files](https://github.com/jedisct1/dnscrypt-proxy/wiki/Public-blacklists)

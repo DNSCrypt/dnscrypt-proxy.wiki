@@ -223,3 +223,7 @@ chattr -i /etc/resolv.conf
 ### Upgrading
 
 In order to install a new version, just replace the executable file (`dnscrypt-proxy`) with the new version, and restart the service.
+
+--
+
+Are these instructions not clear? Wrong? Insufficient? This documentation page is a Wiki, so feel free to improve it!
