@@ -122,7 +122,7 @@ rm -f /etc/resolv.conf
 
 And create a new `/etc/resolv.conf` file with the following content:
 
-```
+```text
 nameserver 127.0.0.1
 options edns0 single-request-reopen
 ```
