@@ -207,7 +207,7 @@ Delete the directory. Done.
 
 ### Running as a non-root user
 
-The following command adds the required attributes to the dnscrypt-proxy file so that it can run as a non-root user:
+The following command adds the required attributes to the `dnscrypt-proxy` file so that it can run as a non-root user:
 
 ```sh
 sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
@@ -232,6 +232,12 @@ chattr -i /etc/resolv.conf
 ### Upgrading
 
 In order to install a new version, just replace the executable file (`dnscrypt-proxy`) with the new version, and restart the service.
+
+## Usage with systemd
+
+`dnscrypt-proxy` can be started with systemd. It can also handle sockets created by systemd ("socket activation").
+
+Since this is a complicated topic for experienced Linux users, there is a dedicated page: [dnscrypt-proxy with systemd](systemd.md).
 
 --
 
