@@ -6,7 +6,7 @@
   * [pfsense](Installation-pfsense)
   * [pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
 * [Configuration](Configuration)
-  * [Start here](Configuration)
+  * [Getting started](Configuration)
   * [Configuring sources](Configuration-Sources)
 * [Server sources](DNS-server-sources)
 * [Public Blacklists and other configuration files](Public-blacklists)
