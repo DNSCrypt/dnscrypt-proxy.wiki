@@ -29,7 +29,3 @@ dnscrypt-proxy is now listening on 127.0.0.1:53
 ```
 
 Doesn't work? Remove the package and following the generic instructions instead.
-
---
-
-Are these instructions not clear? Wrong? Insufficient? This documentation page is a Wiki, so feel free to improve it!

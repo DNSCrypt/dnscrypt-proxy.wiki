@@ -30,7 +30,3 @@ set -e
 
 exec /usr/local/bin/dnscrypt-proxy -config /usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml
 ```
-
---
-
-Are these instructions not clear? Wrong? Insufficient? This documentation page is a Wiki, so feel free to improve it!

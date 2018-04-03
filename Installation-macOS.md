@@ -156,7 +156,3 @@ In order to install a new version, just replace the executable file (`dnscrypt-p
 This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control dnscrypt-proxy usage from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
-
---
-
-Are these instructions not clear? Wrong? Insufficient? This documentation page is a Wiki, so feel free to improve it!

@@ -58,7 +58,3 @@ Change your DNS settings to the configured IP address and check that everything 
 should return one of the chosen DNS servers instead of your ISP's resolver.
 
 3.  Register as a system service.
-
---
-
-Are these instructions not clear? Wrong? Insufficient? This documentation page is a Wiki, so feel free to improve it!

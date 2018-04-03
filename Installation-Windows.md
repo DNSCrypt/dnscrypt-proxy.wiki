@@ -137,7 +137,3 @@ Delete the directory. Done.
 ### Upgrading
 
 In order to install a new version, just stop the service, replace the executable file (`dnscrypt-proxy`) with the new version, and start the service again.
-
---
-
-Are these instructions not clear? Wrong? Insufficient? This documentation page is a Wiki, so feel free to improve it!
