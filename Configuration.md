@@ -74,7 +74,7 @@ Now, `dnscrypt-proxy` will start, and connect to `exampledns`. Which, as defined
 Another server name, `exampledns2`, has been defined, but it is not being used yet. This is something we can do by changing the `server_names` property to:
 
 ```toml
-server_names = [`exampledns`, `exampledns2`]
+server_names = ['exampledns', 'exampledns2']
 ```
 
 `dnscrypt-proxy` will automatically balance the load across both servers. Which is pretty useless in this specific example since they both correspond to the same stamp, thus the same Google service, but things become more relevant with a more diverse set of DNS providers.
@@ -85,4 +85,4 @@ Manually adding static definitions doesn't scale. So, for resolvers that are not
 
 This is what we are going to see next.
 
-[Configuring server sources](Configuration-Sources)
+# [Configuring server sources](Configuration-Sources)
