@@ -5,7 +5,7 @@
   * [Linux](Installation-linux)
   * [pfsense](Installation-pfsense)
   * [pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
-* [Configuration](Basic-dnscrypt-proxy.toml-editing)
+* [Configuration](Configuration)
 * [Server sources](DNS-server-sources)
 * [Public Blacklists and other configuration files](Public-blacklists)
 * [Building from source](building)
