@@ -105,6 +105,8 @@ Now, register this as a system service (still with `root` privileges):
 ./dnscrypt-proxy -service install
 ```
 
+This assumes that the executable and the configuration file are in the same directory. If you didn't follow these recommendations, you're on your own modifiying the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option.
+
 If it doesn't spit out any errors, this is great! Your Linux distribution is compatible with the built-in installer.
 
 Now that it's installed, it can be started:

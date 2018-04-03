@@ -70,7 +70,11 @@ There are quite a few files here, but you only need one, matching your operating
 
 So, download this file and extract it wherever you want. In can be in your home directory, in `/opt/dnscrypt-proxy`, or wherever you want, really.
 
-It is totally possible to have the executable file in one place, the configuration file in another place, the cache files elsewhere and the log files yet somewhere else. But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory. At least to start with, and to ensure that everything works as expected. Then, go crazy if you like. But please don't change everything before even starting the proxy once, and then complain that "it doesn't work". Start with something boring, and gradually tweak it. If you really need to.
+It is totally possible to have the executable file in one place, the configuration file in another place, the cache files elsewhere and the log files yet somewhere else.
+
+But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory. At least to start with, and to ensure that everything works as expected.
+
+Then, go crazy if you like. But please don't change everything before even starting the proxy once, and then complain that "it doesn't work". Start with something boring, and gradually tweak it. If you really need to.
 
 Also, do not change your DNS settings at this point.
 
@@ -166,6 +170,8 @@ Now, register this as a system service (still with `root` privileges):
 ```
 
 If it doesn't spit out any errors, this is great! Your Linux distribution is compatible with the built-in installer.
+
+This assumes that the executable and the configuration file are in the same directory. If you didn't follow these recommendations, you're on your own modifiying the unit files.
 
 Now that it's installed, it can be started:
 
