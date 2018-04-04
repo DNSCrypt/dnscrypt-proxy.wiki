@@ -245,4 +245,4 @@ In order to install a new version, just replace the executable file (`dnscrypt-p
 
 `dnscrypt-proxy` can be started with systemd. It can also handle sockets created by systemd ("socket activation").
 
-Since this is a complicated topic for experienced Linux users, there is a dedicated page: [dnscrypt-proxy with systemd](systemd.md).
+Since this is a complicated topic for experienced Linux users, there is a dedicated page: [dnscrypt-proxy with systemd](systemd).
