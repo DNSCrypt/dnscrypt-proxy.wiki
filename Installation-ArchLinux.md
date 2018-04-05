@@ -8,8 +8,7 @@ pacman -S dnscrypt-proxy
 Activate & start the systemd socket (defaults to port 53 for ipv4/ipv6), which will automatically start the service:
 
 ```sh
-systemctl enable dnscrypt-proxy.socket
-systemctl start dnscrypt-proxy.socket
+systemctl enable --now dnscrypt-proxy.socket
 ```
 
 Check that it successfully started:
