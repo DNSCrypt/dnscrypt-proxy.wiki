@@ -1,12 +1,15 @@
 # Installation on Arch Linux
 
-Simply enable the [testing repositories](https://wiki.archlinux.org/index.php/Official_repositories#community-testing) and install the dnscrypt-proxy package via the package manager.
+Install dnscrypt-proxy:
+```sh
+pacman -S dnscrypt-proxy
+```
 
-Activate & start the service:
+Activate & start the systemd socket (defaults to port 53 for ipv4/ipv6), which will automatically start the service:
 
 ```sh
-systemctl enable dnscrypt-proxy.service
-systemctl start dnscrypt-proxy.service
+systemctl enable dnscrypt-proxy.socket
+systemctl start dnscrypt-proxy.socket
 ```
 
 Check that it successfully started:
