@@ -1,12 +1,6 @@
 # Installation on Arch Linux
 
-The generic [instructions for Linux](Installation-linux) should work fine on Arch Linux.
-
-If you are using AUR, there is a package you can install instead. Its name is `dnscrypt-proxy-go`.
-
-```sh
-yaourt -S dnscrypt-proxy-go
-```
+Simply enable the [testing repositories](https://wiki.archlinux.org/index.php/Official_repositories#community-testing) and install the dnscrypt-proxy package via the package manager.
 
 Activate & start the service:
 
@@ -28,4 +22,4 @@ dnscrypt-proxy is ready - live servers:
 dnscrypt-proxy is now listening on 127.0.0.1:53
 ```
 
-Doesn't work? Remove the package and following the generic instructions instead.
+Doesn't work? Remove the package and following the [generic instructions](Installation-linux) instead.
