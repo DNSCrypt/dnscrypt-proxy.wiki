@@ -88,3 +88,5 @@ If you use some other server software, you can use the [DNS stamp calculator](ht
 Finally, the resulting list need to be signed with [Minisign](https://jedisct1.github.io/minisign/), which is way easier to use than PGP, and produces very short keys and signatures.
 
 For security purposes, `dnscrypt-proxy` will not accept lists that are not signed.
+
+# [Load Balancing Options](Load-Balancing-Options)
