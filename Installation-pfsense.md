@@ -12,6 +12,7 @@ tar -zxf dnscrypt-proxy-freebsd_arm-2.0.8.tar.gz -C dnscrypt-proxy-freebsd_arm-2
 mv dnscrypt-proxy-freebsd_arm-2.0.8/freebsd-arm/dnscrypt-proxy /usr/local/bin/dnscrypt-proxy
 chown root:root /usr/local/bin/dnscrypt-proxy
 chmod +x /usr/local/bin/dnscrypt-proxy
+mkdir /usr/local/etc/dnscrypt-proxy
 cp dnscrypt-proxy-freebsd_arm-2.0.8/freebsd-arm/example-dnscrypt-proxy.toml /usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml
 ```
 
