@@ -17,7 +17,7 @@ First, you don't have to manually enter names and stamps any more. In fact, the 
 For example, the `public-resolvers` list above is loaded by the example configuration file. So you can use any resolver names it contains without having to provide any other information. This, for example, should work out of the box:
 
 ```toml
-resolver_names = ['scaleway-fr', 'cloudflare']
+server_names = ['scaleway-fr', 'cloudflare']
 ```
 
 Just as a static configuration would, creating and maintaining these lists still requires work. But instead of requiring everyone to do the exact same work, this can be done at a single place, and then shared online.
