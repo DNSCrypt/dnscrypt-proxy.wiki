@@ -126,4 +126,4 @@ would block Youtube only between 23:00 and 7:00.
 
 In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blacklisted, and time-based exceptions will be defined in the whitelist.
 
-# [Load-balancing options](Load-Balancing-Options)
+# [Cloaking](Cloaking)
