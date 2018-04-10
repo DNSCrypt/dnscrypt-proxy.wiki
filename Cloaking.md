@@ -2,8 +2,6 @@
 
 Cloaking is a `HOSTS` (or `/etc/hosts`) file on steroids.
 
-It can map a name, but also a pattern, to any IP, or to the IP of another name.
-
 An example is worth a thousands words:
 
 ```text
@@ -11,7 +9,10 @@ example.com 192.168.2.37
 ```
 
 The above rule means that `dnscrypt-proxy` will return `192.168.2.37` as a response to a query for `example.com` or even `www.example.com`.
+
 Maybe the actual IP address of this name is totally different. But the proxy will override it, and not even send the query to the DNS resolver. It will directly send an response with this IP to all clients.
+
+The domain doesn't even have to exist: the IP will be returned as if it did.
 
 This can be extremely useful if you develop websites and want to test them using their real name, while directing the traffic to your local computer.
 
@@ -45,4 +46,4 @@ Target names are resolved and `CNAME` records are flattened. If the IP address f
 
 Unlike `HOSTS` files, `dnscrypt-proxy`'s cloaking module can scale to large number of rules with no significant speed penalty.
 
-[Load-balancing options](Load-Balancing-Options)
+[Forwarding](Forwarding)

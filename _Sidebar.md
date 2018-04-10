@@ -11,6 +11,7 @@
   * [Making things go fast](Caching)
   * [Filtering](Filters)
   * [Cloaking](Cloaking)
+  * [Forwarding](Forwarding)
   * [Load-balancing options](Load-Balancing-Options)
 * [Server sources](DNS-server-sources)
 * [Public Blacklists and other configuration files](Public-blacklists)
