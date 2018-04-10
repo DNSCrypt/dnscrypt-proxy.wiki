@@ -141,4 +141,4 @@ Finally, the resulting list need to be signed with [Minisign](https://jedisct1.g
 
 For security purposes, `dnscrypt-proxy` will not accept lists that are not signed.
 
-# [Making this go fast](Caching)
+# [Making things go fast](Caching)
