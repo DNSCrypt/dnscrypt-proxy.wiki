@@ -8,6 +8,7 @@
 * [Configuration](Configuration)
   * [Getting started](Configuration)
   * [Configuring sources](Configuration-Sources)
+  * [Making this go fast](Caching)
   * [Load Balancing Options](Load-Balancing-Options)
 * [Server sources](DNS-server-sources)
 * [Public Blacklists and other configuration files](Public-blacklists)

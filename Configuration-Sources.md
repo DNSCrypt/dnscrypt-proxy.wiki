@@ -89,4 +89,4 @@ Finally, the resulting list need to be signed with [Minisign](https://jedisct1.g
 
 For security purposes, `dnscrypt-proxy` will not accept lists that are not signed.
 
-# [Load Balancing Options](Load-Balancing-Options)
+# [Making this go fast](Caching)
