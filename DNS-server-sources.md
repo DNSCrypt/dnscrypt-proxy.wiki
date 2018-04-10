@@ -35,16 +35,6 @@ URL: https://download.dnscrypt.info/dnscrypt-resolvers/v2/public-resolvers.md
 
 minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
-## Public resolvers sorted by country
-
-Country-specific feeds
-
-List maintained by [mastad0n](https://github.com/mastad0n)
-
-List of URLs are available here: https://mastad0n.github.io/
-
-minisign_key: `RWQ2ITcpSLrSUZKNN1WkheeG7A6vVkBSPbAUKQrTismFrpTjBuFELeZb`
-
 ## Mirrors
 
 Mirrors of Frank Denis lists' maintained by evilvibes
