@@ -65,6 +65,58 @@ The `refresh_delay` and `prefix` properties are optional.
 
 Manually downloading the files is not recommended, but if you have a good reason to do so, just remove the `urls` property. Downloaded files will still be cache files, and will expire after `refresh_delay` hours. If this is not what you want, either make sure to download updates regularily, or bump `refresh_delay` up.
 
+## Filters
+
+A list can include servers of very different properties. Some of these servers may only be accessible using IPv6. Some may not store any logs, some may. Some do DNSSEC validation, some don't.
+
+Even if a list contains many resolvers, you have the ability to use only the ones matching your requirements. In order to do so, the following properties can be adjusted:
+
+```toml
+# Use servers reachable over IPv4
+ipv4_servers = true
+
+# Use servers reachable over IPv6 -- Do not enable if you don't have IPv6 conne$
+ipv6_servers = false
+
+# Use servers implementing the DNSCrypt protocol
+dnscrypt_servers = true
+
+# Use servers implementing the DNS-over-HTTPS protocol
+doh_servers = true
+
+# Server must support DNS security extensions (DNSSEC)
+require_dnssec = false
+
+# Server must not log user queries (declarative)
+require_nolog = true
+
+# Server must not enforce its own blacklist (for parental control, ads blocking...)
+require_nofilter = true
+```
+
+If you require servers to support DNSSEC and no logs, but use a list that doesn't have any matching these criteria, the proxy will not be able to start, since no resolvers are valid for your selection.
+
+This applies to the case where `server_names` is empty, which means "use all the resolvers, from all lists, matching the criteria".
+
+If you explicitly list the resolvers you want to use in `server_names`, your choice will be respected no matter how the filters are configured.
+
+For example, with the following configuration:
+
+```toml
+server_names = []
+require_dnssec = true
+```
+
+`cisco` will not be used even if found in the sources, because it doesn't support DNSSEC.
+
+But adding explicit names instead of letting the proxy find the fastest among all choices automatically:
+
+```toml
+server_names = ['cisco', 'cisco-ipv6']
+```
+
+will use the listed set of resolvers, no matter what the filters are.
+
 ## Where to find more sources?
 
 This very documentation has a set of sources you can use: [public server sources](DNS-server-sources).

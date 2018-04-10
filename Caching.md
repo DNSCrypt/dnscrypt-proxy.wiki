@@ -55,4 +55,4 @@ In most cases, the default cache settings don't need to be changed.
 
 You can check that the cache works by using a tool such as `dig` to send a DNS query. Send the same query twice: the second time should get an instantaneous response.
 
-# [Load Balancing Options](Load-Balancing-Options)
+# [Load-balancing options](Load-Balancing-Options)
