@@ -64,6 +64,14 @@ Only prefix matching and exact matching make sense for IP addresses. Therefore, 
 
 A name can be whitelisted even if it wouldn't have been blocked by a blacklist. Since whitelists have their own log file, this can be used to log only names matching specific patterns, without blocking them.
 
+## Public blacklists
+
+Instead of building blacklists from scratch, you can use some of the available ones, listed here:
+
+### [Public blacklists](Public-blacklists)
+
+Anybody can maintain a blacklist and share it online. Don't hesitate to do so, and to add links to that wiki page!
+
 ## Time-based filters
 
 By default, a rule has permanent validity.

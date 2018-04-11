@@ -1,10 +1,22 @@
 # Public blacklists and other presets for DNSCrypt-Proxy
 
+## generate-domains-blacklist.py
+
+The `dnscrypt-proxy` source code includes a tool to fetch lists from remote locations, aggregate and optimized them, to finally build a clean blacklist that can be used with `dnscrypt-proxy`.
+
+This script is written in Python and is located in the [`utils/generate-domains-blacklists`](https://github.com/jedisct1/dnscrypt-proxy/tree/master/utils/generate-domains-blacklists) directory.
+
+Edit `domains-blacklist.conf`, `domains-whitelist.txt`, `domains-time-restricted.txt` and `domains-blacklist-local-additions.txt` according to your needs, and run this script to produce the final output.
+
+It can be run as a cron job.
+
 ## mybase
 
 https://download.dnscrypt.info/blacklists/domains/
 
 A domain-based blacklist made by aggregating multiple public feeds. Blocks trackers, ads and malware.
+
+Made using the above `generate-domains-blacklist.py` script with the default configuration.
 
 Updated daily and maintained by [Frank Denis](https://github.com/jedisct1).
 
