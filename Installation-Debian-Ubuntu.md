@@ -1,10 +1,41 @@
 # Installation on Debian and Ubuntu
 
-The generic [instructions for Linux](Installation-linux) should work fine on Debian and Ubuntu. Easier alternative on Ubuntu 16.04 LTS: 
+Debian and Ubuntu ship with old and unsupported `dnscrypt-proxy` package (1.9.x).
 
-* Download dnscrypt from the release page, extract, and `cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml`
-* `./dnscrypt-proxy`
-* dissable `dnsmasq` on NetworkManager. The configuration are in `/etc/NetworkManager/NetworkManager.conf`. Make the config look like this: 
+### Ubuntu PPA with DNSCrypt-proxy 2:
+
+```
+sudo add-apt-repository ppa:shevchuk/dnscrypt-proxy && \
+sudo apt update && \
+sudo apt install dnscrypt-proxy
+```
+
+Package also configures dnsmasq to use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscrypt-proxy`).
+
+DEB package should also work fine on Debian.
+
+---
+### Manual installation and configuration
+
+If you  want to install manually, generic [instructions for Linux](Installation-linux) should work fine on Debian and Ubuntu. Or just download dnscrypt-proxy from the releases page, extract, and `cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml`
+
+#### With dnsmasq
+If you use dnsmasq (default on Ubuntu), some configuration is needed:
+- dnsmasq listens on `127.0.0.1:53`, so configure dnscrypt-proxy to use something different (e.g. `127.0.2.1:53`, see `dnscrypt-proxy.socket` or `dnscrypt-proxy.toml`)
+- configure dnsmasq to use dnscrypt-proxy:
+
+    ```
+    sudo tee /etc/dnsmasq.d/dnscrypt-proxy << EOF
+    # Redirect everything to dnscrypt-proxy
+    server=127.0.2.1
+    no-resolv
+    proxy-dnssec
+    EOF
+    ```
+
+#### Without dnsmasq
+
+Disable `dnsmasq` on NetworkManager. The configuration are in `/etc/NetworkManager/NetworkManager.conf`. Make the config look like this: 
 
 ```
 [main]
@@ -20,5 +51,3 @@ managed=false
 * restart network manager `sudo service network-manager restart`
 * finally test with `./dnscrypt-proxy -resolve reddit.com`
 * if everything looks good `sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start`
-
-Do not install the `dnscrypt-proxy` distribution package, as it is old, and unsupported.
