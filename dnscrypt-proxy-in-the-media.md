@@ -5,7 +5,8 @@
 * [DNSCrypt Project Overview on Wikipedia](https://en.wikipedia.org/wiki/DNSCrypt)
 * [CK's Blog - DNSCrypt Setup Guides and project status overview](https://chefkochblog.wordpress.com/?s=dnscrypt)
 * [DNSCRYPT FÜR MEHR SICHERHEIT UND PRIVATSPHÄRE](https://itsecblog.de/dnscrypt-mehr-sicherheit-und-privatsphaere/)
-* [DNSCRypt-Proxyv2 /r/netsec via reddit](https://www.reddit.com/r/netsec/comments/7terks/dnscryptproxy_2/)
+* [dnscrypt-proxy v2 /r/netsec via reddit](https://www.reddit.com/r/netsec/comments/7terks/dnscryptproxy_2/)
+* [Ending DNS Hijacking with DNSCrypt](https://medium.com/@nykolas.z/ending-dns-hijacking-with-dnscrypt-1679e78b2c92)
 
 
 Todo:
