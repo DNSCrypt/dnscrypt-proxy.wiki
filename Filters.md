@@ -64,6 +64,10 @@ Only prefix matching and exact matching make sense for IP addresses. Therefore, 
 
 A name can be whitelisted even if it wouldn't have been blocked by a blacklist. Since whitelists have their own log file, this can be used to log only names matching specific patterns, without blocking them.
 
+Whitelists can be useful when you use a 3rd party blacklist and you want to make sure that some domains are always accessible.
+
+They can also be useful if you want to blacklist `*.example.com` but still allow `api.example.com`.
+
 ## Public blacklists
 
 Instead of building blacklists from scratch, you can use some of the available ones, listed here:
@@ -126,7 +130,7 @@ In order to apply a rule only when a schedule is active, the rule must be follow
 
 For example, the following rule in a blacklist:
 
-```toml
+```text
 *.youtube.* @time-to-sleep
 ```
 
