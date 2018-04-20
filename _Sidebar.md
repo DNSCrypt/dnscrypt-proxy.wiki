@@ -5,6 +5,7 @@
   * [Linux](Installation-linux)
   * [pfsense](Installation-pfsense)
   * [pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
+  * [OpenWRT](Installation-OpenWRT)
 * [Configuration](Configuration)
   * [Getting started](Configuration)
   * [Configuring sources](Configuration-Sources)
