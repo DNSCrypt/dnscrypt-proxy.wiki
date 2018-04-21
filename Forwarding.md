@@ -37,6 +37,6 @@ They will be tried in random order.
 
 Forwarding can make encrypted DNS and services incompatible with encrypted DNS play well with each other.
 
-But most people may want to only redirect their local domain (`for example`.localdomain`) to their router IP address.
+But most people may want to only redirect their local domain (for example `.localdomain`) to their router IP address.
 
 [Load-balancing options](Load-Balancing-Options)
