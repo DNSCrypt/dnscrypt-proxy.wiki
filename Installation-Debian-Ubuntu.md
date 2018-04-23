@@ -11,6 +11,8 @@ sudo apt update && \
 sudo apt install dnscrypt-proxy
 ```
 
+Do not upgrade from v1.x on Ubuntu Xenial. Instead first backup your systemd units (service and socket) then remove the old version and delete the systemd service file (keep the socket), then upgrade (replace artful with xenial in ppa sources.list). If you don't remove the old systemd unit service, the upgrade will not replace it and the new version will attempt to be started using the old systemd unit, which will fail.
+
 Package also configures dnsmasq to use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscrypt-proxy`).
 
 The same package should also work fine on Debian.
