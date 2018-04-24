@@ -1,6 +1,7 @@
 # Installation on Arch Linux
 
 Install dnscrypt-proxy:
+
 ```sh
 pacman -S dnscrypt-proxy
 ```
@@ -16,3 +17,5 @@ Check that it successfully started:
 ```sh
 systemctl status dnscrypt-proxy.service
 ```
+
+Doesn't work? Remove the package and following the [generic instructions](Installation-linux) instead.
