@@ -58,3 +58,11 @@ Change your DNS settings to the configured IP address and check that everything 
 should return one of the chosen DNS servers instead of your ISP's resolver.
 
 3.  Register as a system service.
+
+### Verification of downloaded files
+
+Pre-compiled binaries can be verified with [Minisign](https://jedisct1.github.io/minisign/):
+
+```sh
+minisign -Vm dnscrypt-proxy-*.tar.gz -P RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5
+```
