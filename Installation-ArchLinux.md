@@ -15,6 +15,7 @@ systemctl enable --now dnscrypt-proxy.socket
 Check that it successfully started:
 
 ```sh
+systemctl status dnscrypt-proxy.socket
 systemctl status dnscrypt-proxy.service
 ```
 
