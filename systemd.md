@@ -12,13 +12,14 @@ In order to use systemd sockets, and only these, the `listen_addresses` property
 listen_addresses = []
 ```
 
-If you get this message:
+While using socket activation, following warnings are expected and can be safely ignored:
 
 ```
 systemd[1]: dnscrypt-proxy.socket: TCP_NODELAY failed: Protocol not available
+systemd[1]: dnscrypt-proxy.socket: TCP_DEFER_ACCEPT failed: Protocol not available
 ```
 
-do not use system socket activation. Edit the `dnscrypt-proxy.service` unit, remove the `.socket` dependency and put IP addresses back in the `listen_addresses` property of the configuration file.
+They happen because systemd tries to apply TCP only options for UDP socket. This shouldn't affect functionality.
 
 --
 
