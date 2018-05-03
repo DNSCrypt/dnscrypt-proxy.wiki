@@ -37,6 +37,7 @@ docker update --restart=unless-stopped dnscrypt-server-new
 5. Restore the keys to the new container (first deleting the short-term keys):
 
 ```
+docker start dnscrypt-server-new
 docker exec dnscrypt-server-new rm -rf /opt/dnscrypt-wrapper/etc/keys/short-term
 docker cp ~/keys/. dnscrypt-server-new:/opt/dnscrypt-wrapper/etc/keys
 docker restart dnscrypt-server-new
