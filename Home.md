@@ -6,7 +6,7 @@
 
 ---
 
-This page is the official wiki and a documentation. 
+This page is the official wiki and a documentation. An official community driven Chat channel can be found [here](https://github.com/jedisct1/dnscrypt-proxy/issues/326). 
 
 Anybody can update its content and add new pages to make it great and useful.
 
