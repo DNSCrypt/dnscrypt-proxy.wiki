@@ -117,8 +117,6 @@ Now that it's installed, it can be started:
 
 Done!
 
-If it does spit out errors, steps to your Linux distribution are required. Stay calm, do not drink coffee but hit the gym instead, then look for specific instructions.
-
 Want to stop the service?
 
 ```sh
