@@ -87,6 +87,12 @@ config interface 'lan'
         option dns '127.0.0.53'
 ```
 
+## Optional: configure the WAN interface the same way
+
+Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
+
+In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`.
+
 ## Check that your queries are using the proxy:
 
 ```sh
