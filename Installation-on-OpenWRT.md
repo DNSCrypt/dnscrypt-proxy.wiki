@@ -84,7 +84,7 @@ config interface 'lan'
         option ipaddr '192.168.1.1'
         option netmask '255.255.255.0'
         option ip6assign '60'
-        option dns '127.0.0.53 1.1.1.1'
+        option dns '127.0.0.53'
 ```
 
 ## Check that your queries are using the proxy:
