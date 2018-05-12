@@ -20,7 +20,6 @@ rc-service dnscrypt-proxy start
 * With systemd
 
 ```sh
-sed -i 's|\['\''127\.0\.0\.1:53'\'', '\''\[::1\]:53'\''\]|\[\]|g' /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 systemctl enable dnscrypt-proxy.service --now
 ```
 
