@@ -21,7 +21,7 @@ example.com 192.168.2.44
 example.net 114.114.114.114
 ```
 
-Here, queries for `example.com` and `example.net` will not go through DNSCrypt or DNS-over-HTTP. They will be exceptions, sent using regular DNS, to other DNS servers: `192.168.2.44` and `114.114.114.114`.
+Here, queries for `example.com` and `example.net` will not go through DNSCrypt or DNS-over-HTTP/2. They will be exceptions, sent using regular DNS, to other DNS servers: `192.168.2.44` and `114.114.114.114`.
 
 This is different from [cloaking](Cloaking): the IP address is the IP address of a DNS resolver, not the IP address returned to the client.
 

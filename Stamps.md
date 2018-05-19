@@ -40,7 +40,7 @@ For example, a server that supports DNSSEC, stores logs, but doesn't block anyth
 
 The stamp is encoded using the URL-safe variant of base64.
 
-## DNS-over-HTTP2 stamps
+## DNS-over-HTTP/2 stamps
 
 Format:
 
