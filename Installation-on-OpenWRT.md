@@ -2,7 +2,7 @@
 
 ## Download
 
-Download the proper binary from the [releases](https://github.com/jedisct1/dnscrypt-proxy/releases) page. Get the right binary for your architecture. If you get a strange `parse error` later when trying to run the executable file, chances are that you didn't pick the right file for the CPU of your router. Install ca-bundle. 
+Download the proper binary from the [releases](https://github.com/jedisct1/dnscrypt-proxy/releases) page. Get the right binary for your architecture. If you get a strange `parse error` later when trying to run the executable file, chances are that you didn't pick the right file for the CPU of your router.
 
 ## Optional: compress the executable
 
@@ -51,7 +51,7 @@ Type:
 dnscrypt-proxy -config /etc/config/dnscrypt-proxy -check
 ```
 
-And watch for possible errors.
+And watch for possible errors. If you do get an error make sure you have ca-bundle package installed. 
 
 Looks good? Start it for real:
 
