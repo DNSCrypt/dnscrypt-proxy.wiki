@@ -12,6 +12,12 @@ Activate & start the systemd socket (defaults to port 53 for ipv4), which will a
 systemctl enable --now dnscrypt-proxy.socket
 ```
 
+Alternatively you can activate & start systemd service without using socket:
+
+```sh
+systemctl enable --now dnscrypt-proxy.service
+```
+
 Check that it successfully started:
 
 ```sh
