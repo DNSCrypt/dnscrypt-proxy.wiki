@@ -40,15 +40,21 @@ Then use `ssh` to log on the router and type:
 
 ```sh
 chmod +x /usr/sbin/dnscrypt-proxy
-chmod +x /etc/config/dnscrypt-proxy
 ```
+## Install the ca-bundle package on the router
+
+Type:
+
+```sh
+opkg update
+opkg install ca-bundle
 
 ## Check that the proxy is properly installed
 
 Type:
 
 ```sh
-dnscrypt-proxy -config /etc/config/dnscrypt-proxy -check
+dnscrypt-proxy -config /etc/config/dnscrypt-proxy.toml -check
 ```
 
 And watch for possible errors. If you do get an error make sure you have ca-bundle package installed. 
