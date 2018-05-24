@@ -43,11 +43,14 @@ chmod +x /usr/sbin/dnscrypt-proxy
 ```
 ## Install the ca-bundle package on the router
 
+The ca-bundle package is not installed by default in OpenWRT/LEDE, which will cause issues if not installed. 
+
 Type:
 
 ```sh
 opkg update
 opkg install ca-bundle
+```
 
 ## Check that the proxy is properly installed
 
@@ -57,7 +60,7 @@ Type:
 dnscrypt-proxy -config /etc/config/dnscrypt-proxy.toml -check
 ```
 
-And watch for possible errors. If you do get an error make sure you have ca-bundle package installed. 
+And watch for possible errors. 
 
 Looks good? Start it for real:
 
