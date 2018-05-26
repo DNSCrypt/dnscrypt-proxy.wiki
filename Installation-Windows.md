@@ -82,7 +82,7 @@ The message `bare keys cannot contain '\n'` typically means that there is a synt
 
 Type `./dnscrypt-proxy` to start the server, and `Control`-`C` to stop it. Test, tweak, stop, test, tweak, stop until you are satisfied.
 
-Are you satisfied? Good, let's jump to step 6!
+Are you satisfied? Good, let's jump to step 5!
 
 ### Step 5: install the proxy as a system service
 
