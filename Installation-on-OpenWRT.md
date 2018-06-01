@@ -34,7 +34,7 @@ Use `scp` to copy:
 
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
-* [This `init.d` file](https://github.com/chuacw/DNS-over-HTTPS-for-OpenWRT/blob/master/dnscrypt-proxy) by @chuacw to `/etc/init.d/`.
+* [This `init.d` file](https://github.com/etam/DNS-over-HTTPS-for-OpenWRT/blob/master/dnscrypt-proxy) by @etam to `/etc/init.d/`.
 
 Then use `ssh` to log on the router and type:
 
