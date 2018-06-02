@@ -6,7 +6,7 @@ In this example I choose: **Frankfurt**
 
 ![](https://raw.githubusercontent.com/bitbeans/docs/master/img/vultr.com/step1.PNG)
 
-Select Server Type: **Application** -> **Docker**
+Select Server Type: **Application** -> **Docker** -> **Cent OS 7**
 
 ![](https://raw.githubusercontent.com/bitbeans/docs/master/img/vultr.com/step2.PNG)
 
