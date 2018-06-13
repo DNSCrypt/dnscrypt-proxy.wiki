@@ -52,10 +52,10 @@ And now, for something intense, go to the dnscrypt-proxy directory, and type:
 
 Does it look like it started properly? If not, try to find out why. Here are some hints:
 
-* `dnscrypt-proxy.toml: no such file or directory`: copy the example configuration file as `dnscrypt-proxy.toml` as documented above.
-* `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't downlaod the correct file for your operating system and CPU.
-* `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
-* `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the DNS port. Maybe something else, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one.
+- `dnscrypt-proxy.toml: no such file or directory`: copy the example configuration file as `dnscrypt-proxy.toml` as documented above.
+- `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't downlaod the correct file for your operating system and CPU.
+- `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
+- `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the DNS port. Maybe something else, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one.
 
 No errors? Amazing!
 
@@ -156,3 +156,31 @@ In order to install a new version, just replace the executable file (`dnscrypt-p
 This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control dnscrypt-proxy usage from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
+
+### `127.0.0.1:53: bind: address already in use`
+
+`mDNSResponder` listens to port 53 when applications using the native hypervisor run. Docker is an example of an application using this.
+
+`mDNSResponser` also listens to port 53 when Internet sharing has been enabled.
+
+This is quite annoying, because at the same time, OSX doesn't allow specifying a specific port for DNS queries. And `mDNSResponder`'s DNS proxy listens to all IPs, effectively preventing another local resolver or proxy from running.
+
+Fortunately, `mDNSResponder`'s DNS proxy can be disabled in its configuration file: `/System/Library/LaunchDaemons/com.apple.mDNSResponder.plist`
+
+Change
+
+```xml
+                <key>com.apple.mDNSResponder.dnsproxy</key>
+                <true/>
+```
+
+to
+
+```xml
+                <key>com.apple.mDNSResponder.dnsproxy</key>
+                <false/>
+```
+
+But that file being in `/System`, changing it requires [disabling SIP](http://apple.stackexchange.com/questions/208478/how-do-i-disable-system-integrity-protection-sip-aka-rootless-on-os-x-10-11).
+
+Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
