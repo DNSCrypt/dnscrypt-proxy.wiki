@@ -69,40 +69,32 @@ Looks good? Start it for real:
 /etc/init.d/dnscrypt-proxy start
 ```
 
-## Configure the LAN interface to use the proxy
-
-### Using the LUCI web interface:
-
-Go to `Network`/`Interfaces`/`LAN` and in the `Use custom DNS servers` field, enter: `127.0.0.53#60053` and hit `Save & Apply`.
+## Make the proxy the effective DNS resolver
 
 ### Using the command line:
 
-Edit `/etc/config/network` to include the following line in the `config interface 'lan'` section:
+Edit section `config dnsmasq` in file `/etc/config/dhcp` to remove the following line:
 
 ```text
-option dns '127.0.0.53#60053'
+option resolvfile '/tmp/resolv.conf.auto'
 ```
 
-Example:
+And add the following line:
 
 ```text
-config interface 'lan'
-        option type 'bridge'
-        option ifname 'eth1.1'
-        option proto 'static'
-        option ipaddr '192.168.1.1'
-        option netmask '255.255.255.0'
-        option ip6assign '60'
-        option dns '127.0.0.53#60053'
+list server '127.0.0.53#60053'
 ```
 
-## Optional: configure the WAN interface the same way
+## Optional: Add fallback DNS servers
 
-Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
+In addition to `127.0.0.53`, you may want to enter the IP address of a backup DNS server to be used when the proxy (or its secure upstream resolver) is unavailable. For example you can use `1.0.0.1` or `9.9.9.9` as fallback servers. To add additional servers you may add multiple `list server` lines under `config dnsmasq` in `/etc/config/dhcp` like so:
+```text
+list server '127.0.0.53#60053'
+list server '1.0.0.1'
+list server '9.9.9.9'
+```
 
-In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`, like so: `option dns '127.0.0.53 1.0.0.1 9.9.9.9'`.
-
-Warning: By default [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html) will query in parallel all DNS servers specified. To only query the fallback DNS servers when the preferred, secure DNS, is unreachable, make sure you set the `strictorder` option in the `config dnsmasq` section of the `/etc/config/dhcp` file like so: `option strictorder '1'`.
+Warning: By default [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html) will query in parallel all DNS servers specified. To only query the fallback DNS servers when the preferred, secure DNS, is unreachable, make sure you set the `strictorder` option in the `config dnsmasq` section in `/etc/config/dhcp` like so: `option strictorder '1'`.
 
 ## Check that your queries are using the proxy:
 
