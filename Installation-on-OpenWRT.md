@@ -100,7 +100,9 @@ config interface 'lan'
 
 Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
 
-In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`.
+In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`, like so: `option dns '127.0.0.53 1.0.0.1 9.9.9.9'`.
+
+Warning: By default dnsmasq will query in parallel all DNS servers specified. To only query the fallback DNS servers when the preferred, secure DNS, is unreachable, make sure you set the `strict-order` option in the `config dnsmasq` section of the `/etc/config/dhcp` file like so: `option strict-order '1'`.
 
 ## Check that your queries are using the proxy:
 
