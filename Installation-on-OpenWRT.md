@@ -25,7 +25,7 @@ listen_addresses = ['127.0.0.1:53', '[::1]:53']
 to:
 
 ```toml
-listen_addresses = ['127.0.0.53:53']
+listen_addresses = ['127.0.0.53:60053']
 ```
 
 ## Install the files on the router
@@ -73,14 +73,14 @@ Looks good? Start it for real:
 
 ### Using the LUCI web interface:
 
-Go to `Network`/`Interfaces`/`LAN` and in the `Use custom DNS servers` field, enter: `127.0.0.53` and hit `Save & Apply`.
+Go to `Network`/`Interfaces`/`LAN` and in the `Use custom DNS servers` field, enter: `127.0.0.53#60053` and hit `Save & Apply`.
 
 ### Using the command line:
 
 Edit `/etc/config/network` to include the following line in the `config interface 'lan'` section:
 
 ```text
-option dns '127.0.0.53'
+option dns '127.0.0.53#60053'
 ```
 
 Example:
@@ -93,7 +93,7 @@ config interface 'lan'
         option ipaddr '192.168.1.1'
         option netmask '255.255.255.0'
         option ip6assign '60'
-        option dns '127.0.0.53'
+        option dns '127.0.0.53#60053'
 ```
 
 ## Optional: configure the WAN interface the same way
@@ -102,7 +102,7 @@ Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unche
 
 In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`, like so: `option dns '127.0.0.53 1.0.0.1 9.9.9.9'`.
 
-Warning: By default dnsmasq will query in parallel all DNS servers specified. To only query the fallback DNS servers when the preferred, secure DNS, is unreachable, make sure you set the `strict-order` option in the `config dnsmasq` section of the `/etc/config/dhcp` file like so: `option strict-order '1'`.
+Warning: By default [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html) will query in parallel all DNS servers specified. To only query the fallback DNS servers when the preferred, secure DNS, is unreachable, make sure you set the `strict-order` option in the `config dnsmasq` section of the `/etc/config/dhcp` file like so: `option strict-order '1'`.
 
 ## Check that your queries are using the proxy:
 
