@@ -52,6 +52,6 @@ managed=false
 
 * Go to network configuration applet. Click `Wifi Icon` > Edit Connections > `Click on Wired Connection 1` (if you use wired) or the Wifi name that you currently used and click `Edit`.  
 * In the `Editing...` window, click IPv4 settings, choose `Automatic (DHCP) address only` on the method. Finally add `127.0.0.1` in the `DNS servers`
-* restart network manager `sudo service network-manager restart`
+* restart network manager `sudo service network-manager restart` or `sudo systemctl restart NetworkManager`
 * finally test with `./dnscrypt-proxy -resolve reddit.com`
 * if everything looks good `sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start`
