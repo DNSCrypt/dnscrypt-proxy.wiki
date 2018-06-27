@@ -145,6 +145,7 @@ $ sudo ./dnscrypt-proxy -service start
 ## Test
 ```sh
 $ dnscrypt-proxy -resolve github.com
-$ nslookup dnscrypt.info  # Should show Server matching nameserver in resolv.conf
-$ sudo tcpdump  # Should include resolver2.opendns.com.https if using cisco
+$ nslookup dnscrypt.info  # Should show Server matching nameserver, e.g. 127.0.0.1 in resolv.conf
+$ nslookup -type=txt debug.opendns.com.  # Should show `text` "dnscrypt enabled".
+$ sudo tcpdump  # Should for example include resolver2.opendns.com.https if using cisco
 ```
