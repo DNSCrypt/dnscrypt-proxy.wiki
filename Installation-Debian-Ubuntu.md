@@ -3,7 +3,9 @@
 Debian and Ubuntu ship with old and unsupported `dnscrypt-proxy` package (1.9.x).
 Use the procedure below to install a current version instead.
 
-### Ubuntu PPA with DNSCrypt-proxy 2:
+## Installation
+
+### Ubuntu PPA with DNSCrypt-proxy 2
 
 ```sh
 sudo add-apt-repository ppa:shevchuk/dnscrypt-proxy && \
@@ -17,16 +19,17 @@ Package also configures dnsmasq to use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscr
 
 The same package should also work fine on Debian.
 
----
-
-### Manual installation and configuration
+### Manual installation
 
 If you  want to install manually, generic [instructions for Linux](Installation-linux) should work fine on Debian and Ubuntu. Or just download dnscrypt-proxy from the releases page, extract, and `cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml`
 
-#### With dnsmasq
-If you use dnsmasq (default on Ubuntu), some configuration is needed:
-- dnsmasq listens on `127.0.0.1:53`, so configure dnscrypt-proxy to use something different (e.g. `127.0.2.1:53`, see `dnscrypt-proxy.socket` or `dnscrypt-proxy.toml`)
-- configure dnsmasq to use dnscrypt-proxy:
+## Configuration
+
+### Configure dnsmasq
+#### Proceeding with dnsmasq
+If you want to continue to use dnsmasq (default on Ubuntu), some configuration is needed:
+- dnsmasq listens on `127.0.0.1:53`, so configure dnscrypt-proxy to use something different (e.g. `127.0.2.1:53`, see `dnscrypt-proxy.socket` or `listen_addresses` in `dnscrypt-proxy.toml`)
+- configure dnsmasq to use dnscrypt-proxy if file not already configured:
 
  ```sh
 sudo tee /etc/dnsmasq.d/dnscrypt-proxy << EOF
@@ -37,9 +40,8 @@ proxy-dnssec
 EOF
 ```
 
-#### Without dnsmasq
-
-Disable `dnsmasq` on NetworkManager. The configuration are in `/etc/NetworkManager/NetworkManager.conf`. Make the config look like this: 
+#### Proceeding without dnsmasq
+dnsmasq performs caching, as does dnscrypt-proxy v2. As such, dnsmasq can effectively be disabled. To disable `dnsmasq` for NetworkManager, make the `/etc/NetworkManager/NetworkManager.conf` file look like this: 
 
 ```text
 [main]
@@ -49,7 +51,7 @@ plugins=ifupdown,keyfile,ofono
 [ifupdown]
 managed=false
 ```
-
+### Other config
 <!--* Go to network configuration applet. Click `Wifi Icon` > Edit Connections > `Click on Wired Connection 1` (if you use wired) or the Wifi name that you currently used and click `Edit`. In the `Editing...` window, click IPv4 settings, choose `Automatic (DHCP) address only` on the method. Finally add `127.0.0.1` in the `DNS servers`-->
 * Using `sudo nano /etc/resolvconf/resolv.conf.d/head`, append `nameserver 127.0.0.1`. Next, run `sudo resolvconf -u`.  
 * Restart network manager `sudo service network-manager restart` or `sudo systemctl restart NetworkManager`
