@@ -60,7 +60,8 @@ $ cd /etc/dnscrypt-proxy
 $ sudo cp dnscrypt-proxy.toml dnscrypt-proxy.toml.original  # non-idempotent
 ```
 
-Depending on your requirements, configure as in the diff below. At a minimum, consider configuring `listen_addresses`. Note that a selection of 'cisco' for `server_names` corresponds to OpenDNS.
+Depending on your requirements, configure as in the diff below. At a minimum, consider configuring `listen_addresses`. Suitable values for `server_names` can be selected from `public-resolvers.md`. Note that a selection of 'cisco' for `server_names` corresponds to OpenDNS.
+
 ```sh
 $ sudo nano dnscrypt-proxy.toml
 
