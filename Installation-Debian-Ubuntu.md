@@ -92,7 +92,7 @@ $ diff dnscrypt-proxy.toml.original dnscrypt-proxy.toml
 
 ### Configure resolv.conf
 
-
+#### Using cmdline
 This is just one way to get the nameserver persistently added to `resolv.conf`.
 
 Create a file `resolv.conf.override` as below. Match the permissions and owner. Here, 127.0.0.1 comes from `listen_addresses` in `dnscrypt-proxy.toml`.
@@ -118,6 +118,10 @@ if [ "$2" = "up" ]; then
   cp -f /etc/resolv.conf.override /run/resolvconf/resolv.conf
 fi
 ```
+
+#### Using GUI
+* Go to network configuration applet. Click `Wifi Icon` > Edit Connections > `Click on Wired Connection 1` (if you use wired) or the Wifi name that you currently used and click `Edit`.
+* In the `Editing...` window, click IPv4 settings, choose `Automatic (DHCP) address only` on the method. Finally add `127.0.0.1` in the `DNS servers`
 
 ### Other config
 * Restart network manager `sudo service network-manager restart` or `sudo systemctl restart NetworkManager`
