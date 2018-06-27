@@ -60,7 +60,7 @@ $ cd /etc/dnscrypt-proxy
 $ sudo cp dnscrypt-proxy.toml dnscrypt-proxy.toml.original  # non-idempotent
 ```
 
-Depending on your requirements, configure as in the diff below. At a minimum, consider configuring `listen_addresses`.
+Depending on your requirements, configure as in the diff below. At a minimum, consider configuring `listen_addresses`. Note that a selection of 'cisco' for `server_names` corresponds to OpenDNS.
 ```sh
 $ sudo nano dnscrypt-proxy.toml
 
@@ -145,4 +145,5 @@ $ sudo ./dnscrypt-proxy -service start
 ```sh
 $ dnscrypt-proxy -resolve github.com
 $ nslookup dnscrypt.info  # Should show Server matching nameserver in resolv.conf
+$ sudo tcpdump  # Should include resolver2.opendns.com.https if using cisco
 ```
