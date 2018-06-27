@@ -53,9 +53,73 @@ proxy-dnssec
 EOF
 ```
 
+### Configure dnscrypt-proxy.toml
+
+```sh
+$ cd /etc/dnscrypt-proxy
+$ sudo cp dnscrypt-proxy.toml dnscrypt-proxy.toml.original  # non-idempotent
+```
+
+Depending on your requirements, configure as in the diff below. At a minimum, consider configuring `listen_addresses`.
+```sh
+$ sudo nano dnscrypt-proxy.toml
+
+$ diff dnscrypt-proxy.toml.original dnscrypt-proxy.toml
+1a2
+>
+30,31c31
+< # server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
+<
+---
+> server_names = ['cisco']
+36c36
+< listen_addresses = []
+---
+> listen_addresses = ['127.0.0.1:53']
+56c56
+< doh_servers = true
+---
+> doh_servers = false
+65c65
+< fallback_resolver = '9.9.9.9:53'
+---
+> # fallback_resolver = '9.9.9.9:53'
+171c171
+< ignore_system_dns = false
+---
+> ignore_system_dns = true
+```
+
+### Configure resolv.conf
+
+
+This is just one way to get the nameserver persistently added to `resolv.conf`.
+
+Create a file `resolv.conf.override` as below. Match the permissions and owner. Here, 127.0.0.1 comes from `listen_addresses` in `dnscrypt-proxy.toml`.
+
+```sh
+$ cd /etc
+$ ll resolv.conf.override
+-rwxrwxrwx 1 root root 172 Jun 26 20:38 resolv.conf.override*
+$ cat resolv.conf.override
+nameserver 127.0.0.1
+```
+
+Create a script `20-resolv-conf-override` as below. Match the permissions and owner.
+
+```sh
+$ cd /etc/NetworkManager/dispatcher.d
+$ ll 20-resolv-conf-override
+-rwxr-xr-x 1 root root 101 Jun 26 20:45 20-resolv-conf-override*
+$ cat 20-resolv-conf-override
+#!/bin/sh
+
+if [ "$2" = "up" ]; then
+  cp -f /etc/resolv.conf.override /run/resolvconf/resolv.conf
+fi
+```
+
 ### Other config
-<!--* Go to network configuration applet. Click `Wifi Icon` > Edit Connections > `Click on Wired Connection 1` (if you use wired) or the Wifi name that you currently used and click `Edit`. In the `Editing...` window, click IPv4 settings, choose `Automatic (DHCP) address only` on the method. Finally add `127.0.0.1` in the `DNS servers`-->
-* Using `sudo nano /etc/resolvconf/resolv.conf.d/head`, append `nameserver 127.0.0.1`. Next, run `sudo resolvconf -u`.  
 * Restart network manager `sudo service network-manager restart` or `sudo systemctl restart NetworkManager`
 * Finally test with `./dnscrypt-proxy -resolve reddit.com`
 * If everything looks good `sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start`
