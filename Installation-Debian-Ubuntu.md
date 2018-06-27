@@ -123,7 +123,26 @@ fi
 * Go to network configuration applet. Click `Wifi Icon` > Edit Connections > `Click on Wired Connection 1` (if you use wired) or the Wifi name that you currently used and click `Edit`.
 * In the `Editing...` window, click IPv4 settings, choose `Automatic (DHCP) address only` on the method. Finally add `127.0.0.1` in the `DNS servers`
 
-### Other config
-* Restart network manager `sudo service network-manager restart` or `sudo systemctl restart NetworkManager`
-* Finally test with `./dnscrypt-proxy -resolve reddit.com`
-* If everything looks good `sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start`
+### Start services
+If the PPA installer was used, restart the services:
+```sh
+$ sudo systemctl restart NetworkManager
+$ sudo systemctl restart dnscrypt-proxy
+```
+The older commands for the same are:
+```sh
+$ sudo service network-manager restart
+$ sudo service dnscrypt-proxy restart
+```
+
+If instead the installation was done manually:
+```sh
+$ sudo ./dnscrypt-proxy -service install
+$ sudo ./dnscrypt-proxy -service start
+```
+
+## Test
+```sh
+$ dnscrypt-proxy -resolve github.com
+$ nslookup dnscrypt.info  # Should show Server matching nameserver in resolv.conf
+```
