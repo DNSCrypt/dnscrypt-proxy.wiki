@@ -5,7 +5,7 @@ Use the procedure below to install a current version instead.
 
 ## Installation
 
-### Ubuntu PPA with DNSCrypt-proxy 2
+### Ubuntu PPA installation
 
 ```sh
 sudo add-apt-repository ppa:shevchuk/dnscrypt-proxy && \
@@ -28,7 +28,7 @@ If you  want to install manually, generic [instructions for Linux](Installation-
 ### Configure dnsmasq
 
 #### Proceeding without dnsmasq
-dnsmasq performs caching, as does dnscrypt-proxy v2. As such, dnsmasq can effectively be disabled. To disable `dnsmasq` for NetworkManager, make the `/etc/NetworkManager/NetworkManager.conf` file look like this: 
+dnsmasq performs caching, as does dnscrypt-proxy v2. As such, the redundant caching is unnecessary, and dnsmasq can effectively be disabled. To disable `dnsmasq` for NetworkManager, make the `/etc/NetworkManager/NetworkManager.conf` file look like this: 
 
 ```text
 [main]
