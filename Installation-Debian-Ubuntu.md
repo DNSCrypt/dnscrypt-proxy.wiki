@@ -26,6 +26,19 @@ If you  want to install manually, generic [instructions for Linux](Installation-
 ## Configuration
 
 ### Configure dnsmasq
+
+#### Proceeding without dnsmasq
+dnsmasq performs caching, as does dnscrypt-proxy v2. As such, dnsmasq can effectively be disabled. To disable `dnsmasq` for NetworkManager, make the `/etc/NetworkManager/NetworkManager.conf` file look like this: 
+
+```text
+[main]
+plugins=ifupdown,keyfile,ofono
+#dns=dnsmasq
+
+[ifupdown]
+managed=false
+```
+
 #### Proceeding with dnsmasq
 If you want to continue to use dnsmasq (default on Ubuntu), some configuration is needed:
 - dnsmasq listens on `127.0.0.1:53`, so configure dnscrypt-proxy to use something different (e.g. `127.0.2.1:53`, see `dnscrypt-proxy.socket` or `listen_addresses` in `dnscrypt-proxy.toml`)
@@ -40,17 +53,6 @@ proxy-dnssec
 EOF
 ```
 
-#### Proceeding without dnsmasq
-dnsmasq performs caching, as does dnscrypt-proxy v2. As such, dnsmasq can effectively be disabled. To disable `dnsmasq` for NetworkManager, make the `/etc/NetworkManager/NetworkManager.conf` file look like this: 
-
-```text
-[main]
-plugins=ifupdown,keyfile,ofono
-#dns=dnsmasq
-
-[ifupdown]
-managed=false
-```
 ### Other config
 <!--* Go to network configuration applet. Click `Wifi Icon` > Edit Connections > `Click on Wired Connection 1` (if you use wired) or the Wifi name that you currently used and click `Edit`. In the `Editing...` window, click IPv4 settings, choose `Automatic (DHCP) address only` on the method. Finally add `127.0.0.1` in the `DNS servers`-->
 * Using `sudo nano /etc/resolvconf/resolv.conf.d/head`, append `nameserver 127.0.0.1`. Next, run `sudo resolvconf -u`.  
