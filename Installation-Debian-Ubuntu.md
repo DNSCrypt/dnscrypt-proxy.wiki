@@ -93,6 +93,7 @@ $ diff dnscrypt-proxy.toml.original dnscrypt-proxy.toml
 < ignore_system_dns = false
 ---
 > ignore_system_dns = true
+```
 
 ### Configure resolv.conf
 
