@@ -60,19 +60,19 @@ $ cd /etc/dnscrypt-proxy
 $ sudo cp dnscrypt-proxy.toml dnscrypt-proxy.toml.original  # non-idempotent
 ```
 
-Depending on your requirements, configure as in the diff below. At a minimum, consider configuring `listen_addresses`. Suitable values for `server_names` can be selected from `public-resolvers.md`. Note that a selection of 'cisco' for `server_names` corresponds to OpenDNS.
+Depending on your requirements, configure as in the diff below. At a minimum, consider configuring `listen_addresses`. Suitable values for `server_names` can be selected from `public-resolvers.md`.
 
 ```sh
 $ sudo nano dnscrypt-proxy.toml
 
 $ diff dnscrypt-proxy.toml.original dnscrypt-proxy.toml
 1a2
->
+> 
 30,31c31
 < # server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
-<
+< 
 ---
-> server_names = ['cisco']
+> server_names = ['adguard-dns']
 36c36
 < listen_addresses = []
 ---
@@ -81,7 +81,11 @@ $ diff dnscrypt-proxy.toml.original dnscrypt-proxy.toml
 < doh_servers = true
 ---
 > doh_servers = false
-65c65
+68c68
+< require_nofilter = true
+---
+> require_nofilter = false
+165c165
 < fallback_resolver = '9.9.9.9:53'
 ---
 > # fallback_resolver = '9.9.9.9:53'
@@ -89,7 +93,6 @@ $ diff dnscrypt-proxy.toml.original dnscrypt-proxy.toml
 < ignore_system_dns = false
 ---
 > ignore_system_dns = true
-```
 
 ### Configure resolv.conf
 
@@ -146,7 +149,5 @@ $ sudo ./dnscrypt-proxy -service start
 ```sh
 $ dnscrypt-proxy -resolve github.com
 $ nslookup dnscrypt.info  # Should show Server matching nameserver, e.g. 127.0.0.1, in resolv.conf
-$ nslookup -type=txt debug.opendns.com.  # If using 'cisco', this should shows `text` "dnscrypt enabled".
-$ dig txt debug.opendns.com  # If using 'cisco', this should show `TXT` "dnscrypt enabled".
-$ sudo tcpdump  # Should show resolver, e.g. resolver2.opendns.com.https
+$ sudo tcpdump  # Should show specific resolver if it is not rotating
 ```
