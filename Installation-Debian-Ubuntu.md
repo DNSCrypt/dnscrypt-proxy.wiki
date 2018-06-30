@@ -149,6 +149,6 @@ $ sudo ./dnscrypt-proxy -service start
 ## Test
 ```sh
 $ dnscrypt-proxy -resolve github.com
-$ nslookup dnscrypt.info  # Should show Server matching nameserver, e.g. 127.0.0.1, in resolv.conf
+$ ping -c1 dnscrypt.info # Should show Server matching nameserver, e.g. 127.0.0.1, in resolv.conf
 $ sudo tcpdump  # Should show specific resolver if it is not rotating
 ```
