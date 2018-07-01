@@ -25,5 +25,5 @@
   - [Manually updating your DNSCrypt server](Manually-updating-your-DNSCrypt-server)
 - [DNS stamps specification](Stamps)
 - [Differences with dnscrypt-proxy v1](Differences-to-v1)
-- [DNSCrypt-Proxy in the media](dnscrypt-proxy-in-the-media)
+- [dnscrypt-proxy in the media](dnscrypt-proxy-in-the-media)
 - [Planned Features](planned-features)
