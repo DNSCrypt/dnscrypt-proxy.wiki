@@ -1,4 +1,4 @@
-# Installation on OpenWrt
+# Installation on OpenWRT
 
 ## Download
 
