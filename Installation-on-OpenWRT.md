@@ -22,10 +22,10 @@ Rename `example-dnscrypt-proxy.toml` to `dnscrypt-proxy.toml`, and change at lea
 listen_addresses = ['127.0.0.1:53', '[::1]:53']
 ```
 
-to:
+to (notice the IP address change):
 
 ```toml
-listen_addresses = ['127.0.0.53:60053']
+listen_addresses = ['127.0.0.53:53']
 ```
 
 ## Install the files on the router
@@ -39,7 +39,8 @@ Use `scp` to copy:
 Then use `ssh` to log on the router and type:
 
 ```sh
-chmod +x /usr/sbin/dnscrypt-proxy /etc/init.d/dnscrypt-proxy
+chmod +x /usr/sbin/dnscrypt-proxy
+chmod +x /etc/init.d/dnscrypt-proxy
 ```
 ## Install the ca-bundle package on the router
 
@@ -69,38 +70,38 @@ Looks good? Start it for real:
 /etc/init.d/dnscrypt-proxy start
 ```
 
-## Make the proxy the effective DNS resolver
+## Configure the LAN interface to use the proxy
+
+### Using the LUCI web interface:
+
+Go to `Network`/`Interfaces`/`LAN` and in the `Use custom DNS servers field`, enter: `127.0.0.53` and hit `Save & Apply`.
 
 ### Using the command line:
 
-Edit section `config dnsmasq` in file `/etc/config/dhcp` to remove the following line:
+Edit `/etc/config/network` to include the following line in the `config interface 'lan'` section:
 
 ```text
-option resolvfile '/tmp/resolv.conf.auto'
+option dns '127.0.0.53'
 ```
 
-And replace it with the following line:
+Example:
 
 ```text
-list server '127.0.0.53#60053'
+config interface 'lan'
+        option type 'bridge'
+        option ifname 'eth1.1'
+        option proto 'static'
+        option ipaddr '192.168.1.1'
+        option netmask '255.255.255.0'
+        option ip6assign '60'
+        option dns '127.0.0.53'
 ```
 
-## Optional: Add fallback DNS servers
+## Optional: configure the WAN interface the same way
 
-In addition to `127.0.0.53`, you may want to enter the IP address of a backup DNS server to be used when the proxy (or its secure upstream resolver) is unavailable. For example you can use `1.0.0.1` or `9.9.9.9` as fallback servers. To add additional servers you may add multiple `list server` lines under `config dnsmasq` in `/etc/config/dhcp` like so:
-```text
-list server '127.0.0.53#60053'
-list server '1.0.0.1'
-list server '9.9.9.9'
-```
+Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
 
-Warning: By default [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html) will query in parallel all DNS servers specified. To only query the fallback DNS servers when the preferred, secure DNS, is unreachable, make sure you set the `strictorder` option in the `config dnsmasq` section in `/etc/config/dhcp` like so: `option strictorder '1'`.
-
-## Restart dnsmasq
-
-```sh
-/etc/init.d/dnsmasq restart
-```
+In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`.
 
 ## Check that your queries are using the proxy:
 
