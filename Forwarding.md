@@ -37,6 +37,34 @@ They will be tried in random order.
 
 Forwarding can make encrypted DNS and services incompatible with encrypted DNS play well with each other.
 
-But most people may want to only redirect their local domain (for example `.localdomain`) to their router IP address.
+But most people may want to only redirect their local domain (for example `.localdomain` or `.lan`) to their router IP address.
+
+## Forwarding reverse queries
+
+A rule such as
+
+```text
+lan 192.168.1.1
+```
+
+will forward any queries within the local `.lan` zone to `192.168.1.1`, presumably, the router.
+
+For example, the IP address of `printer.lan` cannot be resolved by public resolvers, but the router may know about it.
+
+Similarly, the router knows that `192.168.1.7` (or whatever the printer IP address is) is the IP address of `printer.lan`. But a specific rule is required for dnscrypt-proxy to ask the router to resolve names for IP addresses within the local network ("reverse queries").
+
+The rules should use the `.in-addr.arpa` zone:
+
+```text
+# Resolve names of IP addresses in 10.* using the router 192.168.1.1
+10.in-addr.arpa 192.168.1.1
+
+# Resolve names of IP addresses in 192.* using the router 192.168.1.1
+192.in-addr.arpa 192.168.1.1
+
+# Resolve names of IP addresses in 169.254.* using the router 192.168.1.1
+# Note that address components are in reverse order
+254.169.in-addr.arpa 192.168.1.1
+```
 
 [Load-balancing options](Load-Balancing-Options)
