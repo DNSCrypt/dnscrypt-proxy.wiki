@@ -97,6 +97,14 @@ config interface 'lan'
         option dns '127.0.0.53'
 ```
 
+When using the command-line, for the new configuration to be applied, type:
+
+```sh
+/etc/init.d/network restart
+```
+
+And don't panic (42) if the network appears to be stuck for a couple seconds.
+
 ## Optional: configure the WAN interface the same way
 
 Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
