@@ -1,6 +1,8 @@
 # Usage with systemd
 
-`dnscrypt-proxy` can be started with systemd, and can also handle sockets created by systemd ("socket activation").
+`dnscrypt-proxy` can be started with systemd.
+
+Socket emulation from systemd ("socket activation") may work but this is not a well-tested configuration. Use native sockets (`listen_addresses` in the `dnscrypt-proxy.toml` configuration file) whenever possible.
 
 Packages from distribution repositories (e.g. Arch Linux) may set up systemd sockets by default.
 

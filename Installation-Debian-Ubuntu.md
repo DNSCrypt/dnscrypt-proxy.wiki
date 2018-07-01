@@ -41,7 +41,7 @@ managed=false
 
 #### Proceeding with dnsmasq
 If you want to continue to use dnsmasq (default on Ubuntu), some configuration is needed:
-- dnsmasq listens on `127.0.0.1:53`, so configure dnscrypt-proxy to use something different (e.g. `127.0.2.1:53`, see `dnscrypt-proxy.socket` or `listen_addresses` in `dnscrypt-proxy.toml`)
+- dnsmasq listens on `127.0.0.1:53`, so configure dnscrypt-proxy to use something different (e.g. `127.0.2.1:53`, see `listen_addresses` in `dnscrypt-proxy.toml`)
 - configure dnsmasq to use dnscrypt-proxy if file not already configured:
 
  ```sh
