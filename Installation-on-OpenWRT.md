@@ -28,6 +28,18 @@ to (notice the IP address change):
 listen_addresses = ['127.0.0.53:53']
 ```
 
+In order for local host names (`.lan`) to be resolved, also change
+
+```toml
+# forwarding_rules = 'forwarding-rules.txt'
+```
+
+to
+
+```
+forwarding_rules = 'forwarding-rules.txt'
+```
+
 ## Install the files on the router
 
 Use `scp` to copy:
@@ -35,6 +47,16 @@ Use `scp` to copy:
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
 * [This `init.d` file](https://github.com/etam/DNS-over-HTTPS-for-OpenWRT/blob/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
+* The following content as `/etc/config/forwarding-rules.txt`:
+
+```text
+lan 127.0.0.1
+10.in-addr.arpa 127.0.0.1
+192.in-addr.arpa 127.0.0.1
+254.169.in-addr.arpa 127.0.0.1
+```
+
+If your local domain is not `.lan`, or if you have more, change/add them accordingly in the above file.
 
 Then use `ssh` to log on the router and type:
 
@@ -42,6 +64,7 @@ Then use `ssh` to log on the router and type:
 chmod +x /usr/sbin/dnscrypt-proxy
 chmod +x /etc/init.d/dnscrypt-proxy
 ```
+
 ## Install the ca-bundle package on the router
 
 The ca-bundle package is not installed by default in OpenWRT/LEDE, which will cause issues if not installed. 
