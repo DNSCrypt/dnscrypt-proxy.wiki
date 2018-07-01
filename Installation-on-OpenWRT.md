@@ -34,12 +34,12 @@ Use `scp` to copy:
 
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
-* [This `init.d` file](https://github.com/etam/DNS-over-HTTPS-for-OpenWRT/blob/master/dnscrypt-proxy) by @etam to `/etc/init.d/`.
+* [This `init.d` file](https://github.com/etam/DNS-over-HTTPS-for-OpenWRT/blob/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
 
 Then use `ssh` to log on the router and type:
 
 ```sh
-chmod +x /usr/sbin/dnscrypt-proxy
+chmod +x /usr/sbin/dnscrypt-proxy /etc/init.d/dnscrypt-proxy
 ```
 ## Install the ca-bundle package on the router
 
@@ -79,7 +79,7 @@ Edit section `config dnsmasq` in file `/etc/config/dhcp` to remove the following
 option resolvfile '/tmp/resolv.conf.auto'
 ```
 
-And add the following line:
+And replace it with the following line:
 
 ```text
 list server '127.0.0.53#60053'
@@ -95,6 +95,12 @@ list server '9.9.9.9'
 ```
 
 Warning: By default [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html) will query in parallel all DNS servers specified. To only query the fallback DNS servers when the preferred, secure DNS, is unreachable, make sure you set the `strictorder` option in the `config dnsmasq` section in `/etc/config/dhcp` like so: `option strictorder '1'`.
+
+## Restart dnsmasq
+
+```sh
+/etc/init.d/dnsmasq restart
+```
 
 ## Check that your queries are using the proxy:
 
