@@ -101,6 +101,7 @@ Also=dnscrypt-proxy.socket
 ```
 
 Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf` 
+
 --
 
 Are you familiar with systemd? Please update this Wiki page with relevant information!
