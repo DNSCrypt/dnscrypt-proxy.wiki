@@ -23,6 +23,84 @@ They happen because systemd tries to apply TCP only options for UDP socket. This
 
 If `DynamicUser=yes` option is enabled in systemd service then you may need to adjust log and cache files paths in `dnscrypt-proxy.toml`. Those should be put under `/var/log/dnscrypt-proxy/` and `/var/cache/dnscrypt-proxy/` accordingly.
 
+Here are sample systemd configuration files for a standalone installation:
+
+`/lib/systemd/system/dnscrypt-proxy.service`:
+```
+[Unit]
+Description=DNSCrypt-proxy client
+Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Requires=dnscrypt-proxy.socket
+After=network.target
+Before=nss-lookup.target
+Wants=nss-lookup.target
+
+[Service]
+NonBlocking=true
+ExecStart=/usr/bin/dnscrypt-proxy --config /etc/dnscrypt-proxy/dnscrypt-proxy.to
+ml
+ProtectHome=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+
+# Run dnscrypt-proxy as unprivileged user with
+# temporary assigned UID/GID. See man:systemd.exec
+# for more info. Requires systemd 232+.
+DynamicUser=yes
+CacheDirectory=dnscrypt-proxy
+LogsDirectory=dnscrypt-proxy
+RuntimeDirectory=dnscrypt-proxy
+
+[Install]
+Also=dnscrypt-proxy.socket
+WantedBy=multi-user.target
+```
+
+`/lib/systemd/system/dnscrypt-proxy.socket`:
+```
+[Unit]
+Description=DNSCrypt-proxy socket
+Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Before=nss-lookup.target
+Wants=nss-lookup.target
+Wants=dnscrypt-proxy-resolvconf.service
+
+[Socket]
+ListenStream=127.0.2.1:53
+ListenDatagram=127.0.2.1:53
+NoDelay=true
+DeferAcceptSec=1
+
+[Install]
+WantedBy=sockets.target
+```
+
+`/lib/systemd/system/dnscrypt-proxy-resolvconf.service`:
+```
+[Unit]
+Description=DNSCrypt proxy resolvconf support
+Documentation=man:dnscrypt-proxy(8)
+After=dnscrypt-proxy.socket
+Requires=dnscrypt-proxy.socket
+ConditionFileIsExecutable=/sbin/resolvconf
+ 
+[Service]
+Type=oneshot
+RemainAfterExit=true
+ExecStart=/bin/sh -c 'systemctl show dnscrypt-proxy.socket \
+                    | grep ListenDatagram \
+                    | cut -d "=" -f 2 \
+                    | cut -d ":" -f 1 \
+                    | awk \'{ print "nameserver " $1 }\' \
+                    | /sbin/resolvconf -a lo.dnscrypt-proxy'
+ExecStop=/sbin/resolvconf -d lo.dnscrypt-proxy
+ 
+[Install]
+WantedBy=multi-user.target
+Also=dnscrypt-proxy.socket
+```
+
+Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf` 
 --
 
 Are you familiar with systemd? Please update this Wiki page with relevant information!
