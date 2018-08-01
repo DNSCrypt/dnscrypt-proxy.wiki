@@ -132,7 +132,7 @@ sudo ./dnscrypt-proxy -service start
 
 ```sh
 dnscrypt-proxy -resolve github.com
-dig dnscrypt.info # Should show Server matching nameserver, e.g. 127.0.0.1, in resolv.conf
+dig dnscrypt.info | grep SERVER # Must show matching nameserver, e.g. 127.0.0.1#53, in resolv.conf
 ping -c1 google.com # Should show matching IP and ping successfully
 sudo tcpdump  # Should show specific resolver if it is not rotating
 ```
