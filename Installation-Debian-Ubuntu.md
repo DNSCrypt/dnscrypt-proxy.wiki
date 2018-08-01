@@ -51,7 +51,7 @@ If you want to continue to use dnsmasq (default on Ubuntu), some configuration i
 - configure dnsmasq to use dnscrypt-proxy if file not already configured:
 
 ```sh
-sudo tee /etc/dnsmasq.d/dnscrypt-proxy << EOF
+$ sudo tee /etc/dnsmasq.d/dnscrypt-proxy << EOF
 # Redirect everything to dnscrypt-proxy
 server=127.0.2.1
 no-resolv
@@ -79,20 +79,20 @@ This is just one way to get the nameserver persistently added to `resolv.conf`.
 Create a file `resolv.conf.override` as below. Match the permissions and owner. Here, 127.0.0.1 comes from `listen_addresses` in `dnscrypt-proxy.toml`.
 
 ```sh
-cd /etc
-ll resolv.conf.override
+$ cd /etc
+$ ll resolv.conf.override
 -rwxrwxrwx 1 root root 172 Jun 26 20:38 resolv.conf.override*
-cat resolv.conf.override
+$ cat resolv.conf.override
 nameserver 127.0.0.1
 ```
 
 Create a script `20-resolv-conf-override` as below. Match the permissions and owner.
 
 ```sh
-cd /etc/NetworkManager/dispatcher.d
-ll 20-resolv-conf-override
+$ cd /etc/NetworkManager/dispatcher.d
+$ ll 20-resolv-conf-override
 -rwxr-xr-x 1 root root 101 Jun 26 20:45 20-resolv-conf-override*
-cat 20-resolv-conf-override
+$ cat 20-resolv-conf-override
 #!/bin/sh
 
 if [ "$2" = "up" ]; then
