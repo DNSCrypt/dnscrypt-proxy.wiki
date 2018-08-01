@@ -66,9 +66,9 @@ cd /etc/dnscrypt-proxy
 sudo cp dnscrypt-proxy.toml dnscrypt-proxy.toml.original  # non-idempotent
 ```
 
-In `dnscrypt-proxy.toml`, replace `listen_addresses = ['127.0.0.1:53']` with `listen_addresses = []`.
+In `dnscrypt-proxy.toml`, replace `listen_addresses = []` with `listen_addresses = ['127.0.0.1:53']`.
 
-Further configuration changes can be made later, but in order to help with troubleshooting, keep the changes down to a minimum for now.
+Further configuration changes can be made later as needed, but in order to help with troubleshooting, keep the changes to a minimum for now.
 
 ### Configure resolv.conf
 
