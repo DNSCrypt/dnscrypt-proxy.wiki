@@ -94,10 +94,8 @@ $ ll 20-resolv-conf-override
 -rwxr-xr-x 1 root root 101 Jun 26 20:45 20-resolv-conf-override*
 $ cat 20-resolv-conf-override
 #!/bin/sh
-
-if [ "$2" = "up" ]; then
-  cp -f /etc/resolv.conf.override /run/resolvconf/resolv.conf
-fi
+cp -f /etc/resolv.conf.override /run/resolvconf/resolv.conf
+$ sudo ln -f 20-resolv-conf-override ./pre-up.d/
 ```
 
 #### Using the network configuration applet
