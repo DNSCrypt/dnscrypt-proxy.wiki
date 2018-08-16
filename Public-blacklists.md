@@ -50,4 +50,4 @@ A selection of lists plus a tool to combine them together
 * List of various hosts files that you want to exclude from the blacklist. Currently contains a list of known Windows Update hosts from crazy-max's WindowsSpyBlocker project.
 * List of exclusions to filter out more zealous hosts lists so less things break.
 
-Maintained by @zeffy
+Maintained by [zeffy](https://github.com/zeffy)
