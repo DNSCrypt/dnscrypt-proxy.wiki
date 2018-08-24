@@ -56,7 +56,7 @@ export GOARCH=amd64
 # Android
 export GOPATH=$PWD
 export GOOS=android 
-export GOARCH=arm64
+export GOARCH=arm64 (or: export GOARCH=arm; export GOARM=7)
 ```
 
 ### 5. Build dnscrypt-proxy
@@ -74,6 +74,8 @@ go build -ldflags="-s -w" -o $GOPATH/linux-amd64/dnscrypt-proxy
 
 # Android
 go build -ldflags="-s -w" -o $GOPATH/android-arm64/dnscrypt-proxy
+or
+go build -ldflags="-s -w" -o $GOPATH/android-arm/dnscrypt-proxy
 ```
 
 ### 6. Copy the example config and installation files
