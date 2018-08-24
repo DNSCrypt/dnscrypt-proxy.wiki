@@ -2,6 +2,9 @@ There are some extra steps to take before you can successfully build the Android
 
 First download and extract the [Android NDK r15c](https://github.com/android-ndk/ndk/wiki#r15c) (r16b gives a warning with arm64 binaries, see [ndk #602](https://github.com/android-ndk/ndk/issues/602)).
 
+24.08.2018.
+UPDATE: new android-ndk-r18-beta2 permits building for API 16.
+
 Now create the standalone toolchain. You'll need to install python if you don't have it already.
 ```
 # Set paths for the extracted ndk and standalone toolchain install
@@ -51,6 +54,14 @@ $env:CCX="aarch64-linux-android-clang++"
 # Linux
 export CC=aarch64-linux-android-clang
 export CCX=aarch64-linux-android-clang++
+```
+
+24.08.2018.
+UPDATE for android-ndk-r18-beta2:
+```
+# Linux
+export CC=arm-linux-androideabi-clang
+export CCX=arm-linux-androideabi-clang++
 ```
 
 Finally, the cgo command should be enabled.
