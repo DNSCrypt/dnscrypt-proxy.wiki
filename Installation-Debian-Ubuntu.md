@@ -1,6 +1,6 @@
 # Installation on Debian and Ubuntu
 
-Debian and Ubuntu currently ship with old and unsupported `dnscrypt-proxy` package (1.9.x).
+Debian Stretch and Ubuntu currently ship with old and unsupported `dnscrypt-proxy` package (1.9.x).  Debian Testing and Unstable have up to date packages.
 
 ## Generic Linux installation procedure
 
