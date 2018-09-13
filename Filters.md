@@ -46,7 +46,7 @@ Here are examples of valid name patterns:
 | `example.com` | identical to the above |
 | `=example.com` | block example.com but not \*.example.com |
 | `\*sex\*` | matches any name containing that substring |
-| `ads[0-9]\*`| matches "ads" followed by one or more digits |
+| `ads[0-9]\*`| matches any name with the prefix "ads" followed by one digit |
 | `ads\*.example\*` | \*, ? and [] can be used anywhere, but prefixes/suffixes are faster |
 
 The `example.com` (shorthand for `*.example.com`) pattern is the most common, as it will block the domain itself, but also all names within that domain.
