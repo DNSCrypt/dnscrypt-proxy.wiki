@@ -58,4 +58,4 @@ https://github.com/crazy-max/WindowsSpyBlocker/tree/master/data/dnscrypt
 
 A set of blacklist rules to block Windows telemetry.
 
-Updated monthly and maintained by @crazy-max.
+Updated monthly and maintained by [crazy-max](https://github.com/crazy-max).
