@@ -51,3 +51,11 @@ A selection of lists plus a tool to combine them together
 * List of exclusions to filter out more zealous hosts lists so less things break.
 
 Maintained by [zeffy](https://github.com/zeffy)
+
+## WindowsSpyBlocker
+
+https://github.com/crazy-max/WindowsSpyBlocker/tree/master/data/dnscrypt
+
+A set of blacklist rules to block Windows telemetry.
+
+Updated monthly and maintained by @crazy-max.
