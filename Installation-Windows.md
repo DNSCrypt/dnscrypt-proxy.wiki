@@ -58,7 +58,7 @@ Open the network settings, and in the TCP/IP pane, remove all existing DNS IP ad
 
 If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1` on a second line, after `127.0.0.1`. You can always remove that line later if everything works fine.
 
-Back to the command-line.
+Back to the command-line. If dnscrypt-proxy is running, hit `Control` and `C` in the terminal window to stop it.
 
 Let's check that everything works by sending a first query using dnscrypt-proxy:
 
