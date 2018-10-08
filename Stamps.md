@@ -9,7 +9,7 @@ Stamps can be quickly viewed/modified/created using this [VueJS component](https
 
 An online demo is accessible here: [https://stamps.dnscrypt.info](https://stamps.dnscrypt.info)
 
-A list of [secure public DNS resolvers](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v2/public-resolvers.md), with their DNS stamps.
+An example list of [secure public DNS resolvers](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v2/public-resolvers.md), with their DNS stamps.
 
 ## DNSCrypt stamps
 
