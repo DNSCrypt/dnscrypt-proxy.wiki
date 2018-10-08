@@ -39,6 +39,8 @@ Forwarding can make encrypted DNS and services incompatible with encrypted DNS p
 
 But most people may want to only redirect their local domain (for example `.localdomain` or `.lan`) to their router IP address.
 
+It will apply the first rule (altuough it may be not the most accurate) which matches the query. If you have several groups of forwarding rules used together, put the prior one in the front.
+
 ## Forwarding reverse queries
 
 A rule such as
