@@ -6,6 +6,7 @@
   - [pfsense](Installation-pfsense)
   - [pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
   - [OpenWRT / LEDE](Installation-on-OpenWRT)
+  - [Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
 - [Configuration](Configuration)
   - [Getting started](Configuration)
   - [Configuring sources](Configuration-Sources)
