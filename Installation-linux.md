@@ -237,6 +237,23 @@ To unlock it:
 chattr -i /etc/resolv.conf
 ```
 
+### If you can only reach DNS-over-HTTPS server
+
+When running `dnscrypt-proxy`, it can be the case that it only successfully reaches DNS-over-HTTPS (DoH) servers, but not DNSCrypt servers. 
+A symptom is that, when running `./dnscrypt-proxy` the only servers that do not time out are DoH servers, *e.g.*:
+```
+...
+[NOTICE] [securedns] TIMEOUT
+[NOTICE] [securedns-doh] OK (DoH) - rtt: 40ms
+...
+```
+
+In that case, make sure that `dnscrypt-proxy` can connect peers not only on TCP 443 (HTTPS, and hence DoH), but also on UDP 443. If you are using `iptables` on Linux, you can add the following rule
+```sh
+iptables -A OUTPUT -p udp --sport 443 -j ACCEPT
+```
+and then restart `dnscrypt-proxy`.
+
 ### Upgrading
 
 In order to install a new version, just replace the executable file (`dnscrypt-proxy`) with the new version, and restart the service.
