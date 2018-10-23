@@ -96,3 +96,8 @@ Format:
 ```
 
 `addr` is the IP address of the server. IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]`.
+
+## Implementations
+
+- A [golang implementation of DNS stamps](https://github.com/jedisct1/go-dnsstamps)
+- A [.NET implementation of DNS stamps](https://github.com/bitbeans/DnsCrypt.Toolbox/tree/master/DnsCrypt.Stamps) by @bitbeans
