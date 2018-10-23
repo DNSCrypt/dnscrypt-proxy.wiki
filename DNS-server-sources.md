@@ -37,7 +37,7 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 ## Mirrors
 
-Mirrors of Frank Denis' list maintained by evilvibes
+Mirrors of Frank Denis' lists maintained by evilvibes
 
 https://evilvibes.com/list/
 
