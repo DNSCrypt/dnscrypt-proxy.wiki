@@ -2,7 +2,7 @@
 
 `dnscrypt-proxy` can be started with systemd. The `-service install` option will install a systemd service for you.
 
-Only read what follows if you are a systemd expert and think you need a complicated configuration
+Only read what follows if you are a systemd expert and think you need a complicated configuration. Everybody else should just follow the standard installation instructions.
 
 Socket emulation from systemd ("socket activation") may work but this is not a well-tested configuration. Use native sockets (`listen_addresses` in the `dnscrypt-proxy.toml` configuration file) whenever possible.
 
