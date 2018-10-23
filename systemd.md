@@ -1,6 +1,8 @@
 # Usage with systemd
 
-`dnscrypt-proxy` can be started with systemd.
+`dnscrypt-proxy` can be started with systemd. The `-service install` option will install a systemd service for you.
+
+Only read what follows if you are a systemd expert and think you need a complicated configuration
 
 Socket emulation from systemd ("socket activation") may work but this is not a well-tested configuration. Use native sockets (`listen_addresses` in the `dnscrypt-proxy.toml` configuration file) whenever possible.
 
@@ -37,8 +39,7 @@ Wants=nss-lookup.target
 
 [Service]
 NonBlocking=true
-ExecStart=/usr/bin/dnscrypt-proxy --config /etc/dnscrypt-proxy/dnscrypt-proxy.to
-ml
+ExecStart=/usr/bin/dnscrypt-proxy --config /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 ProtectHome=yes
 ProtectControlGroups=yes
 ProtectKernelModules=yes
