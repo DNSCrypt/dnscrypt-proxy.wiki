@@ -24,7 +24,7 @@
   - [On Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Vultr](DNSCrypt-server-with-vultr.com)
   - [Manually updating your DNSCrypt server](Manually-updating-your-DNSCrypt-server)
-- [DNS stamps specification](Stamps)
+- [DNS stamps specifications](https://dnscrypt.info/stamps-specifications/)
 - [Differences with dnscrypt-proxy v1](Differences-to-v1)
 - [dnscrypt-proxy in the media](dnscrypt-proxy-in-the-media)
 - [Planned Features](planned-features)
