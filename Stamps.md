@@ -110,5 +110,17 @@ Format:
 
 ## Implementations
 
+### Libraries
+
 - A [golang implementation of DNS stamps](https://github.com/jedisct1/go-dnsstamps)
 - A [.NET implementation of DNS stamps](https://github.com/bitbeans/DnsCrypt.Toolbox/tree/master/DnsCrypt.Stamps) by @bitbeans
+
+### Applications
+
+DNS stamps are known to be used in the following applications:
+
+- dnscrypt-proxy
+- dnscrypt-wrapper
+- simple dnscrypt
+- dnscloak
+- yourfriendlydns
