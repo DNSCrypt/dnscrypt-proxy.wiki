@@ -73,6 +73,9 @@ be provided for seamless rotations.
 
 `path` is the absolute URI path, such as `/.well-known/dns-query`.
 
+`bootstrap_ipi` is the IP address of a recommended resolver accessible over standard DNS
+in order to resolve `hostname`. This is optional, and clients can ignore this information.
+
 ## DNS-over-TLS stamps
 
 Format:
@@ -91,6 +94,9 @@ typically the certificate used to sign the resolver's certificate.  Multiple has
 be provided for seamless rotations.
 
 `hostname` is the server host name which will also be used as a SNI name.
+
+`bootstrap_ipi` is the IP address of a recommended resolver accessible over standard DNS
+in order to resolve `hostname`. This is optional, and clients can ignore this information.
 
 ## Plain DNS stamps
 
