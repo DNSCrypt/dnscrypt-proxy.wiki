@@ -54,7 +54,7 @@ Don't close the terminal window yet. We're going to change the system DNS settin
 
 ### Step 3: change the system DNS settings
 
-Open the network settings, and in the TCP/IP pane, remove all existing DNS IP addresses to replace them with: `127.0.0.1`.
+Open the network settings, and in the TCP/IP panel, remove all existing DNS IP addresses to replace them with: `127.0.0.1`.
 
 If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1` on a second line, after `127.0.0.1`. You can always remove that line later if everything works fine.
 
