@@ -16,6 +16,7 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 * [Installation on pfsense](Installation-pfsense)
 * [Installation on Pi-Hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
 * [Installation on OpenWRT / LEDE](Installation-on-OpenWRT)
+* [Installation on Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
 
 ### Graphical front-ends
 
