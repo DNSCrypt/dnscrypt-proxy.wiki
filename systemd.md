@@ -101,6 +101,53 @@ WantedBy=multi-user.target
 Also=dnscrypt-proxy.socket
 ```
 
+If you would like to use use multiple interfaces, you can use multiple socket files to hook into the same service.
+`/lib/systemd/system/dnscrypt-proxy-lo.socket`:
+```
+[Unit]
+Description=DNSCrypt-proxy loopback socket
+Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Before=nss-lookup.target
+Wants=nss-lookup.target
+Wants=dnscrypt-proxy-resolvconf.service
+
+[Socket]
+BindToDevice=lo
+Service=dnscrypt-proxy.service
+ListenStream=127.0.2.1:53
+ListenDatagram=127.0.2.1:53
+NoDelay=true
+DeferAcceptSec=1
+
+[Install]
+WantedBy=sockets.target
+```
+`/lib/systemd/system/dnscrypt-proxy-eth.socket`:
+```
+[Unit]
+Description=DNSCrypt-proxy ethernet socket
+Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Before=nss-lookup.target
+Wants=nss-lookup.target
+Wants=dnscrypt-proxy-resolvconf.service
+
+[Socket]
+# use the values from ifconfig to uncomment and fill in the appropriate values for
+# the 'BindToDevice', 'ListenStream', and 'ListenDatagram' fields
+#BindToDevice=eth0
+Service=dnscrypt-proxy.service
+#ListenStream=192.168.0.0:53
+#ListenDatagram=192.168.0.0:53
+#ListenStream=[fe80::]:53
+#ListenDatagram=[fe80::]:53
+BindIPv6Only=both
+NoDelay=true
+DeferAcceptSec=1
+
+[Install]
+WantedBy=sockets.target
+```
+
 Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf` 
 
 --
