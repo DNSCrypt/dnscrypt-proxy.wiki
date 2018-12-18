@@ -41,6 +41,8 @@ Filters are loaded from files sharing a common format: a text file, with one lin
 
 Here are examples of valid name patterns:
 
+| Pattern | Result |
+| ------- | ------ |
 | `ads.\*` | matches anything with an "ads." prefix |
 | `\*.example.com` | matches example.com and all names within that zone such as www.example.com |
 | `example.com` | identical to the above |
