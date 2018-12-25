@@ -18,7 +18,7 @@
 - [Checking that your DNS traffic is encrypted](Checking)
 - [Server sources](DNS-server-sources)
 - [Public Blacklists and other configuration files](Public-blacklists)
-- [Building from source](building)
+- [Building from source](building-from-source)
   - [Building the Android version on non Android OS](Building-the-Android-version-on-non-Android-OS)
 - [Run your own DNSCrypt server in under 10 minutes](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
