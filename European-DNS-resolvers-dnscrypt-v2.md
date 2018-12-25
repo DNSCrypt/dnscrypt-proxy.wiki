@@ -2,16 +2,15 @@
 
 
 Up to date 22 12 2018
->
->
->
->
+
+
+
 **dnscrypt.uk-ipv4**
 DNSCrypt v2, no logs, uncensored, DNSSEC. Hosted in London UK by Digital Ocean https://www.dnscrypt.uk
 sdns://AQcAAAAAAAAAEjEzOS41OS4yMDAuMTE2OjQ0MyAmJwT-OXZ9NntZ2eu_HtZeXARhCdiAynbBYcu6bArCdxsyLmRuc2NyeXB0LWNlcnQuZG5zY3J5cHQudWs
->
->
->
+
+
+
 **dnscrypt.me**
 DNSSEC / no logs / no filter, Germany http://dnscrypt.me
 sdns://AQcAAAAAAAAADjk0LjE5OS4yMTMuMTcyIGBM5f1Wb-7SLs4vAJ7gc4hyFSmM5OOLWOvI3Hu5gRVOGzIuZG5zY3J5cHQtY2VydC5kbnNjcnlwdC5tZQ
@@ -59,5 +58,5 @@ sdns://AQcAAAAAAAAADzIxNy4xNjIuMjA2LjE3OCCxGSyTbKFt1Kjc-TqE-cBV5TnQ8EdVjl0yBwYh1
 DNSSEC/Non-logged/Uncensored - ARM server donated by Scaleway.com Maintained by Frank Denis - https://fr.dnscrypt.info This server used to be called dnscrypt.org-fr.
 sdns://AQcAAAAAAAAADjIxMi40Ny4yMjguMTM2IOgBuE6mBr-wusDOQ0RbsV66ZLAvo8SqMa4QY2oHkDJNHzIuZG5zY3J5cHQtY2VydC5mci5kbnNjcnlwdC5vcmc
 
-All resolvers are taken from official github list:
+_All resolvers are taken from official github list:_
 https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v2/public-resolvers.md
