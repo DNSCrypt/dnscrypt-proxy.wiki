@@ -2,16 +2,16 @@
 
 
 Up to date 22 12 2018
-
-
-
-
+>
+>
+>
+>
 **dnscrypt.uk-ipv4**
 DNSCrypt v2, no logs, uncensored, DNSSEC. Hosted in London UK by Digital Ocean https://www.dnscrypt.uk
 sdns://AQcAAAAAAAAAEjEzOS41OS4yMDAuMTE2OjQ0MyAmJwT-OXZ9NntZ2eu_HtZeXARhCdiAynbBYcu6bArCdxsyLmRuc2NyeXB0LWNlcnQuZG5zY3J5cHQudWs
-
-
-
+>
+>
+>
 **dnscrypt.me**
 DNSSEC / no logs / no filter, Germany http://dnscrypt.me
 sdns://AQcAAAAAAAAADjk0LjE5OS4yMTMuMTcyIGBM5f1Wb-7SLs4vAJ7gc4hyFSmM5OOLWOvI3Hu5gRVOGzIuZG5zY3J5cHQtY2VydC5kbnNjcnlwdC5tZQ
