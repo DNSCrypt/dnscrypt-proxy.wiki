@@ -1,7 +1,7 @@
 **European dns resolvers list, dnscrypt v2, DNSSec, no log and no filer.**
 
 
-Up to date 22 12 2018
+Up to date 25 12 2018
 
 
 
