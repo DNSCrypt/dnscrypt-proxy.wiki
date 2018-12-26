@@ -1,4 +1,4 @@
-**European dns resolvers list, dnscrypt v2, ipv4 DNSSec, no log and no filer.**
+**European dns resolvers list, dnscrypt v2, ipv4 DNSSec, no log and no filer. NO openDns or openNic**
 
 
 Up to date 26 12 2018
