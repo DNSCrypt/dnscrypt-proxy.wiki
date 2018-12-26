@@ -1,4 +1,4 @@
-**European dns resolvers list, dnscrypt v2, DNSSec, no log and no filer.**
+**European dns resolvers list, dnscrypt v2, ipv4 DNSSec, no log and no filer.**
 
 
 Up to date 26 12 2018
@@ -66,4 +66,5 @@ sdns://AQcAAAAAAAAADjIxMi40Ny4yMjguMTM2IOgBuE6mBr-wusDOQ0RbsV66ZLAvo8SqMa4QY2oHk
 _**OTHERS v2 SERVERS:**_
 
 **trashvpn.de**
+DNSSEC/Non-logged/Uncensored. Hosted in Germany
 stamp: sdns://AQcAAAAAAAAAEjM3LjIyMS4xOTUuMTgxOjQ0MyAl_sppDIKYr4Er_QKZ1ee96Xy_f5ZZs5Dxo0EvV22IoBsyLmRuc2NyeXB0LWNlcnQudHJhc2h2cG4uZGU
