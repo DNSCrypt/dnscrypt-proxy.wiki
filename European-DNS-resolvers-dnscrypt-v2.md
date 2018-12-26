@@ -4,7 +4,7 @@
 Up to date 25 12 2018
 
 
-_Servers from official github list:_
+**_SERVERS FROM OFFICIAL GITHUB LIST:_**
 https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v2/public-resolvers.md
 
 
