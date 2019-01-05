@@ -2,7 +2,7 @@
 
 ### Limitations:
 
- - Minimum requirement is go 1.9+
+ - Minimum requirement is go 1.10+
  
  - Building on a non-Android OS: You cannot build the android version without following this [guide](https://github.com/jedisct1/dnscrypt-proxy/wiki/Building-the-Android-version-on-non-Android-OS) first.
 
