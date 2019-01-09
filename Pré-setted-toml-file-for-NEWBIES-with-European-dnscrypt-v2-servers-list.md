@@ -1,3 +1,4 @@
+
 hello,
 
 i give you a simple toml file for you to begin with Dnscrypt proxy2
@@ -36,3 +37,4 @@ stamp = 'sdns://exempleAQcAAAAAAAAAEjEzOS41OS4yMDAuMTE2OjQ0MyAmJwT-OXZ9NntZ2eu_H
 [static.'server-name2']
 stamp = 'sdns://exemple2AQcAAAAAAAAADjk0LjE5OS4yMTMuMTcyIGBM5f1Wb-7SLs4vAJ7gc4hyFSmM5OOLWOvI3Hu5gRVOGzIuZG5zY3J5cHQtY2VydC5kbnNjcnlwdC5tZQexemple2'
 ...
+
