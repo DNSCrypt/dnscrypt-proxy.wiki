@@ -19,7 +19,7 @@ https://github.com/jedisct1/dnscrypt-proxy/releases
 
 3. edit the system dns (ethernet card) to 127.0.0.1 and apply
 
-4. You set toml file.
+4. You set toml file.(options...,servers and stamps)
 
 5. verify if the dnscrypt service is stopped.very important.
 
