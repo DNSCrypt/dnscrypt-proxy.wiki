@@ -1,7 +1,7 @@
 
 _hello,_
 
-_i give you a simple toml file for you to begin with Dnscrypt proxy2 and a simple Windows tutorial and server example._
+_i give you a simple toml file for you to begin with Dnscrypt proxy2 and a simple Windows tutorial and servers example._
 
 _You just to download the file and replace those in the app folder by this._
 
