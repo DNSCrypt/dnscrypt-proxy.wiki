@@ -5,12 +5,16 @@ i give you a simple toml file for you to begin with Dnscrypt proxy2
 
 You just to download the file and replace those in the app folder by this.
 
+
+
 You can verify what in by editing in .txt the doc.
 [toml file](https://mega.nz/#!6V8kGQbA!eYhiSV7OSYozJfrtKZGVhXdzfeBRx4X55IQB7ZBtxyA)
 
 For use simply dnscrypt proxy v2 on windows.
 
 you just to install the app folder somewhere you want, after you install from this folder the service.
+
+edit the system dns (ethernet card) to 127.0.0.1 and apply
 
 You set toml file.
 
