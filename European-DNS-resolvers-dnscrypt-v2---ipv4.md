@@ -1,7 +1,7 @@
 **European dns resolvers list, dnscrypt v2, ipv4 DNSSec, no log and no filer. NO openDns or openNic**
 
 
-Up to date 26 12 2018
+Up to date 09 January 2019
 
 
 **_SERVERS v2 FROM OFFICIAL GITHUB LIST:_**
@@ -52,7 +52,7 @@ sdns://AQcAAAAAAAAAEzIwOS4yNTAuMjM1LjE3MDo0NDMgz0wbvISl_NVCSe0wDJMS79BAFZoWth1dj
 
 
 
-**ibksturm**
+**ibksturm** OFTEN "timeout" or "no signature"
 dnscrypt-server (dnscrypt-wrapper - unbound backend), DNSSEC / Non-Logged / Uncensored, OpenNIC and Root DNS-Zone Copy Hosted in Switzerland on a Banana Pi M64 by ibksturm, aka Andreas Ziegler
 sdns://AQcAAAAAAAAADzIxNy4xNjIuMjA2LjE3OCCxGSyTbKFt1Kjc-TqE-cBV5TnQ8EdVjl0yBwYh1NImjxgyLmRuc2NyeXB0LWNlcnQuaWJrc3R1cm0
 
