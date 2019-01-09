@@ -13,7 +13,7 @@ You can verify what in by editing in .txt the doc.
 For use simply dnscrypt proxy v2 on windows.
 
 Download the last binary for you:
-https://github.com/jedisct1/dnscrypt-proxy/releases/tag/2.0.19
+https://github.com/jedisct1/dnscrypt-proxy/releases
 
 you just to install or unzip the app folder somewhere you want, after you install from this folder the service.
 
