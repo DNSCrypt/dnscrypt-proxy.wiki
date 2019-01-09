@@ -24,5 +24,12 @@ after, right click on dnscrypt and run as administrator. you can see if the serv
 
 for finish and use it, you right click on the start/restart service file ,run as administrator and see.
 
+you can close all app windows.
+
+for use the app easely you can create shortcut from /or to the app, and one to the start/restart service.
+Just think to set in shortcut option/compatibility "run as administrator"
+
+
+
 European dnscrypt v2 server list for toml file:
 https://github.com/jedisct1/dnscrypt-proxy/wiki/European-DNS-resolvers-dnscrypt-v2---ipv4
