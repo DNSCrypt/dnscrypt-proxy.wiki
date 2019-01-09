@@ -38,4 +38,4 @@ European dnscrypt v2 server list for toml file:
 https://github.com/jedisct1/dnscrypt-proxy/wiki/European-DNS-resolvers-dnscrypt-v2---ipv4
 
 
-sorry if make some language faults. You can correct and add your name here, you're welcome.Thanks
+_sorry if make some language faults. You can correct and add your name here, you're welcome.Thanks_
