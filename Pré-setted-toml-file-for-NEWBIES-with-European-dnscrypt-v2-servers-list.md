@@ -38,3 +38,6 @@ stamp = 'sdns://exempleAQcAAAAAAAAAEjEzOS41OS4yMDAuMTE2OjQ0MyAmJwT-OXZ9NntZ2eu_H
 stamp = 'sdns://exemple2AQcAAAAAAAAADjk0LjE5OS4yMTMuMTcyIGBM5f1Wb-7SLs4vAJ7gc4hyFSmM5OOLWOvI3Hu5gRVOGzIuZG5zY3J5cHQtY2VydC5kbnNjcnlwdC5tZQexemple2'
 ...
 
+
+European dnscrypt v2 server list for toml file:
+https://github.com/jedisct1/dnscrypt-proxy/wiki/European-DNS-resolvers-dnscrypt-v2---ipv4
