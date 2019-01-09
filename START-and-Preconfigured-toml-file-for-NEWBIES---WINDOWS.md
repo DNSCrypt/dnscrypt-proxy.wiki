@@ -12,7 +12,10 @@ You can verify what in by editing in .txt the doc.
 
 For use simply dnscrypt proxy v2 on windows.
 
-you just to install the app folder somewhere you want, after you install from this folder the service.
+Download the last binary for you:
+https://github.com/jedisct1/dnscrypt-proxy/releases/tag/2.0.19
+
+you just to install or unzip the app folder somewhere you want, after you install from this folder the service.
 
 edit the system dns (ethernet card) to 127.0.0.1 and apply
 
