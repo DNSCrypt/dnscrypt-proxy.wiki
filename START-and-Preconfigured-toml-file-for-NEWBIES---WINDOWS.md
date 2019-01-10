@@ -7,8 +7,10 @@ _You just to download the file and replace those in the app folder by this._
 
 
 
-You can verify what in by editing in .txt the doc.
+You can verify what in by editing in .txt the doc:
 [preconfigured toml file](https://mega.nz/#!KUFjlSTA!X5O_NdSIfC1CZ9nLCoAyO3u-Ei2ZZOcLXhBX_TnB86E)
+
+Some log options are disabled. Uncomment # to enable.
 
 **For use simply dnscrypt proxy v2 on windows.**
 
