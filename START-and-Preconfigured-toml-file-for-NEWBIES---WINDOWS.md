@@ -8,7 +8,7 @@ _You just to download the file and replace those in the app folder by this._
 
 
 You can verify what in by editing in .txt the doc.
-[toml file](https://mega.nz/#!6V8kGQbA!eYhiSV7OSYozJfrtKZGVhXdzfeBRx4X55IQB7ZBtxyA)
+[preconfigured toml file](https://mega.nz/#!KUFjlSTA!X5O_NdSIfC1CZ9nLCoAyO3u-Ei2ZZOcLXhBX_TnB86E)
 
 **For use simply dnscrypt proxy v2 on windows.**
 
