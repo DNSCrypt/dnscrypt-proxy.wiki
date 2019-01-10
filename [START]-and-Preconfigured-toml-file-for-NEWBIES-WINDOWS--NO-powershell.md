@@ -17,7 +17,7 @@ Some log options are disabled. Uncomment # to enable.
 1. Download the last binary for you:
 https://github.com/jedisct1/dnscrypt-proxy/releases
 
-2. you just to install or unzip the app folder somewhere you want, after you install ( as administrator)from this folder the service.
+2. you just to install or unzip the app folder anywhere you want, after you install ( as administrator on the .bat file) from this folder the service.
 
 3. edit the system dns (ethernet card) to 127.0.0.1 and apply
 
@@ -33,6 +33,8 @@ https://github.com/jedisct1/dnscrypt-proxy/releases
 
 for use the app easely you can create shortcut from /or to the app, and one to the start/restart service.
 Just think to set in shortcut option/compatibility "run as administrator"
+
+***If you want to move or rename the app folder, before, you have to kill dnscrypt proxy service and uninstall it from the original path. Again using administrator right on the .bat file.***
 
 
 
