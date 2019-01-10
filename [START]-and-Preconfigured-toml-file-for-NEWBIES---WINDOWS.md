@@ -1,7 +1,7 @@
 
 _hello,_
 
-_i give you a simple toml file for you to begin with Dnscrypt proxy2 and a simple Windows tutorial and servers example._
+_i give you a simple toml file for you to begin with Dnscrypt proxy2 (European servers for example) and a simple Windows tutorial._
 
 _You just to download the file and replace those in the app folder by this._
 
@@ -17,7 +17,7 @@ Some log options are disabled. Uncomment # to enable.
 1. Download the last binary for you:
 https://github.com/jedisct1/dnscrypt-proxy/releases
 
-2. you just to install or unzip the app folder somewhere you want, after you install from this folder the service.
+2. you just to install or unzip the app folder somewhere you want, after you install ( as administrator)from this folder the service.
 
 3. edit the system dns (ethernet card) to 127.0.0.1 and apply
 
