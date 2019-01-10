@@ -8,7 +8,7 @@ _You just to download the file and replace those in the app folder by this._
 
 
 You can verify what in by editing in .txt the doc:
-[Preconfigured toml file](https://mega.nz/#!zdUxgKhQ!mJFTmpjzFwHfO7Gi6E5a4uTLc-oyPbNGXLD8lRGzOOw)
+[Pre-configured toml file](https://mega.nz/#!qccglSpJ!I96Cy-u_F38Raw-1ucx8eV9-zYX1Z5Kqpae1xNqhWpo)
 
 Some log options are disabled. Uncomment # to enable.
 
