@@ -1,0 +1,33 @@
+How to use Dnscrypt proxy v2 without powershell?
+
+1. Download the latest version 
+[https://github.com/jedisct1/dnscrypt-proxy/releases](https://github.com/jedisct1/dnscrypt-proxy/releases)
+
+2. It's a zip archive, you can extract where you want.
+Default is programs files folder, but you can choose an other location.
+
+3. Download the pre configured toml file
+[pre configured toml file - ipv4 - dnscrypt v2 servers - example](https://mega.nz/#!LUUABAhJ!CBlXNsZxiXhKJJzUdyL4o8wwrISGNMItN4wA9Rpl3CA)
+
+4. Install the toml file in the dnscrypt proxy folder.
+
+5. Right click with mousse on the installservice.bat and run as administrator
+
+This will install the service. If you want to change the app path, uninstall first the service.
+
+6. Right click with mousse on the dnscrypt proxy.exe and run as administrator
+
+The app will show you in a cmd windows, the live servers and the ping test.
+
+Note: If you enable the app logs, you don't see anything in the cmd windows , it's normal.
+
+6. Right click with mousse on start/restart service.bat an run as administrator
+
+The task bar ethernet icon show all is ready and ok.
+
+You can know use dnscrypt proxy as well.
+
+dnscrypt proxy v2 is compatible with Openvpn app and vpn app.
+
+
+_absynteZero _
