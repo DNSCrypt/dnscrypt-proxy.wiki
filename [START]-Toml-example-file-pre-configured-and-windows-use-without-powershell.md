@@ -30,4 +30,4 @@ You can know use dnscrypt proxy as well.
 dnscrypt proxy v2 is compatible with Openvpn app and vpn app.
 
 
-_absynteZero _
+ I'm French, you can edit if needed to correct some English faults_absynteZero _
