@@ -9,6 +9,8 @@ Default is programs files folder, but you can choose an other location.
 3. Download the pre configured toml file
 [pre configured toml file - ipv4 - dnscrypt v2 servers - example](https://mega.nz/#!LUUABAhJ!CBlXNsZxiXhKJJzUdyL4o8wwrISGNMItN4wA9Rpl3CA)
 
+toml file is the configuration file of the app. And it contain too, the servers names and stamp.
+
 4. Install the toml file in the dnscrypt proxy folder.
 
 5. Right click with mousse on the installservice.bat and run as administrator
@@ -26,6 +28,10 @@ Note: If you enable the app logs, you don't see anything in the cmd windows , it
 The task bar ethernet icon show all is ready and ok.
 
 You can know use dnscrypt proxy as well.
+
+After next computer restart, the app will run automaticaly, nothing to do.
+
+In the dnsrypt proxy v2 folder, you can find an other toml example file for better understanding about the options.
 
 Last information about toml file, for editing, you change the file extension from .toml to .txt or simply add .txt at the end, and delete to use the file.
 
