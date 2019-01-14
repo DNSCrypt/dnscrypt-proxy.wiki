@@ -1,3 +1,4 @@
+<p align="center">
 How to use Dnscrypt proxy v2 without powershell?
 
 1. Download the latest version 
