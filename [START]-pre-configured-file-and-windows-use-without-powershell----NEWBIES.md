@@ -27,7 +27,15 @@ The task bar ethernet icon show all is ready and ok.
 
 You can know use dnscrypt proxy as well.
 
+Last information about toml file, for editing, you change the file extension from .toml to .txt or simply add .txt at the end, and delete to use the file.
+
+As Openvpn, You can easily enable or disable an option or anything in the file.
+Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
+To disable the option, you have just to add a '#' before, same line.
+
 dnscrypt proxy v2 is compatible with Openvpn app and vpn app.
+
+For update with new binaries, you just to replace the files.
 
 
 I'm French, you can edit if needed to correct some English faults     #############absynteZero###
