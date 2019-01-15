@@ -5,12 +5,12 @@ How to use Dnscrypt proxy v2 without powershell?
 [https://github.com/jedisct1/dnscrypt-proxy/releases](https://github.com/jedisct1/dnscrypt-proxy/releases)
 
 2. It's a zip archive, you can extract where you want.
-Default is programs files folder, but you can choose an other location.
+Default is programs file folder, but you can choose an other location.
 
-3. Download the pre configured toml file
+3. Download the configured toml file
 [configured toml file - ipv4 - dnscrypt v2 servers - example](https://mega.nz/#!GcUTUSKQ!mLXu2NUwZZ0EXiRQyNwXmlrSnIEMHP-oniG0Ej87F2k)
 
-toml file is the configuration file of the app. And it contain too, the servers names and stamp.
+toml file is the app configuration file. And it contain too, the servers names and their stamp.
 
 4. Install the toml file in the dnscrypt proxy folder.
 
@@ -20,17 +20,17 @@ This will install the service. If you want to change the app path, uninstall fir
 
 6. Right click with mousse on the dnscrypt proxy.exe and run as administrator
 
-The app will show you in a cmd windows, the live servers and the ping test.
+The app will show you in a cmd windows, the live servers and the ping tests.
 
 Note: If you enable the app logs, you don't see anything in the cmd windows , it's normal.
 
 6. Right click with mousse on start/restart service.bat an run as administrator
 
-The task bar ethernet icon show all is ready and ok.
+The Ethernet task bar icon shows all is ready and ok.
 
-You can know use dnscrypt proxy as well.
+You can now use dnscrypt proxy as well.
 
-After next computer restart, the app will run automaticaly, nothing to do.
+After next computer restart, the app will run automatically, nothing to do.
 
 In the dnsrypt proxy v2 folder, you can find an other toml example file for better understanding about the options.
 
@@ -40,7 +40,7 @@ As Openvpn, You can easily enable or disable an option or anything in the file.
 Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
 To disable the option, you have just to add a '#' before, same line.
 
-dnscrypt proxy v2 is compatible with Openvpn app and vpn app.
+dnscrypt proxy v2 is compatible with Openvpn app and vpn app or proxy.
 
 For update with new binaries, you just to replace the files.
 
