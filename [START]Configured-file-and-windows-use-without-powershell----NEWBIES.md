@@ -25,20 +25,22 @@ How to use Dnscrypt proxy v2 without powershell?
 
 4. Install the toml file in the dnscrypt proxy folder.
 
-5. Right click with mousse on the installservice.bat and run as administrator
+5. Change dns settings (Ethernet card parameters)to 127.0.0.1 and apply.
+
+6. Right click with mousse on the installservice.bat and run as administrator
 
    This will install the service. 
 
    Note: If you want to change the app path, uninstall first the service.
 
-6. Right click with mousse on the dnscrypt proxy.exe and run as administrator
+7. Right click with mousse on the dnscrypt proxy.exe and run as administrator
 
    The app will show you in a cmd windows, the live servers and the ping tests.
 
    Note: If you enable the app logs, you don't see anything in the cmd windows ,
    all is in the log file, it's normal..
 
-6. Right click with mousse on start/restart service.bat an run as administrator
+8. Right click with mousse on start/restart service.bat an run as administrator
 
    The Ethernet task bar icon shows all is ready and ok.
 
