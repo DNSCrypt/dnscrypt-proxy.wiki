@@ -58,20 +58,21 @@ How to use dnscrypt proxy v2 without powershell:
    options.
 
 **INFO:** Last informations about toml file, for editing, you change the file extension
-   ( if you can't see any extension, uncheck "Hide known extensions" in file explorer options).
-   Simply add .txt at the end, and delete it to use the file. 
+      ( if you can't see any extension, uncheck "Hide known extensions" in file explorer options).
+      Simply add .txt at the end, and delete it to use the file. 
   
-   As Openvpn, You can easily enable or disable any option or anything in the file.
-   Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
-   To disable the option, you have just to add a '#' before, same line.
+      As Openvpn, You can easily enable or disable any option or anything in the file.
+      Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, 
+      same line.
+      To disable the option, you have just to add a '#' before, same line.
 
 **COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn, your favorite vpn app or proxy.
-   You can use it too, only for surf on internet normally.
+      You can use it too, only for surf on internet normally.
 
 **UPDATE:** For update with new binaries, you just to replace the files by the news.
 
 
 
-   I'm French, you can edit if needed to correct some English faults.   
+      I'm French, you can edit if needed to correct some English faults.   
 <p align="right">
 _absynteZero_
