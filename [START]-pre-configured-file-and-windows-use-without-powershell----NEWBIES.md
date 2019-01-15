@@ -1,4 +1,5 @@
-
+<img src="https://raw.github.com/jedisct1/dnscrypt-proxy/master/logo.png?2">
+</p>
 How to use Dnscrypt proxy v2 without powershell?
 
 1. Download the latest version 
