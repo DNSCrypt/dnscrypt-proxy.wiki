@@ -9,7 +9,7 @@
 **dnscrypt proxy is a jedisct1 project on GITHUB.
 
    dnscrypt proxy is an app for encrypt and authenticate dns queries.
-   It permits to use dnscrypt v1 and v2, and Doh or others dns servers. 
+   It permits to use dnscrypt v1 and v2 protocols, dns-over-https (doh), or others dns servers. 
 
 
 <p align="center">
@@ -29,7 +29,7 @@ How to use dnscrypt proxy v2 without powershell:
 4. Install the toml file in the dnscrypt proxy folder.
 
 5. Change dns settings (Ethernet card parameters) to 127.0.0.1 and apply.
-   It's for "loopback" the system dns query, to the app.
+   It's for "loopback" the system dns queries, to the app.
    In the toml file, there is a setting for set the listening system ip and port.
    The "normal" dns query port is 53
 
@@ -57,10 +57,10 @@ How to use dnscrypt proxy v2 without powershell:
    In the dnscrypt proxy v2 folder, you can find an other toml example file for better understanding about the
    options.
 
-**INFO:** Last informations about toml file, for editing, you change the file extension from. ( if you can't see any
-   extension, uncheck "Hide known extension in explorer options) simply add .txt at the end, and delete it to use the
-   file.
-
+**INFO:** Last informations about toml file, for editing, you change the file extension ( if you can't see any
+   extension, uncheck "Hide known extensions" in file explorer options). 
+   Simply add .txt at the end, and delete it to use the file. 
+  
    As Openvpn, You can easily enable or disable any option or anything in the file.
    Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
    To disable the option, you have just to add a '#' before, same line.
