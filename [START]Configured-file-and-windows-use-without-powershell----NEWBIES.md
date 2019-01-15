@@ -6,19 +6,19 @@
 *logo from jedisct1
 
 <p align="center">
-**dnscrypt proxy is a jedisct1 project on GITHUB
+**dnscrypt proxy is a jedisct1 project on GITHUB.
 
 
 <p align="center">
-How to use Dnscrypt proxy v2 without powershell?
+How to use dnscrypt proxy v2 without powershell?
 
-1. Download the latest version 
+1. Download the latest version:
 [https://github.com/jedisct1/dnscrypt-proxy/releases](https://github.com/jedisct1/dnscrypt-proxy/releases)
 
 2. It's a zip archive, you can extract it where you want.
    Default is programs file folder, but you can choose an other location.
 
-3. Download the configured toml example file
+3. Download the configured toml example file:
    [configured toml file - ipv4 - dnscrypt v2 servers](https://mega.nz/#!GcUTUSKQ!mLXu2NUwZZ0EXiRQyNwXmlrSnIEMHP-oniG0Ej87F2k)
 
    toml file is the app configuration file. And it contains too, the servers names and their stamp.
@@ -36,14 +36,14 @@ How to use Dnscrypt proxy v2 without powershell?
 
    Note: If you want to change the app path, uninstall first the service.
 
-7. Right click with mousse on the dnscrypt proxy.exe and run as administrator
+7. Right click with mousse on the dnscrypt proxy.exe and run as administrator.
 
    The app will show you in a cmd windows, the live servers and the ping tests.
 
    Note: If you enable the app logs, you don't see anything in the cmd windows ,
-   all is in the log file, it's normal..
+   all is in the log file, it's normal.
 
-8. Right click with mousse on start/restart service.bat an run as administrator
+8. Right click with mousse on start/restart service.bat an run as administrator.
 
    The Ethernet task bar icon shows all is ready and ok.
 
@@ -51,15 +51,16 @@ How to use Dnscrypt proxy v2 without powershell?
 
    After next computer restart, the app will run automatically, nothing to do.
 
-   In the dnsrypt proxy v2 folder, you can find an other toml example file for better understanding about the options.
-
-**INFO:** Last informations about toml file, for editing, you change the file extension from .toml to .txt or simply
-   add .txt at the end, and delete it to use the file.
+   In the dnscrypt proxy v2 folder, you can find an other toml example file for better understanding about the
+   options.
+**INFO:** Last informations about toml file, for editing, you change the file extension from. ( if you can't see any
+   extension, uncheck "Hide known extension in explorer options) simply add .txt at the end, and delete it to use the
+   file.
    As Openvpn, You can easily enable or disable any option or anything in the file.
    Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
    To disable the option, you have just to add a '#' before, same line.
 
-   **COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn app and vpn app or proxy.
+   **COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn app, your favorite vpn app or proxy.
 
    **UPDATE: ** For update with new binaries, you just to replace the files by the news.
 
