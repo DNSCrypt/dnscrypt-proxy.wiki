@@ -6,7 +6,7 @@
 *logo from jedisct1
 
 <p align="center">
-dnscrypt proxy is a jedisct1 project on GITHUB
+**dnscrypt proxy is a jedisct1 project on GITHUB
 
 
 <p align="center">
