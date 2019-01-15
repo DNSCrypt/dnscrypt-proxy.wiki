@@ -5,6 +5,9 @@
 <p align="center">
 *logo from jedisct1
 
+<p align="center">
+dnscrypt proxy is a jedisct1 project on GITHUB
+
 
 <p align="center">
 How to use Dnscrypt proxy v2 without powershell?
