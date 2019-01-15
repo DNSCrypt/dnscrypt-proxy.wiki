@@ -57,6 +57,7 @@ How to use dnscrypt proxy v2 without powershell:
 **INFO:** Last informations about toml file, for editing, you change the file extension from. ( if you can't see any
    extension, uncheck "Hide known extension in explorer options) simply add .txt at the end, and delete it to use the
    file.
+
    As Openvpn, You can easily enable or disable any option or anything in the file.
    Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
    To disable the option, you have just to add a '#' before, same line.
