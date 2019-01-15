@@ -12,11 +12,11 @@ How to use Dnscrypt proxy v2 without powershell?
 1. Download the latest version 
 [https://github.com/jedisct1/dnscrypt-proxy/releases](https://github.com/jedisct1/dnscrypt-proxy/releases)
 
-2. It's a zip archive, you can extract where you want.
+2. It's a zip archive, you can extract it where you want.
    Default is programs file folder, but you can choose an other location.
 
-3. Download the configured toml file
-   [configured toml file - ipv4 - dnscrypt v2 servers - example](https://mega.nz/#!GcUTUSKQ!mLXu2NUwZZ0EXiRQyNwXmlrSnIEMHP-oniG0Ej87F2k)
+3. Download the configured toml example file
+   [configured toml file - ipv4 - dnscrypt v2 servers](https://mega.nz/#!GcUTUSKQ!mLXu2NUwZZ0EXiRQyNwXmlrSnIEMHP-oniG0Ej87F2k)
 
    toml file is the app configuration file. And it contain too, the servers names and their stamp.
 
@@ -30,7 +30,7 @@ How to use Dnscrypt proxy v2 without powershell?
 
    The app will show you in a cmd windows, the live servers and the ping tests.
 
-   Note: If you enable the app logs, you don't see anything in the cmd windows , it's normal.
+   Note: If you enable the app logs, you don't see anything in the cmd windows , it's normal..
 
 6. Right click with mousse on start/restart service.bat an run as administrator
 
@@ -55,10 +55,6 @@ dnscrypt proxy v2 is compatible with Openvpn app and vpn app or proxy.
 For update with new binaries, you just to replace the files.
 
 __________________________________________________________________________________________________________________
-__________________________________________________________________________________________________________________
-__________________________________________________________________________________________________________________
-__________________________________________________________________________________________________________________
-__________________________________________________________________________________________________________________
-__________________________________________________________________________________________________________________
+
 
 I'm French, you can edit if needed to correct some English faults     #############absynteZero###
