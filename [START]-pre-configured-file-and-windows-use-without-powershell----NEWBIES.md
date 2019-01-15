@@ -40,7 +40,7 @@ In the dnsrypt proxy v2 folder, you can find an other toml example file for bett
 
 Last information about toml file, for editing, you change the file extension from .toml to .txt or simply add .txt at the end, and delete to use the file.
 
-As Openvpn, You can easily enable or disable an option or anything in the file.
+As Openvpn, You can easily enable or disable any option or anything in the file.
 Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
 To disable the option, you have just to add a '#' before, same line.
 
