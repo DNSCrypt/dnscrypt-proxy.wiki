@@ -25,7 +25,7 @@ How to use Dnscrypt proxy v2 without powershell?
 
 4. Install the toml file in the dnscrypt proxy folder.
 
-5. Change dns settings (Ethernet card parameters)to 127.0.0.1 and apply.
+5. Change dns settings (Ethernet card parameters) to 127.0.0.1 and apply.
 
 6. Right click with mousse on the installservice.bat and run as administrator
 
