@@ -60,6 +60,4 @@ How to use Dnscrypt proxy v2 without powershell?
 
 
 
-   I'm French, you can edit if needed to correct some English faults.   
-
- #############absynteZero###
+   I'm French, you can edit if needed to correct some English faults.   ###absynteZero###
