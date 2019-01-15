@@ -48,7 +48,7 @@
 
 8. Right click with mousse on start/restart service.bat an run as administrator.
 
-   The Ethernet task bar icon shows all is ready and ok.
+   The Ethernet task bar icon shows all is ready and ok. You can close all cmd windows.
 
    You can now use dnscrypt proxy as well.
 
