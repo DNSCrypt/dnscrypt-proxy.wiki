@@ -7,6 +7,8 @@
 
 <p align="center">
 **dnscrypt proxy is a jedisct1 project on GITHUB.
+dnscrypt proxy is an app for encrypted and authenticate dns queries.
+It permits to use dnscrypt v1 and v2, and Doh or others dns servers. 
 
 
 <p align="center">
@@ -62,7 +64,8 @@ How to use dnscrypt proxy v2 without powershell:
    Uncomment an option means enable it, for uncomment an option, you have to delete the '#' before, same line.
    To disable the option, you have just to add a '#' before, same line.
 
-   **COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn app, your favorite vpn app or proxy.
+   **COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn, your favorite vpn app or proxy.
+   You can use it too, only for surf on internet normally.
 
    **UPDATE:** For update with new binaries, you just to replace the files by the news.
 
