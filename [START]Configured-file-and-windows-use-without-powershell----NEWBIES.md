@@ -8,7 +8,9 @@
 <p align="center">
 **dnscrypt proxy is a jedisct1 project on GITHUB.
 
+
    dnscrypt proxy is an app for encrypt and authenticate dns queries.
+
    It permits to use dnscrypt v1 and v2 protocols, dns-over-https (doh), or others dns servers. 
 
 
