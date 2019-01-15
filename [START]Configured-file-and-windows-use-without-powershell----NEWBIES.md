@@ -61,10 +61,10 @@ How to use dnscrypt proxy v2 without powershell:
    ( if you can't see any extension, uncheck "Hide known extensions" in file explorer options).
    Simply add .txt at the end, and delete it to use the file. 
   
-   As Openvpn, You can easily enable or disable any option or anything in the file.
-   Uncomment an option means enable it, for uncomment an option, you have to delete the
-   '#' before, same line.
-   To disable the option, you have just to add a '#' before, same line.
+      As Openvpn, You can easily enable or disable any option or anything in the file.
+      Uncomment an option means enable it, for uncomment an option, you have to delete the
+      '#' before, same line.
+      To disable the option, you have just to add a '#' before, same line.
 
 **COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn, your favorite vpn app or proxy.
    You can use it too, only for surf on internet normally.
