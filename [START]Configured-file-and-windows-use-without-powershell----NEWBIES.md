@@ -46,8 +46,6 @@ How to use Dnscrypt proxy v2 without powershell?
 
    After next computer restart, the app will run automatically, nothing to do.
 
-__________________________________________________________________________________________________________________
-
    In the dnsrypt proxy v2 folder, you can find an other toml example file for better understanding about the options.
 
    Last information about toml file, for editing, you change the file extension from .toml to .txt or simply add .txt
@@ -63,8 +61,6 @@ ________________________________________________________________________________
 __________________________________________________________________________________________________________________
 
 
-   I'm French, you can edit
-   if needed to correct some
-   English faults    
+   I'm French, you can edit if needed to correct some English faults.   
 
  #############absynteZero###
