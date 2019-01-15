@@ -21,7 +21,7 @@ How to use dnscrypt proxy v2 without powershell:
 2. It's a zip archive, you can extract it where you want.
    Default is programs file folder, but you can choose an other location.
 
-3. Download the configured toml example file:
+3. Download the example file:
    [configured toml file - ipv4 - dnscrypt v2 servers](https://mega.nz/#!GcUTUSKQ!mLXu2NUwZZ0EXiRQyNwXmlrSnIEMHP-oniG0Ej87F2k)
 
    toml file is the app configuration file. And it contains too, the servers names and their stamp.
