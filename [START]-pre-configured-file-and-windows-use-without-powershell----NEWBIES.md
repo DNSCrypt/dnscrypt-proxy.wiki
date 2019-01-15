@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-## **How to use Dnscrypt proxy v2 without powershell?**
+**How to use Dnscrypt proxy v2 without powershell?**
 
 1. Download the latest version 
 [https://github.com/jedisct1/dnscrypt-proxy/releases](https://github.com/jedisct1/dnscrypt-proxy/releases)
