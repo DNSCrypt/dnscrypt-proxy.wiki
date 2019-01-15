@@ -63,7 +63,7 @@ How to use dnscrypt proxy v2 without powershell:
 
    **COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn app, your favorite vpn app or proxy.
 
-   **UPDATE: ** For update with new binaries, you just to replace the files by the news.
+   **UPDATE:** For update with new binaries, you just to replace the files by the news.
 
 
 
