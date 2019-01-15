@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-logo from jedisct1
+*logo from jedisct1
 
 
 <p align="center">
