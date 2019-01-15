@@ -53,6 +53,7 @@ How to use dnscrypt proxy v2 without powershell:
 
    In the dnscrypt proxy v2 folder, you can find an other toml example file for better understanding about the
    options.
+
 **INFO:** Last informations about toml file, for editing, you change the file extension from. ( if you can't see any
    extension, uncheck "Hide known extension in explorer options) simply add .txt at the end, and delete it to use the
    file.
