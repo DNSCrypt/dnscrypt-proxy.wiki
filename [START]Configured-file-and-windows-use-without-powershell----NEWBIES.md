@@ -58,7 +58,6 @@ How to use Dnscrypt proxy v2 without powershell?
 
    For update with new binaries, you just to replace the files.
 
-__________________________________________________________________________________________________________________
 
 
    I'm French, you can edit if needed to correct some English faults.   
