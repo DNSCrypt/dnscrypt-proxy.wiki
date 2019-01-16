@@ -15,13 +15,13 @@
 
 ## How to use dnscrypt-proxy v2 without powershell:
 
-1. Download the latest version:
+1.** Download the latest version:**
 [https://github.com/jedisct1/dnscrypt-proxy/releases](https://github.com/jedisct1/dnscrypt-proxy/releases)
 
-2. It's a zip archive, you can extract it where you want.
+2. It's a zip archive, you can **extract it where you want**.
    Default is programs file folder, but you can choose an other location.
 
-3. Download the example file:
+3. **Download the example file:**
 
    [configured file - ipv4 - dnscrypt v2](https://mega.nz/#!qAEm1CCa!2nPmBHnnmu2L-JiaCIDlpsaN8ztgZI7hOYkq6OMswAQ)
 
@@ -35,31 +35,31 @@
 
       For change protocol, stop first the dnscrypt-proxy service with task manager.
 
-4. Install the .toml file in the dnscrypt proxy folder.
+4. **Install the .toml file** in the dnscrypt proxy folder.
 
-5. Change dns settings (Ethernet card parameters) to 127.0.0.1 and apply.
+5. **Change dns settings** (Ethernet card parameters) to 127.0.0.1 and apply.
    It's for "loopback" the system dns queries, to the app.
    In the .toml file, there is a setting about the system ip and port for the app listening.
    The "normal" system dns query port is 53
 
 6. Right click with mousse on the "service-install.bat" and run as administrator
 
-   This will install the service. 
+   This will **install the service**. 
 
-   Note: If you want to change the app path, uninstall first the service.
+   _Note: If you want to change the app path, uninstall first the service._
 
 7. Right click with mousse on the "dnscrypt-proxy.exe" and run as administrator.
 
-   The app will show you in a cmd windows, the live servers and the ping tests.
+   The **app will show** you in a cmd windows, the **live servers** and the **ping tests**.
 
    Note: If you enable the app logs, you will not see anything in the cmd windows ,
    all is in the log file, it's normal.
 
 8. Right click with mousse on service-restart.bat an run as administrator.
 
-   The Ethernet task bar icon shows all is ready and ok. You can close all cmd windows.
+   The Ethernet task bar **icon shows all is ready** and ok. You can close all cmd windows.
 
-   You can now use dnscrypt-proxy as well.
+   **You can now use dnscrypt-proxy as well.**
 
    After next computer restart, the app will run automatically, nothing to do.
 
