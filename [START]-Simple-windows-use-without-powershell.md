@@ -22,7 +22,8 @@
    Default is programs file folder, but you can choose an other location.
 
 3. Download the example file:
-   [configured file - ipv4 - dnscrypt v2](https://mega.nz/#!LR1yVALJ!7qA-p2Elpp8wbRqjawNmUuUGMpNWFEoEIBgp_m8A_jE)
+
+[configured file - ipv4 - dnscrypt v2](https://mega.nz/#!LR1yVALJ!7qA-p2Elpp8wbRqjawNmUuUGMpNWFEoEIBgp_m8A_jE)
 
 OR 
 
