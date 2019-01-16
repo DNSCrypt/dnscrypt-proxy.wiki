@@ -23,11 +23,11 @@
 
 3. Download the example file:
 
-[configured file - ipv4 - dnscrypt v2](https://mega.nz/#!LR1yVALJ!7qA-p2Elpp8wbRqjawNmUuUGMpNWFEoEIBgp_m8A_jE)
+[configured file - ipv4 - dnscrypt v2](https://mega.nz/#!ORVUFSaR!Xn5sojj9nAPkn1UXMssy-LMfollpZ070k8w7JQu7BZg)
 
 OR 
 
-[configured file - ipv4 - doh](https://mega.nz/#!XQ0W0SaZ!9DVtGLL-He9gBWWaIhv9dCbxrDrX8M8eVcQtNyI1mN0)
+[configured file - ipv4 - doh](https://mega.nz/#!6IM0UYRD!QcxlFh7ti0LklnwhNhLFj6__kodPmKiWVRpe5FGNciU)
 
    toml file is the app configuration file. And it contains too, the servers names and their stamp.
 
