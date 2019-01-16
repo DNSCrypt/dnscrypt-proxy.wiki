@@ -30,7 +30,7 @@
 
    [configured file - ipv4 - doh](https://mega.nz/#!fVdAXQRL!1Q3rfGdSeCnv1vRexDL7Jvlwhfc-pYaF0qYi2zy6nPA)
 
-      .toml file is the app configuration file. And it contains too, the servers names and their stamp.
+      .TOML is the app configuration file. And it contains too, the servers names and their stamp.
 
       Note: The files have together the same name, don't download them in the same folder.
 
@@ -64,10 +64,10 @@
 
    After next computer restart, the app will run automatically, nothing to do.
 
-   In the dnscrypt-proxy v2 folder, you can find "example-dnscrypt-proxy.toml.txt", file for better understandin
+   In the dnscrypt-proxy v2 folder, you can find "example-dnscrypt-proxy.toml.txt", file for better understandind
    about the options.
 
-**INFO:** Last informations about .TOML file, for editing, you change the file extension
+**INFO:** Last informations about .TOML file, for editing, change the file extension
    ( if you can't see any extension, uncheck "Hide known extensions" in file explorer options).
    Simply add .txt at the end, and delete it to use the file. 
   
