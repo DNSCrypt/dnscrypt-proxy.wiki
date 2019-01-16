@@ -23,17 +23,17 @@
 
 3. Download the example file:
 
-[configured file - ipv4 - dnscrypt v2](https://mega.nz/#!qAEm1CCa!2nPmBHnnmu2L-JiaCIDlpsaN8ztgZI7hOYkq6OMswAQ)
+   [configured file - ipv4 - dnscrypt v2](https://mega.nz/#!qAEm1CCa!2nPmBHnnmu2L-JiaCIDlpsaN8ztgZI7hOYkq6OMswAQ)
 
-OR 
+   OR 
 
-[configured file - ipv4 - doh](https://mega.nz/#!fVdAXQRL!1Q3rfGdSeCnv1vRexDL7Jvlwhfc-pYaF0qYi2zy6nPA)
+   [configured file - ipv4 - doh](https://mega.nz/#!fVdAXQRL!1Q3rfGdSeCnv1vRexDL7Jvlwhfc-pYaF0qYi2zy6nPA)
 
-   toml file is the app configuration file. And it contains too, the servers names and their stamp.
+      toml file is the app configuration file. And it contains too, the servers names and their stamp.
 
-   Note: The files have together the same name, don't download in the same folder.
+      Note: The files have together the same name, don't download in the same folder.
 
-   For change protocol, stop first the dnscrypt proxy service with task manager.
+      For change protocol, stop first the dnscrypt proxy service with task manager.
 
 4. Install the toml file in the dnscrypt proxy folder.
 
