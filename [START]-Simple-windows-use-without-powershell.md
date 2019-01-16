@@ -31,9 +31,9 @@ OR
 
    toml file is the app configuration file. And it contains too, the servers names and their stamp.
 
-Note: The file have together the same name, dont download in the same folder.
+   Note: The files have together the same name, don't download in the same folder.
 
-For change protocol, stop first the dnscrypt proxy service with task manager.
+   For change protocol, stop first the dnscrypt proxy service with task manager.
 
 4. Install the toml file in the dnscrypt proxy folder.
 
