@@ -66,7 +66,7 @@
    In the dnscrypt-proxy v2 folder, you can find "example-dnscrypt-proxy.toml.txt", file for better understandin
    about the options.
 
-**INFO:** Last informations about toml file, for editing, you change the file extension
+**INFO:** Last informations about .TOML file, for editing, you change the file extension
    ( if you can't see any extension, uncheck "Hide known extensions" in file explorer options).
    Simply add .txt at the end, and delete it to use the file. 
   
@@ -75,7 +75,7 @@
       '#' before, same line.
       To disable the option, you have just to add a '#' before, same line.
 
-**COMPATIBILITY:** dnscrypt proxy v2 is compatible with Openvpn, your favorite vpn app or proxy.
+**COMPATIBILITY:** dnscrypt-proxy v2 is compatible with Openvpn, your favorite vpn app or proxy.
    You can use it too, only for surf on internet normally.
 
 **UPDATE:** For update with new binaries, you just to replace the files by the news.
