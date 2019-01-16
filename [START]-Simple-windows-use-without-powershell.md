@@ -15,7 +15,7 @@
 
 ## How to use dnscrypt-proxy v2 without powershell:
 
-1.   ** Download the latest version:**
+1.   **Download the latest version:**
 
       [https://github.com/jedisct1/dnscrypt-proxy/releases](https://github.com/jedisct1/dnscrypt-proxy/releases)
 
