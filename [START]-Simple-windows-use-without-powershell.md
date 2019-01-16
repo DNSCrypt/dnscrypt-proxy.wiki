@@ -22,7 +22,7 @@
    Default is programs file folder, but you can choose an other location.
 
 3. Download the example file:
-   [configured toml file - ipv4 - dnscrypt v2 servers](https://mega.nz/#!LdsCHYKT!CGQEZu6U1LHTiJCrbagAjMns-p8tAMPCxTEkW6B0bEI)
+   [configured toml file - ipv4 - dnscrypt v2 servers](https://mega.nz/#!icMS2KBa!8PggUrmmIdHuEnI6hx3aMkYy-UdHqWvj_IjCBYb-YdI)
 
    toml file is the app configuration file. And it contains too, the servers names and their stamp.
 
