@@ -31,6 +31,10 @@ OR
 
    toml file is the app configuration file. And it contains too, the servers names and their stamp.
 
+Note: The file have together the same name, dont download in the same folder.
+
+For change protocol, stop first the dnscrypt proxy service with task manager.
+
 4. Install the toml file in the dnscrypt proxy folder.
 
 5. Change dns settings (Ethernet card parameters) to 127.0.0.1 and apply.
