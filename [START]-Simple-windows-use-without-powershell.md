@@ -36,7 +36,7 @@
 
       For change protocol, stop first the dnscrypt-proxy service with task manager.
 
-4. **Install the .toml file** in the dnscrypt proxy folder.
+4. **Install the .toml file** in the dnscrypt-proxy folder.
 
 5. **Change dns settings** (Ethernet card parameters) to 127.0.0.1 and apply.
    It's for "loopback" the system dns queries, to the app.
