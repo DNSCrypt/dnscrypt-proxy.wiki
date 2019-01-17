@@ -76,8 +76,9 @@
       '#' before, same line.
       To disable the option, you have just to add a '#' before, same line.
 
-**COMPATIBILITY:** dnscrypt-proxy v2 is compatible with Openvpn, your favorite vpn app or proxy.
-   You can use it too, only for surf on internet normally.
+**COMPATIBILITY:** dnscrypt-proxy v2 is compatible with Openvpn,or your favorite vpn app without change settings.
+   Compatible with Tor or proxy app but it needs some settings.
+   You can use it too, only for **surf on internet normally**.
 
 **UPDATE:** For update with new binaries, you just to replace the files by the news.
 
