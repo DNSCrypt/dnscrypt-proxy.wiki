@@ -26,7 +26,7 @@
    The 3 parts are, first, the app itself (.exe), A windows service (to install), the configuration file (the
    interface .TOML).
 
-3. **Download the example file:**
+3. **Download the example configuration file:**
 
    [configured file - ipv4 - dnscrypt v2](https://mega.nz/#!qAEm1CCa!2nPmBHnnmu2L-JiaCIDlpsaN8ztgZI7hOYkq6OMswAQ)
 
