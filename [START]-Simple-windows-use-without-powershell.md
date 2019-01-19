@@ -10,8 +10,9 @@
 
 
 
-     dnscrypt-proxy is an app for encrypt and authenticate dns queries.It permits to use
+     dnscrypt-proxy is an app for encrypt and authenticate DNS queries.It permits to use
      dnscrypt v1 and v2 protocols, dns-over-https (doh), or others dns servers.
+     It use DNSSEC.
 
 ## How to use dnscrypt-proxy v2 without powershell:
 
@@ -42,10 +43,10 @@
 
 4. **Install the .toml file** in the dnscrypt-proxy folder.
 
-5. **Change dns settings** (Ethernet card parameters) to 127.0.0.1 and apply.
+5. **Change DNS settings** (Ethernet card parameters) to 127.0.0.1 and apply.
    It's for "loopback" the system dns queries, to the app.
    In the .toml file, there is a setting about the system ip and port for the app listening.
-   The "normal" system dns query port is 53
+   The "normal" system DNS query port is 53
 
 6. Right click with mousse on the "service-install.bat" and run as administrator
 
