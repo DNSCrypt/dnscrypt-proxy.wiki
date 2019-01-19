@@ -22,6 +22,10 @@
 2. It's a zip archive, you can **extract it where you want**.
    Default is programs file folder, but you can choose an other location.
 
+   In the folder, you have the 3 essentials parts of the app and some example files.
+   The 3 parts are, first, the app itself (.exe), A windows service (to install), the configuration file (the
+   interface .TOML).
+
 3. **Download the example file:**
 
    [configured file - ipv4 - dnscrypt v2](https://mega.nz/#!qAEm1CCa!2nPmBHnnmu2L-JiaCIDlpsaN8ztgZI7hOYkq6OMswAQ)
