@@ -21,6 +21,7 @@
 - [Public Blacklists and other configuration files](Public-blacklists)
 - [Building from source](building-from-source)
   - [Building the Android version on non Android OS](Building-the-Android-version-on-non-Android-OS)
+  - [Building dnscrypt proxy for jailbroken iOS](Building-dnscrypt-proxy-for-jailbroken-iOS)
 - [Run your own DNSCrypt server in under 10 minutes](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [On Vultr](DNSCrypt-server-with-vultr.com)
