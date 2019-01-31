@@ -12,7 +12,7 @@
 
      dnscrypt-proxy is an app for encrypt and authenticate DNS queries.It permits to use
      dnscrypt v1 and v2 protocols, dns-over-https (doh), or others dns servers.
-     It use DNSSEC.
+     It uses DNSSEC.
 
 ## How to use dnscrypt-proxy v2 without powershell:
 
