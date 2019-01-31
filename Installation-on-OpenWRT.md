@@ -132,7 +132,7 @@ And don't panic (42) if the network appears to be stuck for a couple seconds.
 
 Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
 
-In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`.
+In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`. If you do this, you should enable the `strictorder` dnsmasq option to ensure dnscrypt-proxy is always tried first before the fallback address(es). Go to `Network`/`DHCP and DNS` and in `Advanced Settings`, check `Strict order` and hit `Save & Apply`.
 
 ## Check that your queries are using the proxy:
 
