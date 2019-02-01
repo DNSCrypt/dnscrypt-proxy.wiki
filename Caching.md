@@ -44,7 +44,8 @@ The cache is enabled by default (`cache = true`), and has a couple knobs you can
 cache_size = 512
 cache_min_ttl = 600
 cache_max_ttl = 86400
-cache_neg_ttl = 60
+cache_neg_min_ttl = 60
+cache_neg_max_ttl = 600
 ```
 
 The TTL represents how long, in seconds, an entry will be kept in memory. In the example configuration above, a response will be kept at least for 10 minutes, at most for 1 day, and if a question receives "this doesn't exist" as a response, this will be stored for 1 minute.
