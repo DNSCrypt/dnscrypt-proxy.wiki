@@ -22,13 +22,13 @@ block_ipv6 = true
 
 in the configuration file.
 
+**Note:** some operating systems, notably macOS X, may be confused by blocked IPv6 responses. If you notice queries that cannot be properly resolved, do not enable this feature. Also, do not enable if you added a validating resolver such as dnsmasq in front of the proxy.
+
 You may also want to avoid probing resolvers that are only accessible using IPv6:
 
 ```toml
 ipv6_servers = false
 ```
-
-Note: some operating systems, notably macOS X, may be confused by blocked IPv6 responses. If you notice queries that cannot be properly resolved, do not enable this feature.
 
 ## DNS cache
 
