@@ -33,9 +33,9 @@
 
    Or 
 
-   [configured file - ipv4 - doh](https://mega.nz/#!ScVnDahQ!SF21gtHK3x3Lc6sRejnA5ICRsqHsTY64sYyjVe7PDRQ)
+   [configured file - ipv4 - doh](https://mega.nz/#!PZkl2S5a!uvRv-NULLyXQL6OMsC9NtQR_7O8TKzJDNRnnFdIKvmc)
 
-   ***Edit: Updated 2/07/2019 with CH-ZONE
+   ***** Edit: Updated 2/07/2019 ***
 
       .TOML is the app configuration file. And it contains too, the servers names and their stamp.
 
