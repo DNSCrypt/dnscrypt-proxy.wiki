@@ -12,7 +12,70 @@ However, if you had an old `dnscrypt-proxy` 1.x version installed, remove it fir
 apt-get purge dnscrypt-proxy
 ```
 
-## Ubuntu PPA installation
+### Debian Testing _(`buster`)_, Debian Unstable _(`sid`)_
+
+Version 2.x of [**DNSCrypt-Proxy**](https://github.com/jedisct1/dnscrypt-proxy) is included with Debian Testing and Debian Unstable.  By adding the correspondent repository for either `testing`, `unstable`, or both, you'll be able to install a fully automatic installation of **DNSCrypt-Proxy**.  Meaning that no manual configuration is required, and it work after an `apt install dnscrypt-proxy` install.
+
+--- 
+
+#### Adding Repository
+
+> **NB!** This overwrites existing files.  Be sure to check for old files.
+
+##### Debian Testing
+
+```shell
+echo "deb https://deb.debian.org/debian/ testing main" | sudo tee /etc/apt/sources.list.d/testing.list
+```
+
+##### Debian Unstable
+
+```shell
+echo "deb https://deb.debian.org/debian/ unstable main" | sudo tee /etc/apt/sources.list.d/unstable.list
+```
+
+#### Pin Repository
+
+This step is required so that you don't pull in packages that don't follow your system version.
+
+`/etc/apt/preferences.d/pinning.pref`
+
+```conf
+Package: *
+Pin: release a=stable
+Pin-Priority: 900
+
+Package: *
+Pin: release a=testing
+Pin-Priority: 500
+
+Package: *
+Pin: release a=unstable
+Pin-Priority: 100
+```
+> **NB!** Be careful when doing an upgrade the next time.  Make notice if it pull packages that it should not.  If so, this might need tweaking. Read the [manual](https://manpages.debian.org/stretch/apt/apt_preferences.5.en.html) for help.
+
+#### Install DNSCrypt-Proxy
+
+##### `testing`
+
+```sh
+sudo apt update && \
+sudo apt install -t testing dnscrypt-proxy
+```
+
+##### `unstable`
+
+```sh
+sudo apt update && \
+sudo apt install -t unstable dnscrypt-proxy
+```
+
+And complete the setup with a reboot.
+
+---
+
+### Ubuntu PPA installation
 
 ```sh
 sudo add-apt-repository ppa:shevchuk/dnscrypt-proxy && \
