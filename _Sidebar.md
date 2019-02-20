@@ -10,7 +10,7 @@
   - [OPNsense](https://github.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
 - [Configuration](Configuration)
   - [Getting started](Configuration)
-  - [Automatic Update For Linux](Updates)
+  - [Automatic Updates](Updates)
   - [Configuring sources](Configuration-Sources)
   - [Making things go fast](Caching)
   - [Filtering](Filters)
