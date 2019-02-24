@@ -110,7 +110,7 @@ By the way, in case you forget the public parameters users should configure in o
 After having upgraded or reinstalled the image, just copy the keys back:
 
 ```sh
-docker cp /tmp/keys dnscrypt-server:/opt/dnscrypt-wrapper/etc/keys
+docker cp /tmp/keys dnscrypt-server:/opt/dnscrypt-wrapper/etc/
 ```
 
 And restart the container. If anything goes wrong due to the backuped files being too old, remove the short-term keys from `dnscrypt-server:/opt/dnscrypt-wrapper/etc/keys/short-term/` and restart the container. Updated short-term keys will be created automatically.
