@@ -2,13 +2,13 @@
   <img src="https://raw.github.com/jedisct1/dnscrypt-proxy/master/logo.png?2">
 </p>
 
-## [Download dnscrypt-proxy 2 here](https://github.com/jedisct1/dnscrypt-proxy/releases)
+### <center>- [Download dnscrypt-proxy 2 here](https://github.com/jedisct1/dnscrypt-proxy/releases) -</center>
 
----
+----
 
-This page is the official wiki and a documentation. An official community driven Chat channel can be found [here](https://github.com/jedisct1/dnscrypt-proxy/issues/326). 
+[![#dnscrypt-proxy:matrix.org](https://img.shields.io/matrix/dnscrypt-proxy:matrix.org.svg?label=DNSCrypt-Proxy%20Matrix%20Chat&server_fqdn=matrix.org&style=popout)](https://matrix.to/#/#dnscrypt-proxy:matrix.org)
 
-Anybody can update its content and add new pages to make it great and useful.
+This is the official Wiki for DNSCrypt-Proxy anybody can update its content and add new pages to make it great and useful.
 
 Here is the list of people who contributed to this documentation so far:
 
