@@ -26,7 +26,7 @@ On Windows systems, you can stop/start the service.
 
 Add a [filter](Filters) to block a name that is very likely to resolve under normal circumstances.
 
-If you can't access it any more, it means that your DNS traffic is using the proxy, and is therefore encrypted.
+If you can't access it any more, it means that your DNS traffic is using the proxy, and is therefore encrypted. If you still do, then make sure to flush your DNS cache and restart dnscrypt-proxy service.
 
 ## Enable query logging
 
