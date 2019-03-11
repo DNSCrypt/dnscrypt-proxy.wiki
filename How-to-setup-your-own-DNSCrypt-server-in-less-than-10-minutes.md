@@ -41,7 +41,7 @@ At that point, you can use `apt autoremove` to remove unneeded packages if you l
 ## Install the DNSCrypt server
 
 ```sh
-docker run --name=dnscrypt-server -p 443:443/udp -p 443:443/tcp --net=host \
+docker run --ulimit nofile=90000:90000 --name=dnscrypt-server -p 443:443/udp -p 443:443/tcp --net=host \
 jedisct1/dnscrypt-server init -N example.com -E 51.15.38.62:443
 ```
 
