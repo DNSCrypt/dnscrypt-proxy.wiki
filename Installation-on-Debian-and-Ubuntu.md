@@ -1,16 +1,16 @@
 # Installation on Debian and Ubuntu
 
-Debian Stretch and Ubuntu currently ship with old and unsupported `dnscrypt-proxy` package (1.9.x).  Debian Testing and Unstable have up to date packages.
+Debian Stretch and Ubuntu 18.04 currently ship with old and unsupported `dnscrypt-proxy` package (1.9.x). Debian Testing and Unstable and Ubuntu 18.10+ have up to date packages.
 
-## Generic Linux installation procedure
-
-The generic [instructions for Linux](Installation-linux) work fine on Debian and Ubuntu. The additional instructions below are not required if you are going that route.
-
-However, if you had an old `dnscrypt-proxy` 1.x version installed, remove it first with:
+Before installing DNSCrypt-Proxy 2.x regardless of the method, remove old 1.x version if you have it installed:
 
 ```sh
 sudo apt purge dnscrypt-proxy
 ```
+
+## Generic Linux installation procedure
+
+The generic [instructions for Linux](Installation-linux) work fine on Debian and Ubuntu. The additional instructions below are not required if you are going that route.
 
 ### Debian Testing _(`buster`)_, Debian Unstable _(`sid`)_
 
@@ -75,7 +75,7 @@ And complete the setup with a reboot.
 
 ---
 
-### Ubuntu 18.10+
+### Ubuntu
 
 DNSCrypt-Proxy 2.x is included in Ubuntu 18.10+ repositories, install it with `sudo apt install dnscrypt-proxy`
 
@@ -90,9 +90,7 @@ sudo apt update && \
 sudo apt install dnscrypt-proxy
 ```
 
-Do not upgrade from v1.x on Ubuntu Xenial. Instead first backup your systemd units (service and socket) then remove the old version and delete the systemd service file (keep the socket), then upgrade (replace artful with xenial in ppa sources.list). If you don't remove the old systemd unit service, the upgrade will not replace it and the new version will attempt to be started using the old systemd unit, which will fail.
-
-Package also configures dnsmasq to use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscrypt-proxy`).
+Package also includes dnsmasq config file to make it use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscrypt-proxy`). If dnsmasq is not used on your system, this file doesn't affect anything.
 
 The same package should also work fine on Debian.
 
@@ -115,7 +113,7 @@ managed=false
 
 #### Option 2: keep dnsmasq
 
-If you want to continue to use dnsmasq (default on Ubuntu), some configuration is needed:
+If you want to use dnsmasq, some configuration is needed:
 
 - dnsmasq listens on `127.0.0.1:53`, so configure dnscrypt-proxy to use something different (e.g. `127.0.2.1:53`, see `listen_addresses` in `dnscrypt-proxy.toml`)
 - configure dnsmasq to use dnscrypt-proxy if file not already configured:
