@@ -89,7 +89,7 @@ ConditionFileIsExecutable=/sbin/resolvconf
 Type=oneshot
 RemainAfterExit=true
 ExecStart=/bin/sh -c 'systemctl show dnscrypt-proxy.socket \
-                    | grep ListenDatagram \
+                    | grep "Listen.*Datagram" \
                     | cut -d "=" -f 2 \
                     | cut -d ":" -f 1 \
                     | awk \'{ print "nameserver " $1 }\' \
