@@ -46,7 +46,7 @@ Use `scp` to copy:
 
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
-* [This `init.d` file](https://github.com/etam/DNS-over-HTTPS-for-OpenWRT/blob/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
+* [This `init.d` file](https://raw.githubusercontent.com/etam/DNS-over-HTTPS-for-OpenWRT/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
 * The following content as `/etc/config/forwarding-rules.txt`:
 
 ```text
