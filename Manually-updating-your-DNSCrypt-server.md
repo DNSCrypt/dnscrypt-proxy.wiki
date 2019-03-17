@@ -30,7 +30,7 @@ docker ps
 ```
 export SERVER=$(hostname)
 export SERVER_IP=$(ip route get 1 | awk '{print $NF;exit}')
-docker run --ulimit 90000:90000 --name=dnscrypt-server-new -p 443:443/udp -p 443:443/tcp --net=host jedisct1/dnscrypt-server init -N $SERVER -E $SERVER_IP:443
+docker run --ulimit nofile=90000:90000 --name=dnscrypt-server-new -p 443:443/udp -p 443:443/tcp --net=host jedisct1/dnscrypt-server init -N $SERVER -E $SERVER_IP:443
 docker update --restart=unless-stopped dnscrypt-server-new
 ```
 
