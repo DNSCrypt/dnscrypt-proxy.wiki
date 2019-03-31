@@ -1,7 +1,5 @@
 # Installation on Arch Linux
 
-Install dnscrypt-proxy:
-
 ```sh
 pacman -S dnscrypt-proxy
 ```
