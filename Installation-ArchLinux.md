@@ -6,7 +6,7 @@ Install dnscrypt-proxy:
 pacman -S dnscrypt-proxy
 ```
 
-You have two choices as to how to start dnscrypt-proxy: Using systemd socket activation, or using the service file directly.
+There are two mututally exclusive ways to start `dnscrypt-proxy`: either with systemd socket activation, or the systemd service file.
 
 # Start through socket activation
 
