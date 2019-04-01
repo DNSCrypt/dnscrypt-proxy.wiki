@@ -12,6 +12,7 @@ If you are new to Linux, installing a new DNS cache and changing the DNS setting
 * [Installation on Debian and Ubuntu](Installation-on-Debian-and-Ubuntu)
 * [Installation on Gentoo Linux](Installation-Gentoo)
 * [Installation on Pi-Hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
+* [Installation on Alpine Linux](Installation-on-Alpine-Linux)
 
 ## Installation on Linux: overview
 
