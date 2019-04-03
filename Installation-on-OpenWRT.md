@@ -185,8 +185,12 @@ nameserver 127.0.0.1
 ```
 The above value for `nameserver` must be `127.0.0.1`, which is the `dnsmasq` server.
 
-### Check for leaks to ISP:
-The [DNS leak test](https://www.dnsleaktest.com/) and [DNS randomness test](https://www.dns-oarc.net/oarc/services/dnsentropy/) will show the actual IP of your DNS server(s). You should make sure that any reported name or IP is **NOT** associated with the ISP you are using.  If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your DNSCrypt service.
+### 3rd party DNS tests
 
-### Check which security features are supported by your resolver:
+The [DNS leak test](https://www.dnsleaktest.com/) and [DNS randomness test](https://www.dns-oarc.net/oarc/services/dnsentropy/) show the actual IP of your DNS server(s).
+
+You should make sure that any reported name or IP is **NOT** associated with the ISP you are using.
+
+If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your DNSCrypt service.
+
 [DNSSEC resolver test](http://dnssec.vs.uni-due.de/) determines whether your DNS resolver validates DNSSEC signatures.
