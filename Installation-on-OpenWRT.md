@@ -174,7 +174,7 @@ Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 openwrt > dnscrypt-proxy -resolve google.com
 ```
 
-`Resolver IP` should not belong to your ISP. You can verify whoise network an IP address is on [IPtoASN](https://iptoasn.com).
+`Resolver IP` should not belong to your ISP. You can verify whoose network an IP address is on [IPtoASN](https://iptoasn.com).
 
 ### Check that processes on the router use `dnsmasq`:
 
