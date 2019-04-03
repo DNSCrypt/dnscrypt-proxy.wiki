@@ -180,8 +180,12 @@ openwrt > ping -c1 google.com
 PING google.com (172.217.17.110): 56 data bytes
 64 bytes from 172.217.17.110: seq=0 ttl=54 time=14.503 ms
 ...
+
+openwrt > cat /etc/resolv.conf
+search lan
+nameserver 127.0.0.1
 ```
-The "Server" above must be listed as "127.0.0.1", which is the `dnsmasq` server.
+The above value for `nameserver` must be `127.0.0.1`, which is the `dnsmasq` server.
 
 ### Check for leaks to ISP:
 The [DNS leak test](https://www.dnsleaktest.com/) and [DNS randomness test](https://www.dns-oarc.net/oarc/services/dnsentropy/) will show the actual IP of your DNS server(s). You should make sure that any reported name or IP is **NOT** associated with the ISP you are using.  If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your DNSCrypt service.
