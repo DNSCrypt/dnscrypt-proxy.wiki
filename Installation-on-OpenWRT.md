@@ -52,7 +52,7 @@ Use `scp` to copy:
 * The following content as `/etc/config/forwarding-rules.txt`:
 
 ```text
-lan 127.0.0.1:52
+lan 127.0.0.1
 10.in-addr.arpa 127.0.0.1:52
 192.in-addr.arpa 127.0.0.1:52
 254.169.in-addr.arpa 127.0.0.1:52
