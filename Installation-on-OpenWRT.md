@@ -28,16 +28,16 @@ to (notice the IP address change):
 listen_addresses = ['127.0.0.53:53']
 ```
 
-In order for local host names (`.lan`) to be resolved, also change
+In order to prevent local requests (`.lan`) to be sent to outside, also change
 
 ```toml
-# forwarding_rules = 'forwarding-rules.txt'
+# blacklist_file = 'blacklist.txt'
 ```
 
 to
 
-```
-forwarding_rules = 'forwarding-rules.txt'
+```toml
+blacklist_file = 'blacklist.txt'
 ```
 
 ## Install the files on the router
@@ -47,16 +47,29 @@ Use `scp` to copy:
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
 * [This `init.d` file](https://raw.githubusercontent.com/etam/DNS-over-HTTPS-for-OpenWRT/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
-* The following content as `/etc/config/forwarding-rules.txt`:
+* The following content as `/etc/config/blacklist.txt` (just in case some process other than `dnsmasq` connects to DNSCrypt directly):
 
-```text
-lan 127.0.0.1
-10.in-addr.arpa 127.0.0.1
-192.in-addr.arpa 127.0.0.1
-254.169.in-addr.arpa 127.0.0.1
+```blacklist.txt
+*.test
+*.onion
+*.localhost
+*.local
+*.invalid
+*.bind
+*.lan
+*.internal
+*.intranet
+*.private
+*.workgroup
+
+*.10.in-addr.arpa
+*.16.172.in-addr.arpa
+*.168.192.in-addr.arpa
+*.254.169.in-addr.arpa
+*.d.f.ip6.arpa
 ```
 
-If your local domain is not `.lan`, or if you have more, change/add them accordingly in the above file.
+**Note**: if your local domain is not `.lan`, or if you have more, add them accordingly to the above file.
 
 Then use `ssh` to log on the router and type:
 
@@ -67,7 +80,7 @@ chmod +x /etc/init.d/dnscrypt-proxy
 
 ## Install the ca-bundle package on the router
 
-The ca-bundle package is not installed by default in OpenWRT/LEDE, which will cause issues if not installed. 
+The ca-bundle package is not installed by default in OpenWRT, which will cause issues if not installed. 
 
 Type:
 
@@ -93,46 +106,48 @@ Looks good? Start it for real:
 /etc/init.d/dnscrypt-proxy start
 ```
 
-## Configure the LAN interface to use the proxy
+## Configure `dnsmasq` to forget about ISP's DNS and only use DNSCrypt
 
-### Using the LUCI web interface:
+Edit `/etc/config/dhcp` to disable `resolv.conf` and only use dedicated DNSCrypt server:
 
-Go to `Network`/`Interfaces`/`LAN` and in the `Use custom DNS servers field`, enter: `127.0.0.53` and hit `Save & Apply`.
-
-### Using the command line:
-
-Edit `/etc/config/network` to include the following line in the `config interface 'lan'` section:
-
-```text
-option dns '127.0.0.53'
+```dhcp
+config dnsmasq
+    ...
+    # Ignore ISP's DNS:
+    option noresolv '1'
+    # Change /etc/resolv.conf to direct local router processes to use local dnsmasq:
+    option localuse '1'
+    list server '127.0.0.53'
 ```
 
-Example:
+Edit `/etc/dnsmasq.conf` to recognize local requests, so they are not sent to the DNSCrypt server:
 
-```text
-config interface 'lan'
-        option type 'bridge'
-        option ifname 'eth1.1'
-        option proto 'static'
-        option ipaddr '192.168.1.1'
-        option netmask '255.255.255.0'
-        option ip6assign '60'
-        option dns '127.0.0.53'
+```dnsmasq.conf
+# No forward list:
+server=/lan/
+server=/internal/
+server=/intranet/
+server=/private/
+server=/workgroup/
+server=/10.in-addr.arpa/
+server=/16.172.in-addr.arpa/
+server=/168.192.in-addr.arpa/
+server=/254.169.in-addr.arpa/
+server=/d.f.ip6.arpa/
 ```
 
-When using the command-line, for the new configuration to be applied, type:
+**Note**: if your local domain is not `.lan`, or if you have more, add them accordingly in the above file.
 
+Restart `dnsmasq` to switch to the new configuration:
 ```sh
-/etc/init.d/network restart
+/etc/init.d/dnsmasq restart
 ```
 
-And don't panic (42) if the network appears to be stuck for a couple seconds.
-
-## Optional: configure the WAN interface the same way
-
-Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
-
-In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`. If you do this, you should enable the `strictorder` dnsmasq option to ensure dnscrypt-proxy is always tried first before the fallback address(es). Go to `Network`/`DHCP and DNS` and in `Advanced Settings`, check `Strict order` and hit `Save & Apply`.
+Check system log for any errors reported by `dnsmasq`:
+```sh
+logread -l 100 | grep dnsmasq
+```
+It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
 
 ## Check that your queries are using the proxy:
 
@@ -140,7 +155,7 @@ In addition to `127.0.0.53`, you may want to enter an additional backup IP here,
 dnscrypt-proxy -resolve google.com
 ```
 
-## Make sure that the files you added are backuped
+## Make sure that the files you added are backed up
 
 ### Using the LUCI web interface:
 
@@ -156,3 +171,22 @@ Configuration files in `/etc/config` are automatically saved already.
 ### Using the command line:
 
 Edit `/etc/sysupgrade.conf` to add files to be included in backups.
+
+## Verifying the configuration
+
+### Check that processes on the router use `dnsmasq`:
+```sh
+openwrt > nslookup google.com
+Server:         127.0.0.1
+Address:        127.0.0.1#53
+
+Name:      google.com
+Address 1: ...
+```
+The "Server" above must be listed as "127.0.0.1", which is the `dnsmasq` server.
+
+### Check for leaks to ISP:
+The [DNS leak test](https://www.dnsleaktest.com/) and [DNS randomness test](https://www.dns-oarc.net/oarc/services/dnsentropy/) will show the actual IP of your DNS server(s). You should make sure that any reported name or IP is **NOT** associated with the ISP you are using.  If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your DNSCrypt service.
+
+### Check which security features are supported by your resolver:
+[DNSSEC resolver test](http://dnssec.vs.uni-due.de/) determines whether your DNS resolver validates DNSSEC signatures.
