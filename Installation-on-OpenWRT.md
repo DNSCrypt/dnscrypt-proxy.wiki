@@ -176,12 +176,10 @@ Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 
 ### Check that processes on the router use `dnsmasq`:
 ```sh
-openwrt > nslookup google.com
-Server:         127.0.0.1
-Address:        127.0.0.1#53
-
-Name:      google.com
-Address 1: ...
+openwrt > ping -c1 google.com
+PING google.com (172.217.17.110): 56 data bytes
+64 bytes from 172.217.17.110: seq=0 ttl=54 time=14.503 ms
+...
 ```
 The "Server" above must be listed as "127.0.0.1", which is the `dnsmasq` server.
 
