@@ -149,12 +149,6 @@ logread -l 100 | grep dnsmasq
 ```
 It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
 
-## Check that your queries are using the proxy:
-
-```sh
-dnscrypt-proxy -resolve google.com
-```
-
 ## Make sure that the files you added are backed up
 
 ### Using the LUCI web interface:
@@ -174,13 +168,17 @@ Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 
 ## Verifying the configuration
 
-### Check that processes on the router use `dnsmasq`:
-```sh
-openwrt > ping -c1 google.com
-PING google.com (172.217.17.110): 56 data bytes
-64 bytes from 172.217.17.110: seq=0 ttl=54 time=14.503 ms
-...
+### Check that you are not using your ISP resolver any more:
 
+```sh
+openwrt > dnscrypt-proxy -resolve google.com
+```
+
+`Resolver IP` should not belong to your ISP. You can verify whoise network an IP address is on [IPtoASN](https://iptoasn.com).
+
+### Check that processes on the router use `dnsmasq`:
+
+```sh
 openwrt > cat /etc/resolv.conf
 search lan
 nameserver 127.0.0.1
