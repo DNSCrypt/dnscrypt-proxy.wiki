@@ -22,13 +22,11 @@ Rename `example-dnscrypt-proxy.toml` to `dnscrypt-proxy.toml`, and change at lea
 listen_addresses = ['127.0.0.1:53', '[::1]:53']
 ```
 
-to:
+to (notice the IP address change):
 
 ```toml
-listen_addresses = ['127.0.0.1:53', '192.168.1.1:53']
+listen_addresses = ['127.0.0.53:53']
 ```
-
-Replace `192.168.1.1` with the LAN IP address of the router if you are using a different one.
 
 In order for local host names (`.lan`) to be resolved, also change
 
@@ -52,10 +50,10 @@ Use `scp` to copy:
 * The following content as `/etc/config/forwarding-rules.txt`:
 
 ```text
-lan 127.0.0.1:52
-10.in-addr.arpa 127.0.0.1:52
-192.in-addr.arpa 127.0.0.1:52
-254.169.in-addr.arpa 127.0.0.1:52
+lan 127.0.0.1
+10.in-addr.arpa 127.0.0.1
+192.in-addr.arpa 127.0.0.1
+254.169.in-addr.arpa 127.0.0.1
 ```
 
 If your local domain is not `.lan`, or if you have more, change/add them accordingly in the above file.
@@ -88,22 +86,53 @@ dnscrypt-proxy -config /etc/config/dnscrypt-proxy.toml -check
 
 And watch for possible errors. 
 
-Looks good?
-
-So, edit `/etc/dnsmasq.conf` to add the following line at the beginning:
-
-```
-port=52
-```
-
-Start `dnscrypt-proxy` for real, as well as `dnsmasq` with the new configuration:
+Looks good? Start it for real:
 
 ```sh
-/etc/init.d/dnsmasq stop
 /etc/init.d/dnscrypt-proxy enable
 /etc/init.d/dnscrypt-proxy start
-/etc/init.d/dnsmasq start
 ```
+
+## Configure the LAN interface to use the proxy
+
+### Using the LUCI web interface:
+
+Go to `Network`/`Interfaces`/`LAN` and in the `Use custom DNS servers field`, enter: `127.0.0.53` and hit `Save & Apply`.
+
+### Using the command line:
+
+Edit `/etc/config/network` to include the following line in the `config interface 'lan'` section:
+
+```text
+option dns '127.0.0.53'
+```
+
+Example:
+
+```text
+config interface 'lan'
+        option type 'bridge'
+        option ifname 'eth1.1'
+        option proto 'static'
+        option ipaddr '192.168.1.1'
+        option netmask '255.255.255.0'
+        option ip6assign '60'
+        option dns '127.0.0.53'
+```
+
+When using the command-line, for the new configuration to be applied, type:
+
+```sh
+/etc/init.d/network restart
+```
+
+And don't panic (42) if the network appears to be stuck for a couple seconds.
+
+## Optional: configure the WAN interface the same way
+
+Go to `Network`/`Interfaces`/`WAN` and in `Advanced Settings`, uncheck `If unchecked, the advertised DNS server addresses are ignored`.
+
+In addition to `127.0.0.53`, you may want to enter an additional backup IP here, for example `1.0.0.1` or `9.9.9.9`. If you do this, you should enable the `strictorder` dnsmasq option to ensure dnscrypt-proxy is always tried first before the fallback address(es). Go to `Network`/`DHCP and DNS` and in `Advanced Settings`, check `Strict order` and hit `Save & Apply`.
 
 ## Check that your queries are using the proxy:
 
