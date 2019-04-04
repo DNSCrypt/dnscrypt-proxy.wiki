@@ -149,6 +149,19 @@ logread -l 100 | grep dnsmasq
 ```
 It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
 
+## Prevent clients on the local network from using external DNS servers
+
+Add a firewall rule for redirecting all requests from local network clients to external DNS servers into the router by adding the following rule into `/etc/config/firewall`:
+```firewall
+config redirect
+    option name 'Divert-DNS'
+    option src 'lan'
+    option proto 'tcpudp'
+    option src_dport '53'
+    option dest_port '53'
+    option target 'DNAT'
+```
+
 ## Make sure that the files you added are backed up
 
 ### Using the LUCI web interface:
