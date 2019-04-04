@@ -161,6 +161,7 @@ config redirect
     option dest_port '53'
     option target 'DNAT'
 ```
+And reload Firewall: `/etc/init.d/firewall reload`
 
 ## Make sure that the files you added are backed up
 
