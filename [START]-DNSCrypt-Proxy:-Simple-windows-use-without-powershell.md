@@ -51,24 +51,17 @@
 
 6. Right click with mousse on the "service-install.bat" and run as administrator
 
-   This will **install the service**. 
+   This will **install the service**, and start automatically the service.
 
-   _Note: If you want to change the app path, uninstall first the service._
+   _Note: *If you want to change the app path, uninstall first the service._
+          **If you enable the app logs, you will not see anything in the cmd windows ,
+          all is in the log file, it's normal.
 
-7. Right click with mousse on the "dnscrypt-proxy.exe" and run as administrator.
-
-   The **app will show** you in a cmd windows, the **live servers** and the **ping tests**.
-
-   Note: If you enable the app logs, you will not see anything in the cmd windows ,
-   all is in the log file, it's normal.
-
-8. Right click with mousse on service-restart.bat an run as administrator.
-
-   The Ethernet task bar **icon shows all is ready** and ok. You can close all cmd windows.
+ 7.  The Ethernet task bar **icon shows all is ready** and ok.
 
    **You can now use dnscrypt-proxy as well.**
 
-   After next computer restart, the app will run automatically, nothing to do.
+   After next computer restart, the app will run automatically too, nothing to do.
 
    In the dnscrypt-proxy v2 folder, you can find "example-dnscrypt-proxy.toml.txt", file for better understandind
    about the options.
