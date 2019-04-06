@@ -67,7 +67,3 @@
    You can use it too, only for **surf on internet normally**.
 
 **UPDATE:** For update with new binaries, you just to replace the files by the news, after uninstall service.
-
-   
-<p align="right">
-_absynteZero_
