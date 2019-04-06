@@ -47,9 +47,6 @@
 5. **Change DNS settings** (Ethernet card parameters) to 127.0.0.1 and apply.
    It's for "loopback" the system dns queries, to the app.
 
-   In the .toml file, there is a setting about the system ip and port for the app listening.
-   The "normal" system DNS query port is 53
-
 6. Right click with mousse on the "service-install.bat" and run as administrator
 
    This will **install the service**, and **start automatically** the service.
