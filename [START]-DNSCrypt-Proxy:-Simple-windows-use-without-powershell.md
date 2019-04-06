@@ -55,8 +55,6 @@
    This will **install the service**, and start automatically the service.
 
    _Note: *If you want to change the app path, uninstall first the service._
-          **If you enable the app logs, you will not see anything in the cmd windows ,
-          all is in the log file, it's normal.
 
  7.  The Ethernet task bar **icon shows all is ready** and ok.
 
