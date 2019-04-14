@@ -110,6 +110,8 @@ Looks good? Start it for real:
 
 Edit `/etc/config/dhcp` to disable `resolv.conf` and only use dedicated DNSCrypt server:
 
+**Note**: option `localuse` requires an OpenWRT build from [23 Feb 2019 or later](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d)
+
 ```dhcp
 config dnsmasq
     ...
@@ -198,6 +200,8 @@ search lan
 nameserver 127.0.0.1
 ```
 The above value for `nameserver` must be `127.0.0.1`, which is the `dnsmasq` server.
+
+**Note**: These entries will only show when dhcp option `localuse` is enabled as instructed above.
 
 ### 3rd party DNS tests
 
