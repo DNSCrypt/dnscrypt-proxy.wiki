@@ -75,7 +75,7 @@ Even if a list contains many resolvers, you have the ability to use only the one
 # Use servers reachable over IPv4
 ipv4_servers = true
 
-# Use servers reachable over IPv6 -- Do not enable if you don't have IPv6 conne$
+# Use servers reachable over IPv6 -- Do not enable if you don't have IPv6 connectivity
 ipv6_servers = false
 
 # Use servers implementing the DNSCrypt protocol
