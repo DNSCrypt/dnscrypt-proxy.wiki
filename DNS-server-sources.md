@@ -39,10 +39,18 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 Mirrors of Frank Denis' lists maintained by evilvibes
 
-https://evilvibes.com/list/
+Visible online here: https://dnsr.evilvibes.com
+
+URL: https://dnsr.evilvibes.com/opennic.md
+
+URL: https://dnsr.evilvibes.com/parental-control.md
+
+URL: https://dnsr.evilvibes.com/public-resolvers.md
 
 Mirrors of Frank Denis' lists provided by Staticaly
 
 https://cdn.staticaly.com/gh/DNSCrypt/dnscrypt-resolvers/master/v2/opennic.md
+
 https://cdn.staticaly.com/gh/DNSCrypt/dnscrypt-resolvers/master/v2/parental-control.md
+
 https://cdn.staticaly.com/gh/DNSCrypt/dnscrypt-resolvers/master/v2/public-resolvers.md
