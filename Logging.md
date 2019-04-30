@@ -27,4 +27,4 @@ The `tsv` format is a simple list of Tab-Separated Values, easy to parse but als
 
 [`ltsv`](http://ltsv.org) is a structured format that is less human-readable, but simple to parse and usually a better fit for log processors.
 
-By defaut, all types of DNS queries are logged. In order to reduce the noise, the optional `ignored_qtypes` property can contain a list of record types to be ignored.
+By default, all types of DNS queries are logged. In order to reduce the noise, the optional `ignored_qtypes` property can contain a list of record types to be ignored.
