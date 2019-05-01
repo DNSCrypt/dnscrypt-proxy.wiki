@@ -3,18 +3,24 @@ The script below will check to see if dnscrypt-proxy needs updating by comparing
 
 If the installed version is older, then the script will update to the newest version.
 
-Tested on: Ubuntu 18.04
+Tested on: Ubuntu 18.04 and Debian 9
 
 ## Requirements
-This script requires dnscrypt-proxy to be installed as a service using,`./dnscrypt-proxy -service install` and for dnscrypt-proxy to be installed in `/opt/dnscrypt-proxy/dnscrypt-proxy` and for the configuration file to be named `dnscrypt-proxy.toml`.
+This script requires dnscrypt-proxy to be installed as a service using,`./dnscrypt-proxy -service install` and for dnscrypt-proxy to be installed in the directory `/opt/dnscrypt-proxy` and for the configuration file to be named `dnscrypt-proxy.toml`.
 
 If dnscrypt-proxy is not run as root then, change `chown root:root -R /opt/dnscrypt-proxy` to the user dnscrypt-proxy is run as.
 
 ## Configuration
 Initially make sure all the above requirements are met.
 
-Then to get this script to automatically run add this as a cron job under root using `sudo crontab -e` but, change the file path to the file path the script is saved.
+Then to get this script to automatically run add this as a cron job under root using `crontab -e` but, change the file path to the file path the script is saved.
 `0 */12 * * * /path/to/script.sh`
+
+Remember to make the script executable.
+
+```bash
+chmod +x /path/to/script.sh
+```
 
 Also, this script needs to be run as root.
 
