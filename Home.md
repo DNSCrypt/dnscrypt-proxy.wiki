@@ -6,9 +6,9 @@
 
 ----
 
-[![#dnscrypt-proxy:matrix.org](https://img.shields.io/matrix/dnscrypt-proxy:matrix.org.svg?label=DNSCrypt-Proxy%20Matrix%20Chat&server_fqdn=matrix.org&style=popout)](https://matrix.to/#/#dnscrypt-proxy:matrix.org)
+[![#dnscrypt-proxy:matrix.org](https://img.shields.io/matrix/dnscrypt-proxy:matrix.org.svg?label=dnscrypt-proxy%20Matrix%20Chat&server_fqdn=matrix.org&style=popout)](https://matrix.to/#/#dnscrypt-proxy:matrix.org)
 
-This is the official Wiki for DNSCrypt-Proxy anybody can update its content and add new pages to make it great and useful.
+This is the official wiki for dnscrypt-proxy. Anybody can update its content and add new pages to make it great and useful.
 
 Here is the list of people who contributed to this documentation so far:
 
