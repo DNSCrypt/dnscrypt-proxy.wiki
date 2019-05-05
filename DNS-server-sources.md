@@ -35,6 +35,16 @@ URL: https://download.dnscrypt.info/dnscrypt-resolvers/v2/public-resolvers.md
 
 minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
+## Onion services
+
+A list of servers directly accessible as .onion services. These servers are not reachable without Tor.
+
+List maintained by Frank Denis.
+
+URL: https://download.dnscrypt.info/dnscrypt-resolvers/v2/onion-services.md
+
+minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
+
 ## Mirrors
 
 Mirrors of Frank Denis' lists maintained by evilvibes
