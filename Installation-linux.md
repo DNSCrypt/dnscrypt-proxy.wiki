@@ -130,7 +130,7 @@ And create a new `/etc/resolv.conf` file with the following content:
 
 ```text
 nameserver 127.0.0.1
-options edns0 single-request-reopen
+options edns0
 ```
 
 Let's check that everything works by sending a first query using dnscrypt-proxy:
