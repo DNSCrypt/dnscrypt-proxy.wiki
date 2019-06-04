@@ -69,3 +69,5 @@ Pre-compiled binaries can be verified with [Minisign](https://jedisct1.github.io
 ```sh
 minisign -Vm dnscrypt-proxy-*.tar.gz -P RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5
 ```
+
+On Windows, archives are ZIP files, not `.tar.gz` files, so use `dnscrypt-proxy-*.zip` in the command above.
