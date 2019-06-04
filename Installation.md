@@ -66,6 +66,8 @@ should return one of the chosen DNS servers instead of your ISP's resolver.
 
 Pre-compiled binaries can be verified with [Minisign](https://jedisct1.github.io/minisign/):
 
+(warning: long line, that may require horizontal scrolling if you use a large font. Make sure to copy the whole of it; the last characters are `jb5`)
+
 ```sh
 minisign -Vm dnscrypt-proxy-*.tar.gz -P RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5
 ```
