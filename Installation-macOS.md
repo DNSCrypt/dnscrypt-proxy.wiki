@@ -10,9 +10,7 @@ Launch the `Terminal.app` app to get a command-line prompt, then type the follow
 sudo -s
 ```
 
-You may have to enter your system password here.
-
-_Terminal will change to a new prompt (i.e. bash-3.2#)_
+_You may have to enter your system password here. Terminal will change to a new prompt (i.e. bash-3.2#)_
 
 
 ### Step 2: Download and run dnscrypt-proxy
@@ -87,7 +85,7 @@ Click on the `Advanced...` button and on the `DNS` tab.
 
 Select each IP, one after another, and click on the `-` button to remove all of them from the `DNS Servers` list.
 
-When the list is empty, click on the `+` button and enter exactly this IP `127.0.0.1`.
+When the list is empty, click on the `+` button and enter exactly this IP `127.0.0.1`
 
 Click on the `OK` button.
 
@@ -106,7 +104,7 @@ Let's check that everything works by sending a first query using dnscrypt-proxy:
 ./dnscrypt-proxy -resolve example.com
 ```
 
-Does it looks like it has successfully resolve `example.com`?
+Does it looks like it has successfully resolve example.com?
 
 Sweet! Test a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
 
@@ -188,11 +186,11 @@ Delete the directory where you decompress the archive. Done.
 
 In order to install a new version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
 
-### Control dnscrypt-proxy usage from the menu bar
+### Control dnscrypt-proxy from the menu bar
 
 [Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
 
-This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control dnscrypt-proxy settings from the menu bar.
+This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control dnscrypt-proxy from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
