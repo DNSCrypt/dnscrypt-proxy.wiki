@@ -38,7 +38,8 @@ cd /Users/bob/dnscrypt-proxy
 ```
 
 
-The `ls -l` command should list a bunch of files, among which `dnscrypt-proxy` and `example-dnscrypt-proxy.toml`.
+The `ls -l` command should list a bunch of files, among which `dnscrypt-proxy`
+and `example-dnscrypt-proxy.toml`.
 
 Create the required configuration file based on the provided example file:
 
