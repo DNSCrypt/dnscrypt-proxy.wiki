@@ -131,7 +131,7 @@ Good, let's install it permanently.
 
 ### Step 5: Install the proxy as a system service
 
-Hit `ctrl-C` in the `dnscrypt-proxy` Terminal window to be sure stop the proxy.
+Hit `ctrl-C` in the `dnscrypt-proxy` Terminal window to be sure to stop the proxy.
 
 To register it as a system service, you must still have `root` privileges, type:
 
