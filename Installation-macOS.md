@@ -38,10 +38,10 @@ cd /Users/bob/dnscrypt-proxy
 ```
 
 
-The `ls -l` command should list a bunch of files, among which `dnscrypt-proxy`
-and `example-dnscrypt-proxy.toml`.
+The `ls -l` command should list a bunch of files.
+Among which `dnscrypt-proxy` and `example-dnscrypt-proxy.toml`.
 
-Create the required configuration file based on the provided example file:
+Create the required configuration file using the provided example file, pay attention to type its name correctly:
 
 ```sh
 cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml
@@ -54,10 +54,10 @@ Be sure to still be in the dnscrypt-proxy directory, where you have extracted th
 ```
 
 Several dozen of lines appear during the installation.
-At the end, the prompt will not come back, it is normal as dnscrypt-proxy is running.
+At the end, the prompt will not come back, it is normal if dnscrypt-proxy is running.
 
 _If and only if you need it to get the prompt, type `ctrl-C` to stop dnscrypt-proxy.
-See here after how to restart it_
+See below how to restart it_
 
 Does it look like it started properly?
 If not, try to find out why. Here are some hints:
