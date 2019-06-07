@@ -12,7 +12,10 @@ sudo -s
 
 You may have to enter your system password here.
 
-### Step 2: download and run dnscrypt-proxy
+Terminal will change to a new prompt (bash-3.2#).
+
+
+### Step 2: Download and run dnscrypt-proxy
 
 Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
 
@@ -24,52 +27,65 @@ It is totally possible to have the executable file in one place, the configurati
 
 Also, do not change your DNS settings at this point.
 
-In the terminal, go to the directory you just extracted using the `cd` command, i.e. something like:
+In the terminal, go to the directory where you just extracted it using the `cd` command, i.e. something like:
 
 ```sh
 cd /Users/bob/dnscrypt-proxy
 ```
 
-or
 
-```sh
-cd /Applications/dnscrypt-proxy
-```
+The `ls -l` command should list a bunch of files, among which `dnscrypt-proxy` and `example-dnscrypt-proxy.toml`.
 
-The `ls -l` command should print a bunch of files, among which `dnscrypt-proxy` and `example-dnscrypt-proxy.toml`.
-
-Create a configuration file based on the example one:
+Create the required configuration file based on the provided example file:
 
 ```sh
 cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml
 ```
 
-And now, for something intense, go to the dnscrypt-proxy directory, and type:
+Be sure to still be in the dnscrypt-proxy directory, where you have extract the archive, and type:
 
 ```sh
 ./dnscrypt-proxy
 ```
 
-Does it look like it started properly? If not, try to find out why. Here are some hints:
+Several dozen of lines appear during the installation.
+At the end, the prompt will not come back, it is normal as dnscrypt-proxy is running.
+If and only if you need it to recover the prompt, type CTRL-C, it will stop dnscrypt-proxy.
 
-- `dnscrypt-proxy.toml: no such file or directory`: copy the example configuration file as `dnscrypt-proxy.toml` as documented above.
-- `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't downlaod the correct file for your operating system and CPU.
-- `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
-- `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the DNS port. Maybe something else, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one.
+Does it look like it started properly?
+If not, try to find out why. Here are some hints:
+
+- `dnscrypt-proxy.toml: no such file or directory`: make a copy of `example-dnscrypt-proxy.toml` as `dnscrypt-proxy.toml`, the required config file, as documented above.
+- `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't download the correct archive for your Operating System and/or CPU.
+- `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see Step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
+- `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the default DNS port. Maybe something else, a VPN, a firewall, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one.
 
 No errors? Amazing!
 
-Don't close the terminal window yet. We're going to change the system DNS settings.
+Don't close this Terminal window yet, or dnscrypt-proxy will be stopped!
+We must change the system DNS settings.
 
-### Step 3: change the system DNS settings
+### Step 3: Change the system DNS settings
 
-Open the network preferences pane, and select your device. Most likely `Wi-Fi`. Then, click the `Advanced...` button.
+Select `System Preferences...` in the `Apple Menu`
+Click the Network` icon.
+Select your service, most likely `Wi-Fi` or `Ethernet`, it is the one on the top of the list which is currently in use.
+If required, unlock the `locker` on the bottom left to be able to apply the following changes.
+Click the `Advanced...` button.
 
-There should be a `DNS` tab. Select it, and click the `-` button to remove all the present addresses. Then click `+` and add this one: `127.0.0.1`.
+Click the `DNS` tab.
 
-If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1` on a second line, after `127.0.0.1`. You can always remove that line later if everything works fine.
+Select each IP one after another and click the `-` button to remove each one from the `DNS Servers` list.
+When the list is empty, click `+` and enter this IP `127.0.0.1`.
+Click `OK` button.
+Click `Apply` button too!
 
-Back to the terminal.
+If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1` (or keep your existing DNS Resolver's IP) AFTER `127.0.0.1` which must be at the top.
+You can always remove that later when everything will work fine.
+
+Close the `System Preferences` and go back to `Terminal`.
+
+Hit `cmd-N` to open a new window by .
 
 Let's check that everything works by sending a first query using dnscrypt-proxy:
 
@@ -77,39 +93,46 @@ Let's check that everything works by sending a first query using dnscrypt-proxy:
 ./dnscrypt-proxy -resolve example.com
 ```
 
-Looks like it was successfully able to resolve `example.com`? Sweet! Try a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
+Does it looks like it has successfully resolve `example.com`?
+Sweet! Test a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
 
-If anything ever goes wrong and you want to revert everything, open the network preferences pane, and delete all the DNS addresses you manually entered.
+If anything ever goes wrong and you want to revert everything, open the network preferences pane, and delete `127.0.0.1` first. If it still does not work, delete all the new DNS IP you just manually entered.
 
 ### Step 4: Tweak the configuration file
 
-Hit `Control` and `C` in the `dnscrypt-proxy` terminal window to stop it.
+Hit `ctrl-C` in the `dnscrypt-proxy` terminal window to stop it, the prompt must appear.
 
 You must still be in the `dnscrypt-proxy` directory at this point.
 
-The `dnscrypt-proxy.toml` file has plenty of options you can tweak. Tweak them if you like. But tweak them one by one, so that if you ever screw up, you will know what exact change made this happen.
+The `dnscrypt-proxy.toml` file has plenty of options you can tweak. Tweak them if you like.
+But tweak them one by one, so that if you ever screw up, you will know what exact change made this happen.
 
 The message `bare keys cannot contain '\n'` typically means that there is a syntax error in the configuration file.
 
-Type `./dnscrypt-proxy` to start the server, and `Control`-`C` to stop it. Test, tweak, stop, test, tweak, stop until you are satisfied.
+Type `./dnscrypt-proxy` to start the server, and `ctrl-C` to stop it.
+Test, tweak, stop, test, tweak, stop until you are satisfied.
 
-Are you satisfied? Good, let's jump to step 5!
+Are you satisfied?
+Good, let's jump to step 5 to install it as permanently.
+Stop it to get the command prompt.
 
-### Step 5: install the proxy as a system service
+### Step 5: Install the proxy as a system service
 
-Hit `Control` and `C` in the `dnscrypt-proxy` terminal window to stop the proxy.
+Hit `ctrl-C` in the `dnscrypt-proxy` terminal window to stop the proxy.
 
-Now, register this as a system service (still with `root` privileges):
+To register it as a system service, you must still have `root` privileges, type:
 
 ```sh
 ./dnscrypt-proxy -service install
 ```
 
-This assumes that the executable and the configuration file are in the same directory. If you didn't follow these recommendations, you're on your own modifiying the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option.
+This assumes that the executable and the configuration file are in the same directory.
+If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option.
 
-If it doesn't spit out any errors, this is great! Your Linux distribution is compatible with the built-in installer.
+If it doesn't spit out any errors, this is great!
+Your macOS version is compatible with the built-in installer.
 
-Now that it's installed, it can be started:
+Now that it is installed, it can be started, type:
 
 ```sh
 ./dnscrypt-proxy -service start
@@ -143,17 +166,17 @@ Want to check that DNS resolution works?
 
 Want to completely delete that thing?
 
-Delete the directory. Done.
+Delete the directory where you decompress the archive. Done.
 
 ### Upgrading
 
 In order to install a new version, just replace the executable file (`dnscrypt-proxy`) with the new version, and restart the service.
 
-### Controlling dnscrypt-proxy usage from the menu bar
+### Control dnscrypt-proxy usage from the menu bar
 
 [Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
 
-This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control dnscrypt-proxy usage from the menu bar.
+This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control dnscrypt-proxy settings from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
@@ -163,9 +186,12 @@ So you can keep dnscrypt-proxy always running as a background service, and just 
 
 `mDNSResponser` also listens to port 53 when Internet sharing has been enabled.
 
-This is quite annoying, because at the same time, OSX doesn't allow specifying a specific port for DNS queries. And `mDNSResponder`'s DNS proxy listens to all IPs, effectively preventing another local resolver or proxy from running.
+It is quite annoying, because at the same time macOS doesn't allow to set a specific port for DNS queries. And `mDNSResponder`'s DNS proxy listens to all IPs, effectively preventing another local DNS resolver or proxy from running.
 
-Fortunately, `mDNSResponder`'s DNS proxy can be disabled in its configuration file: `/System/Library/LaunchDaemons/com.apple.mDNSResponder.plist`
+Fortunately, `mDNSResponder`'s DNS proxy can be disabled in its configuration file:
+`/System/Library/LaunchDaemons/com.apple.mDNSResponder.plist`
+
+As this file is in `/System`, changing it first requires to [disable SIP](http://apple.stackexchange.com/questions/208478/how-do-i-disable-system-integrity-protection-sip-aka-rootless-on-os-x-10-11).
 
 Change
 
@@ -181,6 +207,8 @@ to
                 <false/>
 ```
 
-But that file being in `/System`, changing it requires [disabling SIP](http://apple.stackexchange.com/questions/208478/how-do-i-disable-system-integrity-protection-sip-aka-rootless-on-os-x-10-11).
+
 
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
+
+2019-07-07 version.
