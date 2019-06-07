@@ -75,7 +75,7 @@ We must change the system DNS settings.
 ### Step 3: Change macOS DNS settings
 
 Select `System Preferences...` in the `Apple Menu`.
-Click on the Network` icon.
+Click on the `Network` icon.
 Select your service, most likely `Wi-Fi` or `Ethernet`, it is the one on the top of the list which is in use.
 
 _If required, unlock the `locker` on the bottom left to be able to apply the following changes._
