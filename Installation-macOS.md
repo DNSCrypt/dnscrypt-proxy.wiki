@@ -47,7 +47,7 @@ Create the required configuration file using the provided example file, pay atte
 cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml
 ```
 
-Be sure to still be in the dnscrypt-proxy directory, where you have extracted the archive, and type:
+Be sure to be in the dnscrypt-proxy directory, where you have extracted it, and type:
 
 ```sh
 ./dnscrypt-proxy
@@ -56,16 +56,16 @@ Be sure to still be in the dnscrypt-proxy directory, where you have extracted th
 Several dozen of lines appear during the installation.
 At the end, the prompt will not come back, it is normal if dnscrypt-proxy is running.
 
-_If and only if you need it to get the prompt, type `ctrl-C` to stop dnscrypt-proxy.
+_If and only if, you need to get the prompt back, type `ctrl-C` to stop dnscrypt-proxy.
 See below how to restart it_
 
 Does it look like it started properly?
 If not, try to find out why. Here are some hints:
 
-- `dnscrypt-proxy.toml: no such file or directory`: make a copy of `example-dnscrypt-proxy.toml` as `dnscrypt-proxy.toml`, the required config file, as documented above.
-- `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't download the correct archive for your Operating System and/or CPU.
-- `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see Step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
-- `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the default DNS port. Maybe something else, a VPN, a firewall, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one.
+- `dnscrypt-proxy.toml: no such file or directory`: make a copy of `example-dnscrypt-proxy.toml` as `dnscrypt-proxy.toml`, the required config file, as explained above.
+- `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't download the correct archive for macOS and/or CPU.
+- `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell as explain in Step 1. Use `sudo -s` to get one.
+- `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the default DNS port. Maybe something else, a VPN, an ad-blocker, a firewall, maybe anoter instance of dnscrypt-proxy that you didn't stop before starting the new one.
 
 No errors? Amazing!
 
@@ -84,17 +84,17 @@ Click on the `Advanced...` button.
 
 Click on the `DNS` tab.
 
-Select each IP, one after another, and click on the `-` button to remove each one from the `DNS Servers` list.
+Select each IP, one after another, and click on the `-` button to remove all of them from the `DNS Servers` list.
 When the list is empty, click on the `+` button and enter exactly this IP `127.0.0.1`.
-Click `OK` button.
-Click `Apply` button too!
+Click on the `OK` button.
+Click on the `Apply` button too to save the change to the current selected service!
 
-_If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1`, or keep the existing IP, AFTER `127.0.0.1` which must be at the top! 
+_If you don't feel confident and want to fail over your current settings (a non-authenticated DNS system) just in case dnscrypt-proxy doesn't work, add `1.0.0.1` at the end, or keep your existing IPs, AFTER `127.0.0.1`, which must be at the top!
 You can always remove that later when everything will work fine._
 
 Close the `System Preferences` and go back to `Terminal`.
 
-Hit `cmd-N` to open a new window by .
+Hit `cmd-N` to open a new Terminal window.
 
 Let's check that everything works by sending a first query using dnscrypt-proxy:
 
