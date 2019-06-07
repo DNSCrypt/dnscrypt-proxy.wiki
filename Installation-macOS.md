@@ -75,13 +75,13 @@ We must change the system DNS settings.
 
 ### Step 3: Change macOS DNS settings
 
-Select `System Preferences...` in the `Apple Menu`.
+Select `System Preferences...` in the `Apple` menu.
 
 Click on the `Network` icon.
 
-Select your service, most likely `Wi-Fi` or `Ethernet`, it is the one on the top of the list which is in use.
+Select your service, most likely `Wi-Fi` or `Ethernet`, the one on the top of the list, the one currently in use.
 
-_If required, unlock the `locker` on the bottom left to be able to apply the following changes._
+_If required, unlock the `Locker` on the bottom left to be able to apply the following changes._
 
 Click on the `Advanced...` button and on the `DNS` tab.
 
@@ -91,9 +91,9 @@ When the list is empty, click on the `+` button and enter exactly this IP `127.0
 
 Click on the `OK` button.
 
-Click on the `Apply` button too to save the change to the current selected service!
+Click also on the `Apply` button to save the changes to the current service!
 
-_If you don't feel confident, just in case dnscrypt-proxy doesn't work, and want to fail over your current settings (probably a non-authenticated DNS system), add `1.0.0.1` at the end, or keep your existing IPs, AFTER `127.0.0.1`, which must be the first at the top of the list!
+_If you don't feel confident, just in case dnscrypt-proxy doesn't work, and want to fail over your current settings, add `1.0.0.1` at the end, or keep your existing IPs, AFTER `127.0.0.1`, which must be the first at the top of the list!
 
 You can always remove that later when everything will work fine._
 
@@ -111,8 +111,9 @@ Does it looks like it has successfully resolve `example.com`?
 
 Sweet! Test a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
 
-If anything ever goes wrong and you want to revert everything, open the network preferences pane, and delete `127.0.0.1` first.
- If it still does not work, delete all the new DNS IP you just manually entered.
+_If anything ever goes wrong and you want to revert everything, open the network preferences pane, and delete `127.0.0.1` from the first line.
+
+If it still does not work, delete all the new IP you have just manually entered._
 
 ### Step 4: Tweak the configuration file
 
@@ -121,6 +122,7 @@ Hit `ctrl-C` in the `dnscrypt-proxy` Terminal window to stop it, the prompt must
 You must still be in the `dnscrypt-proxy` directory at this point.
 
 _The `dnscrypt-proxy.toml` file has plenty of options you can tweak.
+
 Tweak them if you like.
 
 But tweak them one by one, so that if you ever screw up, you will know what exact change made this happen._
@@ -133,11 +135,9 @@ Test, tweak, stop, test, tweak, stop until you are satisfied.
 Are you satisfied?
 Good, let's install it permanently.
 
-If required, hit `ctrl-C`to stop it and get back the command prompt.
-
 ### Step 5: Install the proxy as a system service
 
-Hit `ctrl-C` in the `dnscrypt-proxy` terminal window to stop the proxy.
+Hit `ctrl-C` in the `dnscrypt-proxy` Terminal window to be sure stop the proxy.
 
 To register it as a system service, you must still have `root` privileges, type:
 
@@ -145,10 +145,12 @@ To register it as a system service, you must still have `root` privileges, type:
 ./dnscrypt-proxy -service install
 ```
 
-This assumes that the executable and the configuration file are in the same directory.
-If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option.
+_This assumes that the executable and the configuration file are in the same directory.
+
+If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option._
 
 If it doesn't spit out any errors, this is great!
+
 Your macOS version is compatible with the built-in installer.
 
 Now that it is installed, it can be started, type:
