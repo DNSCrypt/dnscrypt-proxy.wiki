@@ -45,17 +45,17 @@ Create the required configuration file using the provided example file, pay atte
 cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml
 ```
 
-Be sure to be in the dnscrypt-proxy directory, where you have extracted it, and type:
+Be sure to be in the dnscrypt-proxy directory, where you have extracted it, and type the following command to start its installation:
 
 ```sh
 ./dnscrypt-proxy
 ```
 
-Several dozen of lines appear during the installation.
+Several dozen of [Notification] lines appear during the installation.
 At the end, the prompt will not come back, it is normal if dnscrypt-proxy is running.
 
 _If and only if, you need to get the prompt back, type `ctrl-C` to stop dnscrypt-proxy.
-See below how to restart it_
+To restart it while it's not yet installed as a system service, just type again the previous command here above._
 
 Does it look like it started properly?
 If not, try to find out why. Here are some hints:
@@ -153,6 +153,8 @@ Now that it is installed, it can be started, type:
 ```
 
 Done!
+
+_The following commands apply only when `dnscrypt-proxy` is already running as service!_
 
 Want to stop the service?
 
