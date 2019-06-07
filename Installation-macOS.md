@@ -12,7 +12,7 @@ sudo -s
 
 You may have to enter your system password here.
 
-_Terminal will change to a new prompt (bash-3.2#)_
+_Terminal will change to a new prompt (i.e. bash-3.2#)_
 
 
 ### Step 2: Download and run dnscrypt-proxy
@@ -111,7 +111,6 @@ Does it looks like it has successfully resolve `example.com`?
 Sweet! Test a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
 
 _If anything ever goes wrong and you want to revert everything, open the network preferences pane, and delete `127.0.0.1` from the first line.
-
 If it still does not work, delete all the new IP you have just manually entered._
 
 ### Step 4: Tweak the configuration file
@@ -121,9 +120,7 @@ Hit `ctrl-C` in the `dnscrypt-proxy` Terminal window to stop it, the prompt must
 You must still be in the `dnscrypt-proxy` directory at this point.
 
 _The `dnscrypt-proxy.toml` file has plenty of options you can tweak.
-
 Tweak them if you like.
-
 But tweak them one by one, so that if you ever screw up, you will know what exact change made this happen._
 
 The message `bare keys cannot contain '\n'` typically means that there is a syntax error in the configuration file.
@@ -145,7 +142,6 @@ To register it as a system service, you must still have `root` privileges, type:
 ```
 
 _This assumes that the executable and the configuration file are in the same directory.
-
 If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option._
 
 If it doesn't spit out any errors, this is great!
