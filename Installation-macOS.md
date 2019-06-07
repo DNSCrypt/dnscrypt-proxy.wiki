@@ -12,22 +12,26 @@ sudo -s
 
 You may have to enter your system password here.
 
-Terminal will change to a new prompt (bash-3.2#).
+_Terminal will change to a new prompt (bash-3.2#)_
 
 
 ### Step 2: Download and run dnscrypt-proxy
 
 Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
 
-There are quite a few files here, but `dnscrypt-proxy-macos-*.tar.gz` is the one you want.
+Be sure to download the macOS version, `dnscrypt-proxy-macos-*.tar.gz` is the one you need.
 
-So, download this file and extract it wherever you want. In can be in your home directory, in `/Applications`, or wherever you want, really.
+Download this file and extract it wherever you want. In can be in your home directory, in `/Applications`, or wherever you want, really.
 
-It is totally possible to have the executable file in one place, the configuration file in another place, the cache files elsewhere and the log files yet somewhere else. But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory. At least to start with, and to ensure that everything works as expected. Then, go crazy if you like. But please don't change everything before even starting the proxy once, and then complain that "it doesn't work". Start with something boring, and gradually tweak it. If you really need to.
+_It is totally possible to have the executable file in one place, the configuration file in another place, the cache files elsewhere and the log files yet somewhere else.
+But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory.
+At least to start with, and to ensure that everything works as expected.
+Then, go crazy if you like. But please don't change everything before even starting the proxy once, and then complain that "It doesn't work".
+Start with something boring, and gradually tweak it, if you really need to._
 
-Also, do not change your DNS settings at this point.
+Do NOT change your DNS settings at this point.
 
-In the terminal, go to the directory where you just extracted it using the `cd` command, i.e. something like:
+In Terminal, go to the directory where you just extracted it using the `cd` command, i.e. something like:
 
 ```sh
 cd /Users/bob/dnscrypt-proxy
@@ -42,7 +46,7 @@ Create the required configuration file based on the provided example file:
 cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml
 ```
 
-Be sure to still be in the dnscrypt-proxy directory, where you have extract the archive, and type:
+Be sure to still be in the dnscrypt-proxy directory, where you have extracted the archive, and type:
 
 ```sh
 ./dnscrypt-proxy
@@ -50,7 +54,9 @@ Be sure to still be in the dnscrypt-proxy directory, where you have extract the 
 
 Several dozen of lines appear during the installation.
 At the end, the prompt will not come back, it is normal as dnscrypt-proxy is running.
-If and only if you need it to recover the prompt, type CTRL-C, it will stop dnscrypt-proxy.
+
+_If and only if you need it to get the prompt, type `ctrl-C` to stop dnscrypt-proxy.
+See here after how to restart it_
 
 Does it look like it started properly?
 If not, try to find out why. Here are some hints:
@@ -65,23 +71,25 @@ No errors? Amazing!
 Don't close this Terminal window yet, or dnscrypt-proxy will be stopped!
 We must change the system DNS settings.
 
-### Step 3: Change the system DNS settings
+### Step 3: Change macOS DNS settings
 
-Select `System Preferences...` in the `Apple Menu`
-Click the Network` icon.
-Select your service, most likely `Wi-Fi` or `Ethernet`, it is the one on the top of the list which is currently in use.
-If required, unlock the `locker` on the bottom left to be able to apply the following changes.
-Click the `Advanced...` button.
+Select `System Preferences...` in the `Apple Menu`.
+Click on the Network` icon.
+Select your service, most likely `Wi-Fi` or `Ethernet`, it is the one on the top of the list which is in use.
 
-Click the `DNS` tab.
+_If required, unlock the `locker` on the bottom left to be able to apply the following changes._
 
-Select each IP one after another and click the `-` button to remove each one from the `DNS Servers` list.
-When the list is empty, click `+` and enter this IP `127.0.0.1`.
+Click on the `Advanced...` button.
+
+Click on the `DNS` tab.
+
+Select each IP, one after another, and click on the `-` button to remove each one from the `DNS Servers` list.
+When the list is empty, click on the `+` button and enter exactly this IP `127.0.0.1`.
 Click `OK` button.
 Click `Apply` button too!
 
-If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1` (or keep your existing DNS Resolver's IP) AFTER `127.0.0.1` which must be at the top.
-You can always remove that later when everything will work fine.
+_If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1`, or keep the existing IP, AFTER `127.0.0.1` which must be at the top! 
+You can always remove that later when everything will work fine._
 
 Close the `System Preferences` and go back to `Terminal`.
 
