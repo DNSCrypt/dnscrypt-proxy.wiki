@@ -186,7 +186,7 @@ Delete the directory where you decompress the archive. Done.
 
 ### Upgrading
 
-In order to install a new version, just replace the executable file (`dnscrypt-proxy`) with the new version, and restart the service.
+In order to install a new version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
 
 ### Control dnscrypt-proxy usage from the menu bar
 
@@ -196,7 +196,7 @@ This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dn
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
-### `127.0.0.1:53: bind: address already in use`
+### Error 127.0.0.1:53: bind: address already in use
 
 `mDNSResponder` listens to port 53 when applications using the native hypervisor run. Docker is an example of an application using this.
 
