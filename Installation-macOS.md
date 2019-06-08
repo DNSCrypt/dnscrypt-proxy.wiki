@@ -10,16 +10,16 @@ Launch the `Terminal.app` app to get a command-line prompt, then type the follow
 sudo -s
 ```
 
-_You may have to enter your system password here. Terminal will change to a new prompt (i.e. bash-3.2#)_
+_You may have to enter your system password here. Terminal will show a new prompt, i.e. bash-3.2#_
 
 
 ### Step 2: Download and run dnscrypt-proxy
 
 Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
 
-Be sure to download the macOS version, `dnscrypt-proxy-macos-*.tar.gz` is the one you need.
+Be sure to download the macOS version, `dnscrypt-proxy-macos-*.tar.gz`!
 
-Download this file and extract it wherever you want. In can be in your home directory, in `/Applications`, or wherever you want, really.
+Download this file and extract it wherever you want. It can be in your home directory, in `/Applications`, or wherever you want, really.
 
 _It is totally possible to have the executable file in one place, the configuration file in another place, the cache files elsewhere and the log files yet somewhere else.
 But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory.
@@ -113,9 +113,9 @@ If it still does not work, delete all the new IP you have just manually entered.
 
 ### Step 4: Tweak the configuration file
 
-Hit `ctrl-C` in the `dnscrypt-proxy` Terminal window to stop it, the prompt must appear.
+Hit `ctrl-C` in the dnscrypt-proxy Terminal window to stop it, the prompt must appear.
 
-You must still be in the `dnscrypt-proxy` directory at this point.
+You must still be in the dnscrypt-proxy directory at this point.
 
 _The `dnscrypt-proxy.toml` file has plenty of options you can tweak.
 Tweak them if you like.
@@ -131,7 +131,7 @@ Good, let's install it permanently.
 
 ### Step 5: Install the proxy as a system service
 
-Hit `ctrl-C` in the `dnscrypt-proxy` Terminal window to be sure to stop the proxy.
+Hit `ctrl-C` in the dnscrypt-proxy Terminal window to be sure to stop the proxy.
 
 To register it as a system service, you must still have `root` privileges, type:
 
@@ -144,9 +144,9 @@ If you didn't follow these recommendations, you are on your own to modify the `/
 
 If it doesn't spit out any errors, your macOS version is compatible with the built-in installer.
 
-Now that it is installed, let's start it!
+Now that it is installed, let's start it as a permanent background service!
 
-_These commands apply only to `dnscrypt-proxy` running as a service!_
+_These commands apply only to dnscrypt-proxy running as a service!_
 
 **Start the service**
 
@@ -160,7 +160,7 @@ _These commands apply only to `dnscrypt-proxy` running as a service!_
 ./dnscrypt-proxy -service stop
 ```
 
-**Restart the currently running service after a configuration file change**
+**Restart the service after any of the configuration files has been changed**
 
 ```sh
 ./dnscrypt-proxy -service restart
@@ -178,13 +178,13 @@ _These commands apply only to `dnscrypt-proxy` running as a service!_
 ./dnscrypt-proxy -service uninstall
 ```
 
-**Completely delete `dnscrypt-proxy`**
+**Completely delete dnscrypt-proxy**
 
 Just delete the directory where you have decompressed the archive.
 
 ### Upgrading
 
-To install a new `dnscrypt-proxy` version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
+To install a new dnscrypt-proxy version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
 
 ### Control dnscrypt-proxy from the menu bar
 
@@ -192,7 +192,7 @@ To install a new `dnscrypt-proxy` version, just replace the executable file `dns
 
 This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
 
-So you can keep `dnscrypt-proxy` always running as a background service, and just toggle it on and off using this menu bar tool.
+So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
 ### Error 127.0.0.1:53: bind: address already in use
 
