@@ -225,4 +225,4 @@ to
 
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
 
-2019-07-08 version.
+2019-06-08 version.
