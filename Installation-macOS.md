@@ -142,59 +142,57 @@ To register it as a system service, you must still have `root` privileges, type:
 _This assumes that the executable and the configuration file are in the same directory.
 If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option._
 
-If it doesn't spit out any errors, this is great!
+If it doesn't spit out any errors, your macOS version is compatible with the built-in installer.
 
-Your macOS version is compatible with the built-in installer.
+Now that it is installed, let's start it!
 
-Now that it is installed, it can be started, type:
+_These commands apply only to `dnscrypt-proxy` running as a service!_
+
+**Start the service**
 
 ```sh
 ./dnscrypt-proxy -service start
 ```
 
-Done!
-
-_The following commands apply only when `dnscrypt-proxy` is already running as service!_
-
-Want to stop the service?
+**Stop the service**
 
 ```sh
 ./dnscrypt-proxy -service stop
 ```
 
-Want to restart the currently running service after a configuration file change?
+**Restart the currently running service after a configuration file change**
 
 ```sh
 ./dnscrypt-proxy -service restart
 ```
 
-Want to uninstall the service?
-
-```sh
-./dnscrypt-proxy -service uninstall
-```
-
-Want to check that DNS resolution works?
+**Check that DNS resolution works**
 
 ```sh
 ./dnscrypt-proxy -resolve example.com
 ```
 
-Want to completely delete that thing?
+**Uninstall the service**
 
-Delete the directory where you decompress the archive. Done.
+```sh
+./dnscrypt-proxy -service uninstall
+```
+
+**Completely delete `dnscrypt-proxy`**
+
+Just delete the directory where you have decompressed the archive.
 
 ### Upgrading
 
-In order to install a new version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
+To install a new `dnscrypt-proxy` version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
 
 ### Control dnscrypt-proxy from the menu bar
 
 [Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
 
-This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control dnscrypt-proxy from the menu bar.
+This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
 
-So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
+So you can keep `dnscrypt-proxy` always running as a background service, and just toggle it on and off using this menu bar tool.
 
 ### Error 127.0.0.1:53: bind: address already in use
 
@@ -227,4 +225,4 @@ to
 
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
 
-2019-07-07 version.
+2019-07-08 version.
