@@ -132,18 +132,18 @@ The message `bare keys cannot contain '\n'` typically means that there is a synt
 Are you satisfied?
 Good, let's install it permanently.
 
-### Step 5: Install the proxy as a system service
+### Step 5: Install dnscrypt-proxy as a system service
 
 Hit `ctrl-C` in the dnscrypt-proxy Terminal window to be sure to stop the proxy.
 
-To register it as a system service, you must still have `root` privileges, type:
+To register it as a system service, you must still have root privileges, type:
 
 ```sh
 ./dnscrypt-proxy -service install
 ```
 
 _This assumes that the `dnscrypt-proxy` executable and the `dnscrypt-proxy.toml` configuration file are in the same directory.
-If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` option._
+If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` options._
 
 If it doesn't spit out any errors, your macOS version is compatible with the built-in installer.
 
@@ -151,55 +151,45 @@ Now that it is installed, let's start it as a permanent background service!
 
 _These commands apply only to dnscrypt-proxy running as a service!_
 
-**Start the service**
+**— Start the service**
 
 ```sh
 ./dnscrypt-proxy -service start
 ```
 
-**Stop the service**
+**— Stop the service**
 
 ```sh
 ./dnscrypt-proxy -service stop
 ```
 
-**Restart the service after any of the configuration files has been changed**
+**— Restart the service after any of the configuration files has been changed**
 
 ```sh
 ./dnscrypt-proxy -service restart
 ```
 
-**Check that DNS resolution works**
+**— Check that DNS resolution works**
 
 ```sh
 ./dnscrypt-proxy -resolve example.com
 ```
 
-**Uninstall the service**
+**— Uninstall the service**
 
 ```sh
 ./dnscrypt-proxy -service uninstall
 ```
 
-**Completely delete dnscrypt-proxy**
+**— Delete dnscrypt-proxy**
 
-Just delete the directory where you have decompressed the archive.
+Just delete the directory, where you have decompressed the archive, to completely uninstall it.
 
 ***
 
 ### Upgrade dnscrypt-proxy
 
 To install a new dnscrypt-proxy version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
-
-***
-
-### Control dnscrypt-proxy from the menu bar
-
-[Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
-
-This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
-
-So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
 ***
 
@@ -225,6 +215,15 @@ During the installation of dnscrypt-proxy as a Service, [Drive Genius - Drive Pu
 
 It just informs you that the `dnscrypt-proxy.plist` file has been added to macOS `/Library/LaunchDaemons/` folder. You must click the `Ignore this change` button to accept this installation.
 
+***
+
+### Control dnscrypt-proxy from the menu bar
+
+[Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
+
+This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
+
+So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
 ***
 
