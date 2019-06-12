@@ -1,5 +1,5 @@
 # Installing dnscrypt-proxy on macOS
-_Updated: 2019-06-09 01:00_
+_Updated: 2019-06-13 02:00_
 
 ## Overview
 
@@ -207,7 +207,14 @@ So you can keep dnscrypt-proxy always running as a background service, and just 
 
 **Little Snitch**
 
-During the installation, in Terminal or as a Service, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) will show several alerts. You must 'Allow' them 'Forever' to run dnscrypt-proxy without problem.
+During the installation, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) firewall will show several alerts, like:
+
+`Terminal via dnscrypt-proxy wants to connect to ... TCP port ...`
+
+`dnscrypt-proxy wants to connect to ... on UDP/TCP port ...`
+
+
+You must 'Allow' them 'Forever' to run dnscrypt-proxy without problem.
 
 As dnscrypt-proxy Service file is not signed, it warns you that it might be a 'Suspicious process', it is normal, no need to worry!
 
