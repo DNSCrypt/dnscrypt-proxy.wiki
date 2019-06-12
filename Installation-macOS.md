@@ -1,4 +1,5 @@
 # Installing dnscrypt-proxy on macOS
+_Updated: 2019-06-09 01:00_
 
 ## Overview
 
@@ -188,6 +189,8 @@ Just delete the directory where you have decompressed the archive.
 
 To install a new dnscrypt-proxy version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
 
+***
+
 ### Control dnscrypt-proxy from the menu bar
 
 [Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
@@ -195,6 +198,8 @@ To install a new dnscrypt-proxy version, just replace the executable file `dnscr
 This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
+
+***
 
 ### Error 127.0.0.1:53: bind: address already in use
 
@@ -226,5 +231,3 @@ to
 
 
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
-
-2019-06-08 version.
