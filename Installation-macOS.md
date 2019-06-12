@@ -207,12 +207,12 @@ So you can keep dnscrypt-proxy always running as a background service, and just 
 
 **Little Snitch**
 
-During the installation, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) shows several alerts which you must accept to allow dnscrypt-proxy to run without problem.
+During the installation, in Terminal or as a Service, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) will show several alerts. You must 'Allow' them 'Forever' to run dnscrypt-proxy without problem.
 
-As dnscrypt-proxy service file is not signed, it warns you that it might be a 'Suspicious process!'.
+As dnscrypt-proxy Service file is not signed, it warns you that it might be a 'Suspicious process!'.
 It is normal, no need to worry!
 
-Always download it from github.com, and if you a paranoid, check it with `minisign`.
+Always download it from github.com, and if you are paranoid, build it and/or check it with `minisign`.
 
 
 **Drive Pulse**
