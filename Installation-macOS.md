@@ -185,7 +185,9 @@ _These commands apply only to dnscrypt-proxy running as a service!_
 
 Just delete the directory where you have decompressed the archive.
 
-### Upgrading
+***
+
+### Upgrade dnscrypt-proxy
 
 To install a new dnscrypt-proxy version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
 
@@ -198,6 +200,24 @@ To install a new dnscrypt-proxy version, just replace the executable file `dnscr
 This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
+
+***
+
+### Cohabitation with dnscrypt-proxy
+
+**Little Snitch**
+
+During the installation, Little Snitch shows several alerts which you must accept to allow dnscrypt-proxy to run without problem.
+
+
+**Drive Pulse**
+
+During the installation of dnscrypt-proxy as a Service, Drive Pulse might issue an alert if its preference 'Watch Launch Items Changes' is enabled.
+
+Click the `Ignore` button to accept this change.
+
+It just informs you that `/Library/LaunchDaemons/dnscrypt-proxy.plist` file has been added to macOS.
+
 
 ***
 
