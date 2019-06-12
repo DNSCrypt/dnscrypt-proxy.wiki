@@ -207,16 +207,19 @@ So you can keep dnscrypt-proxy always running as a background service, and just 
 
 **Little Snitch**
 
-During the installation, Little Snitch shows several alerts which you must accept to allow dnscrypt-proxy to run without problem.
+During the installation, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) shows several alerts which you must accept to allow dnscrypt-proxy to run without problem.
+
+As dnscrypt-proxy service file is not signed, it warns you that it might be a 'Suspicious process!'.
+It is normal, no need to worry!
+
+Always download it from github.com, and if you a paranoid, check it with `minisign`.
 
 
 **Drive Pulse**
 
-During the installation of dnscrypt-proxy as a Service, Drive Pulse might issue an alert if its preference 'Watch Launch Items Changes' is enabled.
+During the installation of dnscrypt-proxy as a Service, [Drive Genius - Drive Pulse](https://www.prosofteng.com/drive-genius-mac-protection-software/) might issue an alert if its preference 'Watch Launch Items Changes' is enabled.
 
-Click the `Ignore` button to accept this change.
-
-It just informs you that `/Library/LaunchDaemons/dnscrypt-proxy.plist` file has been added to macOS.
+It just informs you that the `dnscrypt-proxy.plist` file has been added to macOS `/Library/LaunchDaemons/` folder. You must click the `Ignore this change` button to accept this installation.
 
 
 ***
