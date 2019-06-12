@@ -205,7 +205,7 @@ So you can keep dnscrypt-proxy always running as a background service, and just 
 
 ### Cohabitation with dnscrypt-proxy
 
-**Little Snitch**
+**— Little Snitch**
 
 During the installation, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) firewall will show several alerts, like:
 
@@ -216,12 +216,10 @@ During the installation, [Little Snitch](https://www.obdev.at/products/littlesni
 
 You must 'Allow' them 'Forever' to run dnscrypt-proxy without problem.
 
-As dnscrypt-proxy Service file is not signed, it warns you that it might be a 'Suspicious process', it is normal, no need to worry!
-
-Always download dnscrypt-proxy from github.com, and if you are paranoid, build it yourself and/or check it with [Minisign](https://jedisct1.github.io/minisign/) tool.
+As dnscrypt-proxy Service file is not signed, it warns you that it might be a 'Suspicious process', it is normal, no need to worry! Always download dnscrypt-proxy from github.com, and if you are paranoid, check it with [Minisign](https://jedisct1.github.io/minisign/) tool and build it yourself.
 
 
-**Drive Pulse**
+**— Drive Pulse**
 
 During the installation of dnscrypt-proxy as a Service, [Drive Genius - Drive Pulse](https://www.prosofteng.com/drive-genius-mac-protection-software/) might issue an alert if its preference 'Watch Launch Items Changes' is enabled.
 
