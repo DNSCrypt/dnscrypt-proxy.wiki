@@ -51,7 +51,7 @@ Be sure to be in the dnscrypt-proxy folder, where you have extracted it, and typ
 ./dnscrypt-proxy
 ```
 
-Several dozen of [Notification] lines appear during the installation.
+Several dozen of `[Notification]` lines appear during the installation.
 At the end, the prompt will not come back, it is normal if dnscrypt-proxy is running.
 
 _If and only if, you need to get the prompt back, type `ctrl-C` to stop dnscrypt-proxy in Terminal.
