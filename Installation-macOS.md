@@ -142,12 +142,14 @@ To register it as a system service, you must still have root privileges, type:
 ./dnscrypt-proxy -service install
 ```
 
+_If you use a third-party firewall, an anti-virus, an anti-malware... or similar, read the chapter 'Cohabitation with dnscrypt-proxy' at the end of this page to solve potential conflicts._
+
 _This assumes that the `dnscrypt-proxy` executable and the `dnscrypt-proxy.toml` configuration file are in the same directory.
 If you didn't follow these recommendations, you are on your own to modify the `/Library/LaunchDaemons/dnscrypt-proxy.plist` file to add the required `-config` options._
 
-If it doesn't spit out any errors, your macOS version is compatible with the built-in installer.
+If it does not report any errors, your macOS version is compatible with the built-in installer.
 
-Now that it is installed, let's start it as a permanent background service!
+Now that it is installed, let's install it as a permanent background service!
 
 _These commands apply only to dnscrypt-proxy running as a service!_
 
