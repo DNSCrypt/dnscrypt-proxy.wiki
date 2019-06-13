@@ -153,7 +153,7 @@ Now that it is installed, let's install it as a permanent background Service!
 
 _These commands apply only to dnscrypt-proxy running as a Service!_
 
-_If you stop or uninstall dnscrypt-proxy Service, be sure to restore/have DNS Resolver's IP(s) in macOS System Preferences - Network panel - DNS Tab! For example, 1.1.1.1 or 8.8.8.8._
+_If you stop or uninstall dnscrypt-proxy Service, be sure to restore/have IP(s) of `DNS Servers` in macOS `System Preferences - Network` panel - `DNS` tab! For example, 1.1.1.1 and/or 8.8.8.8. will make it._
 
 **— Start the service**
 
