@@ -3,7 +3,7 @@ _Updated: 2019-06-13 02:21_
 
 ## Overview
 
-### Step 1 — Get a root shell
+### Step 1 - Get a root shell
 
 Launch the `Terminal` application located in `/Applications/Utilities` folder, or any alternative terminal, to get a command-line prompt.
 
@@ -16,7 +16,7 @@ sudo -s
 _You may have to enter your system password here. Terminal will show a new prompt, i.e. bash-3.2#_
 
 
-### Step 2 — Download and run dnscrypt-proxy in Terminal
+### Step 2 - Download and run dnscrypt-proxy in Terminal
 
 Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
 
@@ -74,7 +74,7 @@ Don't close this Terminal window yet, or dnscrypt-proxy will be stopped!
 
 We must change current macOS DNS settings.
 
-### Step 3 — Change macOS DNS settings
+### Step 3 - Change macOS DNS settings
 
 Select `System Preferences...` in the `Apple` menu.
 
@@ -114,7 +114,7 @@ Sweet! Test a few more things: web browsing, file downloads, use your system nor
 _If anything ever goes wrong and you want to revert everything, open the network preferences pane, and delete `127.0.0.1` from the first line.
 If it still does not work, delete all the new IP you might have manually entered._
 
-### Step 4 — Tweak the configuration file
+### Step 4 - Tweak the configuration file
 
 Hit `ctrl-C` in the dnscrypt-proxy Terminal window to stop it, the prompt must appear.
 
@@ -131,7 +131,7 @@ The message `bare keys cannot contain '\n'` typically means that there is a synt
 
 Are you satisfied? Good, let's install it permanently.
 
-### Step 5 — Install dnscrypt-proxy as a system service
+### Step 5 - Install dnscrypt-proxy as a system service
 
 Hit `ctrl-C` in the dnscrypt-proxy Terminal window to be sure to stop the proxy.
 
