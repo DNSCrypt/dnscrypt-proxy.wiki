@@ -72,7 +72,7 @@ No errors? Amazing!
 
 Don't close this Terminal window yet, or dnscrypt-proxy will be stopped!
 
-We must change current macOS DNS settings.
+We must change the current macOS DNS settings.
 
 ### Step 3 - Change macOS DNS settings
 
