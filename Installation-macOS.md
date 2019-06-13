@@ -149,9 +149,11 @@ If you didn't follow these recommendations, you are on your own to modify the `/
 
 If it does not report any errors, your macOS version is compatible with the built-in installer.
 
-Now that it is installed, let's install it as a permanent background service!
+Now that it is installed, let's install it as a permanent background Service!
 
-_These commands apply only to dnscrypt-proxy running as a service!_
+_These commands apply only to dnscrypt-proxy running as a Service!_
+
+_If you stop or uninstall dnscrypt-proxy Service, be sure to restore/have DNS Resolver's IP(s) in macOS System Preferences - Network panel - DNS Tab! For example, 1.1.1.1 or 8.8.8.8._
 
 **— Start the service**
 
@@ -185,7 +187,7 @@ _These commands apply only to dnscrypt-proxy running as a service!_
 
 **— Delete dnscrypt-proxy**
 
-Just delete the directory, where you have decompressed the archive, to completely uninstall it.
+To completely uninstall it, uninstall the service, move the folder where you have decompressed the archive to the trash and empty the trash.
 
 ***
 
