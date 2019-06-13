@@ -5,7 +5,7 @@ _Updated: 2019-06-13 02:29_
 
 ### Step 1 - Get a root shell
 
-Launch the `Terminal` application located in `/Applications/Utilities` folder, or any alternative terminal, to get a command-line prompt.
+Launch the `Terminal` application located in `/Applications/Utilities` folder, or any third-party terminal, to get a command-line prompt.
 
 Type the following command to get a root shell:
 
