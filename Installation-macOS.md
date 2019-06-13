@@ -1,5 +1,5 @@
 # Installing dnscrypt-proxy on macOS
-_Updated: 2019-06-13 02:21_
+_Updated: 2019-06-13 02:29_
 
 ## Overview
 
@@ -13,7 +13,7 @@ Type the following command to get a root shell:
 sudo -s
 ```
 
-_You may have to enter your system password here. Terminal will show a new prompt, i.e. bash-3.2#_
+_Enter your system password, Terminal shows a new prompt bash-3.2#_
 
 
 ### Step 2 - Download and run dnscrypt-proxy in Terminal
