@@ -129,8 +129,7 @@ Test, tweak, stop, test, tweak, stop until you are satisfied.
 
 The message `bare keys cannot contain '\n'` typically means that there is a syntax error in `dnscrypt-proxy.toml` configuration file.
 
-Are you satisfied?
-Good, let's install it permanently.
+Are you satisfied? Good, let's install it permanently.
 
 ### Step 5 — Install dnscrypt-proxy as a system service
 
@@ -149,11 +148,11 @@ If you didn't follow these recommendations, you are on your own to modify the `/
 
 If it does not report any errors, your macOS version is compatible with the built-in installer.
 
-Now that it is installed, let's install it as a permanent background Service!
-
-_These commands apply only to dnscrypt-proxy running as a Service!_
+Let's install it as a permanent background Service!
 
 _If you stop or uninstall dnscrypt-proxy Service, be sure to restore/have IP(s) of `DNS Servers` in macOS `System Preferences - Network` panel - `DNS` tab! For example, 1.1.1.1 and/or 8.8.8.8. will make it._
+
+_These commands apply only to dnscrypt-proxy running as a Service!_
 
 **— Start the service**
 
