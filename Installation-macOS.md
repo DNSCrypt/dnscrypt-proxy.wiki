@@ -1,5 +1,5 @@
 # Installing dnscrypt-proxy on macOS
-_Updated: 2019-06-13 02:55_
+_Updated: 2019-06-13 02:58_
 
 ## Overview
 
@@ -55,7 +55,7 @@ A dozen of `[Notification]` lines appear during the installation.
 At the end, the prompt will not come back if dnscrypt-proxy is running.
 
 _If and only if, you need to get the prompt back, type `ctrl-C` to stop dnscrypt-proxy in Terminal.
-To restart it while it's not yet installed as a system service, just type again the previous command here above._
+To restart it, while it's not yet installed as a system service, just type the previous command here above._
 
 Does it look like it started properly?
 
