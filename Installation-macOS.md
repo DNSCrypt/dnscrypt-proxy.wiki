@@ -94,7 +94,7 @@ Click on the `OK` button.
 
 Click also on the `Apply` button to save the changes to the current service!
 
-_If you don't feel confident, just in case dnscrypt-proxy doesn't work, and want to fail over your current settings, add `1.0.0.1` at the end, or keep your existing IPs, AFTER `127.0.0.1`, which must be the first at the top of the list!
+_If you don't feel confident, just in case dnscrypt-proxy doesn't work, and want to fail over your current settings, add `1.1.1.1` and/or `8.8.8.8` at the end, or keep your existing IPs, AFTER `127.0.0.1`, which must be the first at the top of the list!
 You can always remove that later when everything will work fine._
 
 Close the `System Preferences` and go back to Terminal.
