@@ -13,7 +13,7 @@ Type the following command to get a root shell:
 sudo -s
 ```
 
-_Enter your system password, Terminal shows a new prompt bash-3.2#_
+_Enter your system password, Terminal shows a new prompt: bash-3.2#_
 
 
 ### Step 2 - Download and run dnscrypt-proxy in Terminal
