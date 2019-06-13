@@ -1,5 +1,5 @@
 # Installing dnscrypt-proxy on macOS
-_Updated: 2019-06-13 02:36_
+_Updated: 2019-06-13 02:52_
 
 ## Overview
 
@@ -18,9 +18,7 @@ _Type your system password, Terminal shows `bash-3.2#` as the new prompt. Just i
 
 ### Step 2 - Download and run dnscrypt-proxy in Terminal
 
-Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
-
-Download the macOS version, `dnscrypt-proxy-macos-#.##.tar.gz`.
+Download the macOS version, `dnscrypt-proxy-macos-#.##.tar.gz`, from [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
 
 Extract it wherever you want, it can be in your home folder, in `/Applications` folder, or wherever you want, really.
 
