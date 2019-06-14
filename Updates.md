@@ -24,7 +24,7 @@ Update() {
 	cd /opt/dnscrypt-proxy
 	sudo mv dnscrypt-proxy.toml /opt/
 	cd /opt
-	sudo curl -L -O $( curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases | grep dnscrypt-proxy-linux_x86_64- | grep browser_download_url | head -1 | cut -d \" -f 4 )
+	sudo curl -L -O $( curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest | grep dnscrypt-proxy-linux_x86_64- | grep browser_download_url | head -1 | cut -d \" -f 4 )
 	sudo service dnscrypt-proxy stop
 	sudo rm -rf /opt/dnscrypt-proxy
 	sudo tar -xvzf dnscrypt-proxy-linux_x86_64-*.tar.gz
@@ -48,7 +48,7 @@ lversion() {
 }
 
 rmersion() {
-	curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases | grep "tag_name" | head -1 | cut -d \" -f 4
+	curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest | grep "tag_name" | head -1 | cut -d \" -f 4
 }
 
 echo locally installed
