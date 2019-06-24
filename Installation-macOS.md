@@ -146,11 +146,11 @@ If you didn't follow these recommendations, you are on your own to modify the `/
 
 If it does not report any errors, your macOS version is compatible with the built-in installer.
 
-Let's install it as a permanent background Service!
+Let's install it as a permanent background service!
 
-_If you stop or uninstall dnscrypt-proxy Service, be sure to restore/have IP(s) of `DNS Servers` in macOS `System Preferences - Network` panel - `DNS` tab! For example, 1.1.1.1 and/or 8.8.8.8. will make it._
+_If you stop or uninstall dnscrypt-proxy service, be sure to restore/have IP(s) of `DNS Servers` in macOS `System Preferences - Network` panel - `DNS` tab! For example, 1.1.1.1 and/or 8.8.8.8. will make it._
 
-_These commands apply only to dnscrypt-proxy running as a Service!_
+_These commands apply only to dnscrypt-proxy running as a service!_
 
 **— Start the service**
 
@@ -213,6 +213,8 @@ Restart the service, type
 
 ### Cohabitation with dnscrypt-proxy
 
+First, check that you are using the latest version!
+
 **— Little Snitch**
 
 During the installation, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) firewall will show several alerts, like:
@@ -224,12 +226,12 @@ During the installation, [Little Snitch](https://www.obdev.at/products/littlesni
 
 You must 'Allow' them 'Forever' to run dnscrypt-proxy without problem.
 
-As dnscrypt-proxy Service file is not signed, it warns you that it might be a 'Suspicious process', it is normal, no need to worry! Always download dnscrypt-proxy from github.com, and if you are paranoid, check it with [Minisign](https://jedisct1.github.io/minisign/) tool and build it yourself.
+As dnscrypt-proxy service file is not signed, Little Snitch warns you that it might be a 'Suspicious process', it is normal, no need to worry! Always download dnscrypt-proxy from github.com, and if you are paranoid, check it with [Minisign](https://jedisct1.github.io/minisign/) tool and/or build it yourself.
 
 
 **— Drive Pulse**
 
-During the installation of dnscrypt-proxy as a Service, [Drive Genius - Drive Pulse](https://www.prosofteng.com/drive-genius-mac-protection-software/) might issue an alert if its preference 'Watch Launch Items Changes' is enabled.
+During the installation of dnscrypt-proxy as a service, [Drive Genius - Drive Pulse](https://www.prosofteng.com/drive-genius-mac-protection-software/) might issue an alert if its preference 'Watch Launch Items Changes' is enabled.
 
 It just informs you that the `dnscrypt-proxy.plist` file has been added to macOS `/Library/LaunchDaemons/` folder. You must click the `Ignore this change` button to accept this installation.
 
