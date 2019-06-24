@@ -215,6 +215,10 @@ Restart the service, type
 
 First, check that you are using the latest version!
 
+Then, verify that your configuration file is using correct values, that there is no typing errors,...
+
+Also verify that you have not defined an 'impossible/blocking' configuration, carefully read the Configuration chapter in this manual.
+
 **— Little Snitch**
 
 During the installation, [Little Snitch](https://www.obdev.at/products/littlesnitch/index.html) firewall will show several alerts, like:
@@ -234,6 +238,10 @@ As dnscrypt-proxy service file is not signed, Little Snitch warns you that it mi
 During the installation of dnscrypt-proxy as a service, [Drive Genius - Drive Pulse](https://www.prosofteng.com/drive-genius-mac-protection-software/) might issue an alert if its preference 'Watch Launch Items Changes' is enabled.
 
 It just informs you that the `dnscrypt-proxy.plist` file has been added to macOS `/Library/LaunchDaemons/` folder. You must click the `Ignore this change` button to accept this installation.
+
+**— DNSMasq**
+
+See chapter 'Making things go fast - IPv6 blocking' for [DNSmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html).
 
 ***
 
