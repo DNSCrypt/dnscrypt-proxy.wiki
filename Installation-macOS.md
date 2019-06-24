@@ -84,16 +84,16 @@ _If required, unlock the `Locker` on the bottom left to be able to apply the fol
 
 Click on the `Advanced...` button then on the `DNS` tab.
 
+_If you don't feel confident, just in case dnscrypt-proxy doesn't work, and want to fail over your current settings, add `1.1.1.1` and/or `8.8.8.8`, or keep your existing IPs AFTER `127.0.0.1` which must be the first at the top of the list!
+You can always remove that later when everything will work fine._
+
 Select each IP, one after another, and click on the `-` button to remove all of them from the `DNS Servers` list.
 
 When the list is empty, click on the `+` button and enter exactly this IP `127.0.0.1`
 
 Click on the `OK` button.
 
-Click on the `Apply` button to save these changes to the current service!
-
-_If you don't feel confident, just in case dnscrypt-proxy doesn't work, and want to fail over your current settings, add `1.1.1.1` and/or `8.8.8.8`, or keep your existing IPs AFTER `127.0.0.1` which must be the first at the top of the list!
-You can always remove that later when everything will work fine._
+Don't forget to click on the `Apply` button to save these changes!
 
 Close the `System Preferences` and go back to Terminal.
 
@@ -190,7 +190,22 @@ To completely uninstall it, uninstall the service, move the folder where you hav
 
 ### Upgrade dnscrypt-proxy
 
-To install a new dnscrypt-proxy version, just replace the executable file `dnscrypt-proxy` with the new version, and restart the service.
+To find which version is currently in use, type
+```sh
+./dnscrypt-proxy -version
+2.0.25
+```
+
+Replace the Unix executable file `dnscrypt-proxy` (~11MB) with the latest version.
+
+Restart the service, type
+```sh
+./dnscrypt-proxy -service restart
+```
+
+
+
+
 
 ***
 
