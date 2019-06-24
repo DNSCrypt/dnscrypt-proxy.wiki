@@ -196,7 +196,9 @@ To find which version is currently in use, type
 2.0.25
 ```
 
-Replace the Unix executable file `dnscrypt-proxy` (~11MB) with the latest version.
+Step 2, here above, explains how to download the latest version.
+
+Replace <u>only</u> the Unix executable file `dnscrypt-proxy` (~11 MB) with the latest version.
 
 Restart the service, type
 ```sh
