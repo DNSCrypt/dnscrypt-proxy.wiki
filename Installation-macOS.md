@@ -1,5 +1,5 @@
 # Installing dnscrypt-proxy on macOS
-_Updated: 2019-06-13 02:58_
+_Updated: 2019-06-24 13:32 CET_
 
 ## Overview
 
