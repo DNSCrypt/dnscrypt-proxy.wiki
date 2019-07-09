@@ -18,48 +18,50 @@ Then to get this script to automatically run add this as a cron job under root u
 
 Also, this script needs to be run as root.
 
-```#!/bin/bash
+```
+#!/bin/bash
 
 Update() {
-	cd /opt/dnscrypt-proxy
-	sudo mv dnscrypt-proxy.toml /opt/
-	cd /opt
-	sudo curl -L -O $( curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest | grep dnscrypt-proxy-linux_x86_64- | grep browser_download_url | head -1 | cut -d \" -f 4 )
-	sudo service dnscrypt-proxy stop
-	sudo rm -rf /opt/dnscrypt-proxy
-	sudo tar -xvzf dnscrypt-proxy-linux_x86_64-*.tar.gz
-	cd linux-x86_64
-	sudo mkdir /opt/dnscrypt-proxy
-	sudo mv * /opt/dnscrypt-proxy
-	sudo mv -f /opt/dnscrypt-proxy.toml /opt/dnscrypt-proxy
-	sudo chown root:root -R /opt/dnscrypt-proxy
-	sudo chmod 1775 /opt/dnscrypt-proxy
-	sudo cp -f /etc/resolv.conf /etc/resolv.conf.backup
-	cd /opt
-	sudo rm -rf dnscrypt-proxy-linux_x86_*
-	sudo rm -rf linux-x86_64
-	sudo service dnscrypt-proxy start
-	sudo service dnscrypt-proxy status
+    cd /opt/dnscrypt-proxy
+    sudo mv dnscrypt-proxy.toml /opt/
+    cd /opt
+    sudo curl -L -O $( curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest | grep dnscrypt-proxy-linux_x86_64- | grep browser_download_url | head -1 | cut -d \" -f 4 )
+    sudo service dnscrypt-proxy stop
+    sudo rm -rf /opt/dnscrypt-proxy
+    sudo tar -xvzf dnscrypt-proxy-linux_x86_64-*.tar.gz
+    cd linux-x86_64
+    sudo mkdir /opt/dnscrypt-proxy
+    sudo mv * /opt/dnscrypt-proxy
+    sudo mv -f /opt/dnscrypt-proxy.toml /opt/dnscrypt-proxy
+    sudo chown root:root -R /opt/dnscrypt-proxy
+    sudo chmod 1775 /opt/dnscrypt-proxy
+    sudo cp -f /etc/resolv.conf /etc/resolv.conf.backup
+    cd /opt
+    sudo rm -rf dnscrypt-proxy-linux_x86_*
+    sudo rm -rf linux-x86_64
+    sudo service dnscrypt-proxy start
+    sudo service dnscrypt-proxy status
 }
 
-lversion() {
-	cd /opt/dnscrypt-proxy
-	./dnscrypt-proxy -version
-}
+lversion=$(
+    cd /opt/dnscrypt-proxy
+    ./dnscrypt-proxy -version
+)
 
-rmersion() {
-	curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest | grep "tag_name" | head -1 | cut -d \" -f 4
-}
+rmersion=$(
+    curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest | grep "tag_name" | head -1 | cut -d \" -f 4
+)
 
 echo locally installed
-lversion
+echo $lversion
 
 echo remote git version
-rmersion
+echo $rmersion
 
-if [[ rmersion > lversion ]]; then 
-	echo Updating && Update
+if [[ "$rmersion" > "$lversion" ]]
+
+    echo Updating && Update
 else
-	echo No Update Needed
+    echo No Update Needed
 fi
 ```
