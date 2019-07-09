@@ -59,7 +59,7 @@ echo remote git version
 echo $rmersion
 
 if [[ "$rmersion" > "$lversion" ]]
-
+then
     echo Updating && Update
 else
     echo No Update Needed
