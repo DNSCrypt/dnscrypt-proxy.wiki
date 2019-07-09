@@ -33,7 +33,7 @@ Update() {
 	sudo mv * /opt/dnscrypt-proxy
 	sudo mv -f /opt/dnscrypt-proxy.toml /opt/dnscrypt-proxy
 	sudo chown root:root -R /opt/dnscrypt-proxy
-	sudo chmod 1775 -R /opt/dnscrypt-proxy
+	sudo chmod 1775 /opt/dnscrypt-proxy
 	sudo cp -f /etc/resolv.conf /etc/resolv.conf.backup
 	cd /opt
 	sudo rm -rf dnscrypt-proxy-linux_x86_*
