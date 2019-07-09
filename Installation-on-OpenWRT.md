@@ -216,3 +216,5 @@ You should make sure that any reported name or IP is **NOT** associated with the
 If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your DNSCrypt service.
 
 [DNSSEC resolver test](http://dnssec.vs.uni-due.de/) determines whether your DNS resolver validates DNSSEC signatures.
+
+You can also use this site to test both your IPV4 & IPV6 & DNSSEC settings: https://en.internet.nl/connection/
