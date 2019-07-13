@@ -4,7 +4,7 @@
 pacman -S dnscrypt-proxy
 ```
 
-There are two mututally exclusive ways to start `dnscrypt-proxy`: either with systemd socket activation, or the systemd service file.
+There are two mutually exclusive ways to start `dnscrypt-proxy`: either with systemd socket activation, or the systemd service file.
 
 # Socket Activation
 
