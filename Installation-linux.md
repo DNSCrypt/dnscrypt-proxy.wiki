@@ -1,3 +1,5 @@
+
+***
 # Installing dnscrypt-proxy on Linux
 
 Unfortunately, providing universal installation instructions for Linux is impossible, since there are many distributions, working their own way, especially when it comes to configuring system settings (DNS).
@@ -270,4 +272,4 @@ Since this is a complicated topic for experienced Linux users, there is a dedica
 
 The easiest way to keep the proxy up to date is to use an operating system or distribution that always ships up-to-date packages.
 
-As an alternative, for Linux, these instructions might help: [Updates].
+As an alternative, for Linux, these instructions might help: [[Updates]].
