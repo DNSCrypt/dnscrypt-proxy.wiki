@@ -265,3 +265,9 @@ In order to install a new version, just replace the executable file (`dnscrypt-p
 `dnscrypt-proxy` can be started with systemd.
 
 Since this is a complicated topic for experienced Linux users, there is a dedicated page: [dnscrypt-proxy with systemd](systemd).
+
+## Automatic updates of the proxy
+
+The easiest way to keep the proxy up to date is to use an operating system or distribution that always ships up-to-date packages.
+
+As an alternative, for Linux, these instructions might help: [Updates].
