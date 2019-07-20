@@ -11,15 +11,17 @@ This script requires dnscrypt-proxy to be installed as a service using,`./dnscry
 If dnscrypt-proxy is not run as root then, change `sudo chown root:root -R /opt/dnscrypt-proxy` to the user dnscrypt-proxy is run as.
 
 ## Configuration
+
 Initially make sure all the above requirements are met.
 
 Then to get this script to automatically run add this as a cron job under root using `sudo crontab -e` but, change the file path to the file path the script is saved.
-`0 */12 * * * /file path/dnscrypt-proxy-update.sh`
+
+`0 */12 * * * /path/dnscrypt-proxy-update.sh`
 
 Also, this script needs to be run as root.
 
-```
-#!/bin/bash
+```sh
+#!/bin/sh
 
 Update() {
     cd /opt/dnscrypt-proxy
