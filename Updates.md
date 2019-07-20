@@ -28,13 +28,13 @@ Update() {
     sudo curl -L -O $( curl -s https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest | grep dnscrypt-proxy-linux_x86_64- | grep browser_download_url | head -1 | cut -d \" -f 4 )
     sudo service dnscrypt-proxy stop
     sudo rm -rf /opt/dnscrypt-proxy
-    sudo tar -xvzf dnscrypt-proxy-linux_x86_64-*.tar.gz
+    sudo tar xvzf dnscrypt-proxy-linux_x86_64-*.tar.gz
     cd linux-x86_64
     sudo mkdir /opt/dnscrypt-proxy
     sudo mv * /opt/dnscrypt-proxy
     sudo mv -f /opt/dnscrypt-proxy.toml /opt/dnscrypt-proxy
     sudo chown root:root -R /opt/dnscrypt-proxy
-    sudo chmod 1775 /opt/dnscrypt-proxy
+    sudo chmod 775 /opt/dnscrypt-proxy
     sudo cp -f /etc/resolv.conf /etc/resolv.conf.backup
     cd /opt
     sudo rm -rf dnscrypt-proxy-linux_x86_*
