@@ -27,6 +27,5 @@
   - [On Vultr](DNSCrypt-server-with-vultr.com)
   - [Manually updating your DNSCrypt server](Manually-updating-your-DNSCrypt-server)
 - [DNS stamps specifications](https://dnscrypt.info/stamps-specifications/)
-- [Differences with dnscrypt-proxy v1](Differences-to-v1)
 - [dnscrypt-proxy in the media](dnscrypt-proxy-in-the-media)
 - [Planned Features](planned-features)
