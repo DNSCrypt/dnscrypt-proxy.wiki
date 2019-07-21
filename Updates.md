@@ -28,7 +28,7 @@ LATEST_URL="https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest
 
 Update() {
     workdir="$(mktemp -d)"
-    curl -sL $(curl -sL ${LATEST_URL} |
+    curl -sL $(curl -sL "$LATEST_URL" |
         grep dnscrypt-proxy-linux_x86_64- | grep browser_download_url | head -1 | cut -d \" -f 4) |
         tar xz -C "$workdir" -f - linux-x86_64/dnscrypt-proxy &&
         [ -x linux-x86_64/dnscrypt-proxy ] &&
@@ -40,8 +40,9 @@ Update() {
 }
 
 lversion=$("${INSTALL_DIR}/dnscrypt-proxy" -version)
-rmersion=$(curl -sL ${LATEST_URL} | grep "tag_name" | head -1 | cut -d \" -f 4)
-[ -z "$lversion" || -z "$rmersion" ] && exit 1
+rmersion=$(curl -sL "$LATEST_URL" | grep "tag_name" | head -1 | cut -d \" -f 4)
+[ -z "$lversion" ] && exit 1
+[ -z "$rmersion" ] && exit 1
 
 echo locally installed
 echo "$lversion"
@@ -50,8 +51,8 @@ echo remote git version
 echo "$rmersion"
 
 if [ "$rmersion" != "$lversion" ]; then
-    echo Updating && Update
+    echo "Updating" && Update
 else
-    echo No Update Needed
+    echo "No Update Needed"
 fi
 ```
