@@ -35,6 +35,12 @@ example.com 192.168.2.1,192.168.2.2
 
 They will be tried in random order.
 
+IPv6 addresses must include the port number:
+
+```text
+info [2001:4860:4860::8888]:53
+```
+
 Forwarding can make encrypted DNS and services incompatible with encrypted DNS play well with each other.
 
 But most people may want to only redirect their local domain (for example `.localdomain` or `.lan`) to their router IP address.
