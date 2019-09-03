@@ -56,7 +56,7 @@ Don't close the terminal window yet. We're going to change the system DNS settin
 
 Open the network settings, and in the TCP/IP panel, remove all existing DNS IP addresses to replace them with: `127.0.0.1`.
 
-If you don't feel confident and want to fail over a non-authenticated DNS system just in case dnscrypt-proxy doesn't work, add `1.0.0.1` on a second line, after `127.0.0.1`. You can always remove that line later if everything works fine.
+Furthermore you will have to add as secondary DNS the one chosen as DNS fallback inside the dnscrypt-proxy.toml configuration file, '9.9.9.9' for the default one, to allow the proxy the choice of DNS servers and the first negotiation of the keys.
 
 Back to the command-line. If dnscrypt-proxy is running, hit `Control` and `C` in the terminal window to stop it.
 
