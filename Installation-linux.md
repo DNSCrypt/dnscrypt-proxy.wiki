@@ -48,11 +48,11 @@ tcp    LISTEN     0      128    127.0.0.1:domain                *:*             
 
 Uninstall the corresponding package (in the above example: `unbound`), with a distribution-specific command such as `apt-get remove` or `pacman -R`, then check again with `ss -lp 'sport = :domain'`: there shouldn't be anything listening to the `domain` port any more.
 
-You may also see the port being served by `systemd-resolve`. That one cannot be uninstalled, but can be masked (disabled) with the following commands:
+You may also see the port being served by `systemd-resolved`. That one cannot be uninstalled, but can be disabled with the following commands:
 
 ```sh
 systemctl stop systemd-resolved
-systemctl mask systemd-resolved
+systemctl disable systemd-resolved
 ```
 
 Check that nothing is listening to port 53 any more:
