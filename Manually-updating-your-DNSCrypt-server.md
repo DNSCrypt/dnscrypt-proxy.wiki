@@ -29,7 +29,7 @@ docker ps
 
 ```sh
 export SERVER="$(cat ~/keys/provider_name | cut -d. -f3-)"
-export SERVER_IP="<replace with your external server IP address>"
+export SERVER_IP="<replace with your external server IP address without the port>"
 docker run --ulimit nofile=90000:90000 --name=dnscrypt-server-new -p 443:443/udp -p 443:443/tcp --net=host jedisct1/dnscrypt-server init -N $SERVER -E $SERVER_IP:443
 docker update --restart=unless-stopped dnscrypt-server-new
 ```
