@@ -53,7 +53,7 @@ Here are examples of valid name patterns:
 
 The `example.com` (shorthand for `*.example.com`) pattern is the most common, as it will block the domain itself, but also all names within that domain.
 
-Filters are extremely fast at matching prefixes (`ads.\*`), suffixes (`\*.example.com` or `example.com`) and exact matches (`=example.com`), even with huge set of rules.
+Filters are extremely fast at matching prefixes (`ads.*`), suffixes (`*.example.com` or `example.com`) and exact matches (`=example.com`), even with huge set of rules.
 
 Other pattern types are slower and should be used with moderation.
 
