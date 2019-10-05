@@ -20,6 +20,15 @@ Made using the above `generate-domains-blacklist.py` script with the default con
 
 Updated daily and maintained by [Frank Denis](https://github.com/jedisct1).
 
+## zmni AdHosts
+
+https://github.com/zmni/AdHosts
+
+Host and domain name based blocklist specifically designed for use with `dnscrypt-proxy` and `ublock-origin`.
+It makes full use of `dnscrypt-proxy` capability to block entire domains such as `*.doubleclick.net`. This reduces the chance of missing any new subdomains and significantly reduces the size of the blocklists.
+
+Use `domains.txt` and `hostnames.txt` from `notracking/hosts-blocklists` as the source dependency.
+
 ## dnscrypt-proxy-config
 
 https://github.com/CNMan/dnscrypt-proxy-config
