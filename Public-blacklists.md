@@ -1,5 +1,7 @@
 # Public blacklists and other presets for DNSCrypt-Proxy
 
+These lists can be used as [filters](Filters).
+
 ## generate-domains-blacklist.py
 
 The `dnscrypt-proxy` source code includes a tool to fetch lists from remote locations, aggregate and optimized them, to finally build a clean blacklist that can be used with `dnscrypt-proxy`.
