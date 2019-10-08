@@ -1,5 +1,7 @@
 The easiest way to run your own server is probably to use the [jedisct1/dnscrypt-server docker image](https://github.com/jedisct1/dnscrypt-server-docker).
 
+Alternatively, if you already have a running DNS resolver, you can simply install the [Encrypted DNS Server](https://github.com/jedisct1/encrypted-dns-server) proxy.
+
 Here is how to get from zero to a full working server in less than 10 minutes.
 
 The following procedure was made on a [Scaleway](https://www.scaleway.com/) server, but this can be easily adapted to other cloud providers.
@@ -100,7 +102,7 @@ Enjoy your new server, and share it with the world!
 The only thing you may want to backup is the content of the `/opt/dnscrypt-wrapper/etc/keys` folder, located in the container. This folder contains the secret keys for your DNSCrypt service. These files are all you need to update the image or reinstall the container from scratch. These can also be mounted as a volume.
 
 ```sh
-docker cp dnscrypt-server:/opt/dnscrypt-wrapper/etc/keys /tmp/keys
+docker cp dnscrypt-server:/opt/encrypted-dns/etc/keys /tmp/keys
 ```
 
 This makes a copy of the containers' `key` directory into a local directory. Maybe use a safer directory than `/tmp`. Keep that copy encrypted in the safest physical location you can think about.
@@ -110,7 +112,7 @@ By the way, in case you forget the public parameters users should configure in o
 After having upgraded or reinstalled the image, just copy the keys back:
 
 ```sh
-docker cp /tmp/keys dnscrypt-server:/opt/dnscrypt-wrapper/etc/
+docker cp /tmp/keys dnscrypt-server:/opt/encrypted-dns/etc/
 ```
 
-And restart the container. If anything goes wrong due to the backuped files being too old, remove the short-term keys from `dnscrypt-server:/opt/dnscrypt-wrapper/etc/keys/short-term/` and restart the container. Updated short-term keys will be created automatically.
+And restart the container.
