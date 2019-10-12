@@ -75,4 +75,4 @@ The rules should use the `.in-addr.arpa` zone:
 254.169.in-addr.arpa 192.168.1.1
 ```
 
-[Load-balancing options](Load-Balancing-Options)
+# [Load-balancing options](Load-Balancing-Options)
