@@ -46,4 +46,28 @@ Target names are resolved and `CNAME` records are flattened. If the IP address f
 
 Unlike `HOSTS` files, `dnscrypt-proxy`'s cloaking module can scale to large number of rules with no significant speed penalty.
 
+Multiple IP entries for the same name are supported.
+
+In the following example, the same name maps both to IPv4 and IPv6 addresses: 
+
+```text
+localhost                127.0.0.1
+localhost                ::1
+```
+
+For load-balancing, multiple IP addresses of the same class can also be provided using the same format, one `<pattern> <ip`> pair per line:
+
+```text
+server                192.168.100.55
+server                192.168.100.56
+```
+
+We used host names above, but load-balancing can be combined with patterns, too!
+
+```text
+ads.*                 192.168.100.1
+ads.*                 192.168.100.2
+ads.*                 ::1
+```
+
 [Forwarding](Forwarding)
