@@ -18,6 +18,7 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 * [Installation on OpenWRT / LEDE](Installation-on-OpenWRT)
 * [Installation on Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
 * [Installation on OPNsense](https://github.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
+* [Installation on EdgeOS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-on-EdgeOS)
 
 ### Graphical front-ends
 
