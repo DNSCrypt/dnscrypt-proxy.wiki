@@ -8,6 +8,7 @@
   - [OpenWRT / LEDE](Installation-on-OpenWRT)
   - [Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
   - [OPNsense](https://github.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
+  - [EdgeOS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-on-EdgeOS)
 - [Configuration](Configuration)
   - [Getting started](Configuration)
   - [Configuring sources](Configuration-Sources)
