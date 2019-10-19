@@ -59,6 +59,8 @@ URL: https://dnsr.evilvibes.com/public-resolvers.md
 
 URL: https://dnsr.evilvibes.com/onion-services.md
 
+URL: https://dnsr.evilvibes.com/relays.md
+
 Mirrors of Frank Denis' lists provided by Staticaly
 
 https://cdn.staticaly.com/gh/DNSCrypt/dnscrypt-resolvers/master/v2/opennic.md
