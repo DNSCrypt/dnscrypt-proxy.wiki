@@ -70,3 +70,9 @@ https://github.com/crazy-max/WindowsSpyBlocker/tree/master/data/dnscrypt
 A set of blacklist rules to block Windows telemetry.
 
 Updated monthly and maintained by [crazy-max](https://github.com/crazy-max).
+
+## jfoboss dnscrypt-domain-blacklists
+
+https://github.com/jfoboss/dnscrypt-domain-blacklists
+
+Default domains-blacklist.conf with enabled RU AdList.
