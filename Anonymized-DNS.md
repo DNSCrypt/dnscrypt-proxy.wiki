@@ -80,6 +80,8 @@ A wildcard (`*`) can be used instead of a server name in order to apply a set of
 
 Relaying is currently incompatible with `cisco`, as this resolver doesn't implement DNSCrypt v2 yet, and doesn't support large queries.
 
+For each server, a random relay from the set is chosen when the proxy starts, and the same relay will be used until the proxy is restarted. Relay randomization and failover will be implemented in future versions.
+
 ## Protocol
 
 The Anonymized DNSCrypt extension was designed to only relay encrypted DNS data. As a result, its overhead is very low, including on relays that don't need to perform any additional encryption.
