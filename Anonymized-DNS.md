@@ -32,6 +32,8 @@ This requires a fairly recent version of `dnscrypt-proxy`. Support for Anonymize
 
 Anonymization only works with DNSCrypt servers. If you need to use DoH servers, you still have to use Tor, or SOCKS proxies instead.
 
+Enabling both DoH and DNSCrypt servers in your configuration is totally fine, but DoH traffic will not be anonymized.
+
 The configuration file includes an `[anonymized_dns]` defining a set of "routes". A route describes how to reach a server via a relay.
 
 ```toml
