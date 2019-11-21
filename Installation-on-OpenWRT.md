@@ -25,7 +25,7 @@ listen_addresses = ['127.0.0.1:53', '[::1]:53']
 to (notice the IP address change):
 
 ```toml
-listen_addresses = ['127.0.0.53:53']
+listen_addresses = ['0.0.0.0:53']
 ```
 
 In order to prevent local requests (`.lan`) to be sent to outside, also change
@@ -37,7 +37,7 @@ In order to prevent local requests (`.lan`) to be sent to outside, also change
 to
 
 ```toml
-blacklist_file = 'blacklist.txt'
+blacklist_file = '/etc/config/blacklist.txt'
 ```
 
 ## Install the files on the router
@@ -123,7 +123,8 @@ config dnsmasq
     option noresolv '1'
     # Change /etc/resolv.conf to direct local router processes to use local dnsmasq:
     option localuse '1'
-    list server '127.0.0.53'
+    list server '127.0.0.1.53'
+    list notinterface 'LAN'
 ```
 
 Edit `/etc/dnsmasq.conf` to recognize local requests, so they are not sent to the DNSCrypt server:
