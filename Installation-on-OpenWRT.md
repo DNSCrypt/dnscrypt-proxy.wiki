@@ -124,7 +124,6 @@ config dnsmasq
     # Change /etc/resolv.conf to direct local router processes to use local dnsmasq:
     option localuse '1'
     list server '127.0.0.1.53'
-    list notinterface 'LAN'
 ```
 
 Edit `/etc/dnsmasq.conf` to recognize local requests, so they are not sent to the DNSCrypt server:
