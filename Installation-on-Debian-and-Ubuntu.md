@@ -1,6 +1,6 @@
 # Installation on Debian and Ubuntu
 
-Debian Stretch and Ubuntu 18.04 currently ship with old and unsupported `dnscrypt-proxy` package (1.9.x). Debian Testing and Unstable and Ubuntu 18.10+ have up to date packages.
+Debian Stretch and Ubuntu 18.04 currently ship with old and unsupported `dnscrypt-proxy` package (1.9.x). Debian Testing and Unstable and Ubuntu 18.10+ have more recent packages.
 
 Before installing DNSCrypt-Proxy 2.x regardless of the method, remove old 1.x version if you have it installed:
 
