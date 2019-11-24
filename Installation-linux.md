@@ -167,7 +167,7 @@ Are you satisfied? Good, let's jump to step 6!
 
 Hit `Control` and `C` in the `dnscrypt-proxy` terminal window to stop the proxy.
 
-Now, register this as a system service (still with `root` privileges):
+Now, register this as a system service (still with `root` privileges, and while being in the directory containing the configuration files):
 
 ```sh
 ./dnscrypt-proxy -service install
