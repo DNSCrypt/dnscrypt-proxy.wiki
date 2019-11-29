@@ -187,13 +187,6 @@ sudo service network-manager restart
 sudo service dnscrypt-proxy restart
 ```
 
-If instead the installation was done manually:
-
-```sh
-sudo ./dnscrypt-proxy -service install
-sudo ./dnscrypt-proxy -service start
-```
-
 ## Test
 
 ```sh
