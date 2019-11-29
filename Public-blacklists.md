@@ -49,9 +49,9 @@ Updated monthly and maintained by [CHEF-KOCH](https://github.com/CHEF-KOCH).
 
 ## DNSCrypt blocking additions
 
-https://github.com/zeffy/dnscrypt-blocking-additions
+https://github.com/zeffy/dnscrypt-lists
 
-A selection of lists plus a tool to combine them together
+A selection of lists plus a PowerShell script to combine them together
 
 * License validation hosts for various software.
 * Hosts related to various video game anti-cheat software.
