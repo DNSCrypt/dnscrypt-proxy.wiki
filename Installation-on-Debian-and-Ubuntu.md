@@ -90,7 +90,9 @@ sudo apt update && \
 sudo apt install dnscrypt-proxy
 ```
 
-Package also includes dnsmasq config file to make it use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscrypt-proxy`). If dnsmasq is not used on your system, this file doesn't affect anything.
+The package installs its custom set of systemd configuration files; issues should be directly reported to the PPA maintainer.
+
+The package also includes dnsmasq config file to make it use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscrypt-proxy`). If dnsmasq is not used on your system, this file doesn't affect anything.
 
 The same package should also work fine on Debian.
 
