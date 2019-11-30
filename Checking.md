@@ -31,3 +31,13 @@ If you can't access it any more, it means that your DNS traffic is using the pro
 ## Enable query logging
 
 Enable [query logging](Logging), use your device normally, and check that the log file gets filled by queries you just made.
+
+## Use third-party tools
+
+Given a dns proxy server/router with two interfaces eth0 (WAN) and eth1 (Private), and dnscrypt-proxy running on eth1 subnet, you can install and use ```tcpdump``` command line packet capture and analyze utility to listen on the outgoing traffic (eth0 (WAN)) for udp port 53 traffic.
+
+```
+> sudo tcpdump -i eth0 udp port 53
+```
+
+Do a test from a machine (using the dnscrypt-proxy for dns queries) with either ```dig``` or ```nslookup``` utilities. If everything is configured correctly, your query will be answered but tcmpdump utility will NOT report any outfoing traffic.
