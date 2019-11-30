@@ -34,10 +34,9 @@ Enable [query logging](Logging), use your device normally, and check that the lo
 
 ## Use third-party tools
 
-Given a dns proxy server/router with two interfaces eth0 (WAN) and eth1 (Private), and dnscrypt-proxy running on eth1 subnet, you can install and use ```tcpdump``` command line packet capture and analyze utility to listen on the outgoing traffic (eth0 (WAN)) for udp port 53 traffic.
+The command-line tool `tcpdump` can be used to see if there is outgoing non-encrypted traffic:
 
+```sh
+sudo tcpdump -n dst port 53 and \
+  'not dst net (::1 or 10 or 127 or 172.16/12 or 192.168/16)'
 ```
-> sudo tcpdump -i eth0 udp port 53
-```
-
-Do a test from a machine (using the dnscrypt-proxy for dns queries) with either ```dig``` or ```nslookup``` utilities. If everything is configured correctly, your query will be answered but ```tcpdump``` utility will NOT report any outfoing traffic.
