@@ -1,4 +1,4 @@
-# Local DoH server / Firefox ESNI
+# Built-in DoH server / Firefox ESNI
 
 In addition to responding to standard DNS queries, `dnscrypt-proxy` can also act as a DoH server, and respond to local queries sent over that protocol.
 
