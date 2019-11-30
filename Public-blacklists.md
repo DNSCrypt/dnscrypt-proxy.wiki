@@ -47,7 +47,7 @@ A regexp blacklist filter and IP filter list for dnscrypt-proxy v2.
 
 Updated monthly and maintained by [CHEF-KOCH](https://github.com/CHEF-KOCH).
 
-## DNSCrypt blocking additions
+## dnscrypt-lists
 
 https://github.com/zeffy/dnscrypt-lists
 
