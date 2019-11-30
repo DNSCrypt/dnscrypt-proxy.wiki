@@ -1,0 +1,60 @@
+# Local DoH server / Firefox ESNI
+
+In addition to responding to standard DNS queries, `dnscrypt-proxy` can also act as a DoH server, and respond to local queries sent over that protocol.
+
+ In particular, this means that Firefox can be configured to use it, so that it will accept to enable ESNI without bypassing your DNS proxy.
+
+
+In order to enable this, the first thing you need in a certificate. Since this is just for local usage, you can use [that example one](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/dnscrypt-proxy/localhost.pem) or create your own with:
+
+```sh
+openssl req -x509 -nodes -newkey rsa:2048 -days 5000 -sha256 -keyout \
+  localhost.pem -out localhost.pem
+```
+
+Next, edit the configuration file, look for the `local_doh` section and uncomment the relevant lines:
+
+```toml
+[local_doh]
+listen_addresses = ['127.0.0.1:3000']
+path = "/dns-query"
+cert_file = "localhost.pem"
+cert_key_file = "localhost.pem"
+```
+
+With the settings above, the URL of the local DoH server would be `https://127.0.0.1:3000/dns-query`.
+
+## How to enable ESNI in Firefox
+
+Firefox and Cloudflare are currently running an experiment called ESNI. ESNI (that may eventually be renamed to "Encrypted Hello") is a TLS extension to hide the server name in TLS (including HTTPS) connections.
+
+While this may eventually be a significant privacy improvement, it current has some caveats to be aware of:
+
+- ESNI is a very early a work-in-progress design and has not yet seen significant (or really any) security analysis.
+- It hasn't been deployed anywhere, besides an early prototype implemented in Firefox and on Cloudflare servers. Even when using Firefox, ESNI will never be used except when connecting to some websites from Cloudflare customers.
+- What has been deployed is still missing an important part to protect against censorship (`GREASE`)
+- Enabling ESNI will trigger an extra DNS query for every single new hostname, even for hosts that don't support ESNI. Every time a query for a host that doesn't support is made, an error will be returned (`NXDOMAIN`).
+- Enabling ESNI in Firefox breaks some websites ("Secure connection failed - `SSL_ERROR_NO_CYPHER_OVERLAP`").
+- Keep in mind that ESNI doesn't exist yet. What is available is only an experiment run by two companies.
+
+Firefox has a setting to enable ESNI, but for some reason, the web browser ignores it unless it was also configured to bypass your DNS settings.
+
+However, `dnscrypt-proxy`'s local DoH server can be configured in Firefox, so that the ESNI setting will not be ignored.
+
+After having set up the `local DoH` feature as documented above, open the DoH server full URL (ex: `https://127.0.0.1:3000/dns-query`) as a regular website with Firefox.
+
+The first time, the web browser will notice that the certificate is self-signed and complain about it.
+This is expected. Click "Advanced" and "I accept the risks". This is okay, you are only going to connect to your own machine.
+
+Next, type `about:config` in the URL bar, search for `trr` and make the following changes:
+
+- Set `network.trr.custom_uri` and `network.trr.uri` to `https://127.0.0.1:3000/dns-query`
+- Set `network.trr.mode` to `2`
+- Set `network.security.esni.enabled` to `true`
+- Restart Firefox
+
+You can finally check if the Firefox+Cloudflare ESNI experiment is enabled [here](https://www.cloudflare.com/ssl/encrypted-sni/) (don't pay attention to the "Secure DNS" column, the green mark will only be shown when using Cloudflare).
+
+Note that the actual resolvers don't have to be Cloudflare's, and don't have to use the DoH protocol either. ESNI is perfectly compatible with DNSCrypt and Anonymized DNSCrypt.
+
+In order to revert the changes, set `network.trr.mode` to `0`. Other parameters will then be ignored, so they can be left as-is.
