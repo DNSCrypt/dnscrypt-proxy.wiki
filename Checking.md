@@ -40,4 +40,4 @@ Given a dns proxy server/router with two interfaces eth0 (WAN) and eth1 (Private
 > sudo tcpdump -i eth0 udp port 53
 ```
 
-Do a test from a machine (using the dnscrypt-proxy for dns queries) with either ```dig``` or ```nslookup``` utilities. If everything is configured correctly, your query will be answered but tcmpdump utility will NOT report any outfoing traffic.
+Do a test from a machine (using the dnscrypt-proxy for dns queries) with either ```dig``` or ```nslookup``` utilities. If everything is configured correctly, your query will be answered but ```tcpdump``` utility will NOT report any outfoing traffic.
