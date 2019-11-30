@@ -18,6 +18,7 @@
   - [Forwarding](Forwarding)
   - [Load-balancing options](Load-Balancing-Options)
   - [Anonymized DNS](Anonymized-DNS)
+  - [Built-in DoH server / Firefox ESNI](Local-DoH)
 - [Checking that your DNS traffic is encrypted](Checking)
 - [Server sources](DNS-server-sources)
 - [Public Blacklists and other configuration files](Public-blacklists)
