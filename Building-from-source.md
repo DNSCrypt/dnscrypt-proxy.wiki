@@ -66,8 +66,8 @@ export GOOS=linux
 export GOARCH=386
 export GO386=387
 export CGO_ENABLED=0 
-(more information [here](https://github.com/rhy-ama/Geode-linux-go))
 ```
+More information on Geode specific build steps are [here](https://github.com/rhy-ama/Geode-linux-go)
 
 ### 5. Build dnscrypt-proxy
 
