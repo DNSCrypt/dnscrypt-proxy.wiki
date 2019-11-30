@@ -8,6 +8,8 @@
 
  - Building on Android: You cannot build for an android/arch different to your device's, nor can you build for Linux/any arch. Windows with any arch seems to work however.
 
+ - Building for Geode: Golang tooling compiled with specific parameters for the non SSE i386 instruction set is required. Use it to compile dnscrypt-proxy with the same compilation flags (as per below). All other steps are standard as per linux specific build instructions. Compiling Geode specific golang tooling instructions/binary are [here](https://github.com/rhy-ama/Geode-linux-go). 
+
 ### 1. Build tools and starting up
 
 **Windows**: Install [git](https://gitforwindows.org/) and [go](https://golang.org/dl/). Or use [chocolatey](https://chocolatey.org):
@@ -57,6 +59,14 @@ export GOARCH=amd64
 export GOPATH=$PWD
 export GOOS=android 
 export GOARCH=arm64 (or: export GOARCH=arm; export GOARM=7)
+
+# Geode (for linux, but can be changed as per GOOS parameter)
+export GOPATH=$PWD
+export GOOS=linux
+export GOARCH=386
+export GO386=387
+export CGO_ENABLED=0 
+(more information [here](https://github.com/rhy-ama/Geode-linux-go))
 ```
 
 ### 5. Build dnscrypt-proxy
