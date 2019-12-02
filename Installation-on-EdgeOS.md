@@ -4,6 +4,7 @@ Following instruction was tested on ERLite-3 running 1.10.x EdgeOS.
 Install `dnsutils`. Check [this](https://help.ubnt.com/hc/en-us/articles/205202560-EdgeRouter-Add-Debian-Packages-to-EdgeOS) in case of problems with installation.
 ```
 sudo apt-get install -y dnsutils
+ntpdate -b 216.239.35.0
 ``` 
 ## Download pre-compiled package
 Login to your router with ssh. Download MIPS64 binary from [releases](https://github.com/DNSCrypt/dnscrypt-proxy/releases) page (update version number):
