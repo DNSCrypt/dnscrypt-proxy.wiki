@@ -41,16 +41,16 @@ Filters are loaded from files sharing a common format: a text file, with one lin
 
 Here are examples of valid name patterns:
 
-| Pattern | Result |
-| ------- | ------ |
-| `ads.*` | matches anything with an "ads." prefix |
+| Pattern         | Result                                                                     |
+| --------------- | -------------------------------------------------------------------------- |
+| `ads.*`         | matches anything with an "ads." prefix                                     |
 | `*.example.com` | matches example.com and all names within that zone such as www.example.com |
-| `example.com` | identical to the above |
-| `=example.com` | block example.com but not *.example.com |
-| `*sex*` | matches any name containing that substring |
-| `ads[0-9]*`| matches any name with the prefix "ads" followed by one or more digits |
-| `ads[a-z]*`| matches any name with the prefix "ads" followed by one or more letters |
-| `ads*.example*` | *, ? and [] can be used anywhere, but prefixes/suffixes are faster |
+| `example.com`   | identical to the above                                                     |
+| `=example.com`  | block example.com but not *.example.com                                    |
+| `*sex*`         | matches any name containing that substring                                 |
+| `ads[0-9]*`     | matches any name with the prefix "ads" followed by one or more digits      |
+| `ads[a-z]*`     | matches any name with the prefix "ads" followed by one or more letters     |
+| `ads*.example*` | *, ? and [] can be used anywhere, but prefixes/suffixes are faster         |
 
 The `example.com` (shorthand for `*.example.com`) pattern is the most common, as it will block the domain itself, but also all names within that domain.
 
@@ -62,6 +62,10 @@ Only prefix matching and exact matching make sense for IP addresses. Therefore, 
 
 * Either complete IP addresses: `[fe80::53:b2f8:d3a4:1e48]` (IPv6) or `192.168.2.44` (IPv4)
 * Or prefixes: `192.168.*`, `[fe80:53:*]`
+
+Note that starting with version 2.0.34, name-based filters are applied both to the original query name itself, and to aliases (`CNAME` pointers).
+
+For example `www.nytimes.com` doesn't have an IP address. This is actually an alias for `nytimes.map.fastly.net`. Blocking `fastly.net` would block `*.fastly.net`, as well as all aliases pointing to it (in that case example, `www.nytimes.com`).
 
 ## A note on whitelists
 
