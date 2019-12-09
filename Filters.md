@@ -75,6 +75,8 @@ Whitelists can be useful when you use a 3rd party blacklist and you want to make
 
 They can also be useful if you want to blacklist `*.example.com` but still allow `api.example.com`.
 
+To avoid foot-shooting, whitelists are only applied to the query name, not to all the aliases it may resolve to.
+
 ## Public blacklists
 
 Instead of building blacklists from scratch, you can use some of the available ones, listed here:
