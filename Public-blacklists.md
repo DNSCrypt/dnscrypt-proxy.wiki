@@ -53,15 +53,13 @@ https://github.com/zeffy/dnscrypt-lists
 
 A selection of lists plus a PowerShell script to combine them together
 
-* License validation hosts for various software.
-* Hosts related to various video game anti-cheat software.
-* Other hosts that don't fit into either of the above files.
-* List of various hosts files from around the web.
-* Local blacklist additions.
-* List of various hosts files that you want to exclude from the blacklist. Currently contains a list of known Windows Update hosts from crazy-max's WindowsSpyBlocker project.
-* List of exclusions to filter out more zealous hosts lists so less things break.
+- Script can be configured to generate any kind of list (host names, ip, time restricted), from any kind of source (via regular expressions).
+- By default it is configured to:
+    - Make blacklist by aggregating various sources from around the web, in addition to some custom lists.
+    - Make whitelist which contains Windows Update hosts from crazy-max's WindowsSpyBlocker project, in addition to some custom lists.
+- Automatically removes redundant rules to reduce list file size.
 
-Maintained by [zeffy](https://github.com/zeffy)
+Updated weekly and maintained by [zeffy](https://github.com/zeffy)
 
 ## WindowsSpyBlocker
 
