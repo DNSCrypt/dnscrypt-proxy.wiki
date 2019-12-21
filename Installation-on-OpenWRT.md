@@ -28,16 +28,10 @@ to (notice the IP address change):
 listen_addresses = ['127.0.0.53:53']
 ```
 
-In order to prevent local requests (`.lan`) to be sent to outside, also change
+In order to prevent leakage of queries from [these local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) (such as `.lan`) to upstream resolvers, ensure that you're running version 2.0.36 or later with this line present:
 
 ```toml
-# blacklist_file = 'blacklist.txt'
-```
-
-to
-
-```toml
-blacklist_file = '/etc/config/blacklist.txt'
+block_undelegated = true
 ```
 
 ## Install the files on the router
@@ -47,29 +41,7 @@ Use `scp` to copy:
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
 * [This `init.d` file](https://raw.githubusercontent.com/etam/DNS-over-HTTPS-for-OpenWRT/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
-* The following content as `/etc/config/blacklist.txt` (just in case some process other than `dnsmasq` connects to DNSCrypt directly):
-
-```blacklist.txt
-*.test
-*.onion
-*.localhost
-*.local
-*.invalid
-*.bind
-*.lan
-*.internal
-*.intranet
-*.private
-*.workgroup
-
-*.10.in-addr.arpa
-*.16.172.in-addr.arpa
-*.168.192.in-addr.arpa
-*.254.169.in-addr.arpa
-*.d.f.ip6.arpa
-```
-
-**Note**: if your local domain is not `.lan`, or if you have more, add them accordingly to the above file.
+* Optionally, if your local domain is not `.lan`, and is not already present in [this file of blocked local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) then create `/etc/config/blacklist.txt` and add your zone(s) here, one per line, in the format `*.domain`(this is just in case some process other than `dnsmasq` connects to DNSCrypt directly):
 
 Then use `ssh` to log on the router and type:
 
