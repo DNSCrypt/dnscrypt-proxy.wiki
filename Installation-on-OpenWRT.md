@@ -98,7 +98,7 @@ config dnsmasq
     list server '127.0.0.53'
 ```
 
-Edit `/etc/dnsmasq.conf` to recognize local requests, so they are not sent to the DNSCrypt server:
+Edit `/etc/dnsmasq.conf` to recognize some local requests, so they are not sent to the DNSCrypt server.
 
 ```dnsmasq.conf
 # No forward list:
@@ -114,7 +114,9 @@ server=/254.169.in-addr.arpa/
 server=/d.f.ip6.arpa/
 ```
 
-**Note**: if your local domain is not `.lan`, or if you have more, add them accordingly in the above file.
+**Note 1**: if your local domain is not `.lan`, or if you have more, add them accordingly in the above file.
+
+**Note 2:** dnscrypt-proxy 2.0.36+ with option `block_undelegated=true` already blocks a [larger number of local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) but adding zones here allows dnsmasq to handle it before it even reaches dnscrypt-proxy. If you want dnscrypt-proxy to log these blocked queries then don't add these zones to `/etc/dnsmasq.conf` to ensure that dnscrypt-proxy will do the blocking.
 
 Restart `dnsmasq` to switch to the new configuration:
 ```sh
