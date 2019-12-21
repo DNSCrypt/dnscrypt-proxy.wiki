@@ -24,5 +24,6 @@ Here is the list of people who contributed to this documentation so far:
 - [Sebastian Schmidt](https://github.com/publicarray) (@publicarray)
 - [Faheem Pervez](https://github.com/qwerty12)
 - [aceJacek](https://github.com/acejacek) (@acejacek)
+- [Alexandr Fonari](https://github.com/afonari) (@afonari)
 
 Did you contribute? Feel free to add your name to the list above!
