@@ -24,6 +24,19 @@ cert_key_file = "localhost.pem"
 
 With the settings above, the URL of the local DoH server would be `https://127.0.0.1:3000/dns-query`.
 
+### Servng external queries
+
+It is possible to configure `local_doh` to listen to the outside queries, for example:
+
+```toml
+[local_doh]
+listen_addresses = ['123.456.789.1:3000']
+path = "/dns-query"
+cert_file = "fullchain.pem"
+cert_key_file = "privkey.pem"
+```
+`cert_file` and `cert_key_file` can be generated using [Let's Encrypt](https://letsencrypt.org/).
+
 ## How to enable ESNI in Firefox
 
 Firefox and Cloudflare are currently running an experiment called ESNI. ESNI (that may eventually be renamed to "Encrypted Hello") is a TLS extension to hide the server name in TLS (including HTTPS) connections.
