@@ -8,7 +8,7 @@ Furthermore, recent Linux distributions depend on systemd and often install a DN
 
 If you are new to Linux, installing a new DNS cache and changing the DNS settings may surprisingly be one of the most complicated tasks you will ever have to do. Usually you will want just a single program to serve the DNS protocol on port 53 by way of disabling the competing services.
 
-## Distribution-specific instructions
+## Alternative, distribution-specific instructions
 
 * [Installation on Arch Linux](Installation-on-Arch-Linux)
 * [Installation on Debian and Ubuntu](Installation-on-Debian-and-Ubuntu)
