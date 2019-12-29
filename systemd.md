@@ -6,7 +6,7 @@ Only read what follows if you are a systemd expert and think you need a complica
 
 Socket emulation from systemd ("socket activation") may work but this is not a well-tested configuration. Use native sockets (`listen_addresses` in the `dnscrypt-proxy.toml` configuration file) whenever possible.
 
-** Do not open a support ticket if you are using dnscrypt-proxy with systemd sockets. **
+**Do not open a support ticket if you are using dnscrypt-proxy with systemd sockets.**
 
 Packages from distribution repositories (e.g. Arch Linux) may set up systemd sockets by default.
 
