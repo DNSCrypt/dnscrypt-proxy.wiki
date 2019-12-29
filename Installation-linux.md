@@ -16,6 +16,8 @@ If you are new to Linux, installing a new DNS cache and changing the DNS setting
 * [Installation on Pi-Hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
 * [Installation on Alpine Linux](Installation-on-Alpine-Linux)
 
+(Please report issues with 3rd party package directly to the relevant package maintainers)
+
 ## Installation on Linux: overview
 
 Kernel requirements (from golang's [minimum requirements](https://github.com/golang/go/wiki/MinimumRequirements)):
