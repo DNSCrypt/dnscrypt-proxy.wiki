@@ -131,17 +131,35 @@ It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53
 
 ## Prevent clients on the local network from using external DNS servers
 
-Add a firewall rule for redirecting all requests from local network clients to external DNS servers into the router by adding the following rule into `/etc/config/firewall`:
+Create firewall rules for redirecting all requests from `lan` zone clients to the local resolver by adding the following rules into `/etc/config/firewall`:
 ```firewall
 config redirect
-    option name 'Divert-DNS'
+    option name 'Divert-DNS, port 53'
     option src 'lan'
     option proto 'tcpudp'
     option src_dport '53'
     option dest_port '53'
     option target 'DNAT'
+
+config redirect
+    option name 'Divert-DNS, port 853'
+    option src 'lan'
+    option proto 'tcpudp'
+    option src_dport '853'
+    option dest_port '853'
+    option target 'DNAT'
+
+config redirect
+    option name 'Divert-DNS, port 5353'
+    option src 'lan'
+    option proto 'tcpudp'
+    option src_dport '5353'
+    option dest_port '5353'
+    option target 'DNAT'
 ```
 And reload Firewall: `/etc/init.d/firewall reload`
+
+**Note:** Alternatively, if you are using the [adblock](https://github.com/openwrt/packages/tree/master/net/adblock/files) package you can enable the `Force Local DNS` option which will create these rules automatically for you.
 
 ## Make sure that the files you added are backed up
 
