@@ -41,8 +41,8 @@ This improves resiliency against network failure, drastically reduces latency, a
 The cache is enabled by default (`cache = true`), and has a couple knobs you can turn:
 
 ```toml
-cache_size = 512
-cache_min_ttl = 600
+cache_size = 1024
+cache_min_ttl = 2400
 cache_max_ttl = 86400
 cache_neg_min_ttl = 60
 cache_neg_max_ttl = 600
