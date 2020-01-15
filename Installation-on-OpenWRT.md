@@ -41,7 +41,7 @@ Use `scp` to copy:
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
 * [This `init.d` file](https://raw.githubusercontent.com/etam/DNS-over-HTTPS-for-OpenWRT/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
-* Optionally, if your local domain is not `.lan`, and is not already present in [this file of blocked local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) then create `/etc/config/blacklist.txt` and add your zone(s) here, one per line, in the format `*.domain` (this is just in case some process other than `dnsmasq` connects to DNSCrypt directly).
+* Optionally, if your local domain is not `.lan`, and is not already present in [this file of blocked local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) then create `/etc/config/blacklist.txt`, set `blacklist_file = '/etc/config/blacklist.txt'` and add your zone(s) here, one per line, in the format `*.domain` (this is just in case some process other than `dnsmasq` connects to DNSCrypt directly, or when the built-in [DoH server](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Local-DoH) is queried).
 
 Then use `ssh` to log on the router and type:
 
