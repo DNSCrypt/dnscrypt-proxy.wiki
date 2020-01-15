@@ -110,7 +110,7 @@ config dnsmasq
     list server '/d.f.ip6.arpa/'
 ```
 
-**Note:** dnscrypt-proxy 2.0.36+ with option `block_undelegated=true` already blocks a [larger number of local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) from reaching upstream resolvers but adding zones here is probably more efficient as it allows dnsmasq to handle it before it even reaches dnscrypt-proxy.
+**Note:** dnscrypt-proxy 2.0.36+ with option `block_undelegated = true` already blocks a [larger number of local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) from reaching upstream resolvers but adding zones here as well is probably more efficient as it allows dnsmasq to handle it before it even reaches dnscrypt-proxy.
 
 Restart `dnsmasq` to switch to the new configuration:
 ```sh
