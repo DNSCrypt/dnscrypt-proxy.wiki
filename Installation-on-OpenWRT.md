@@ -86,7 +86,7 @@ Make sure to get the latest update of `dnsmasq`, since its option `localuse` was
 opkg update; opkg upgrade dnsmasq
 ```
 
-Edit `/etc/config/dhcp` to disable `resolv.conf` and only use dedicated DNSCrypt server:
+Edit `/etc/config/dhcp` to disable `resolv.conf` and only use dedicated DNSCrypt server, and block some local zones from reaching upstream resolvers. 
 
 ```dhcp
 config dnsmasq
@@ -95,22 +95,19 @@ config dnsmasq
     option noresolv '1'
     # Change /etc/resolv.conf to direct local router processes to use local dnsmasq:
     option localuse '1'
+    # Upstream resolver to use for queries:
     list server '127.0.0.53'
-```
-
-Edit `/etc/dnsmasq.conf` to recognize some local requests, so they are not sent to dnscrypt-proxy or upstream resolvers.
-
-```dnsmasq.conf
-# No forward list:
-server=/internal/
-server=/intranet/
-server=/private/
-server=/workgroup/
-server=/10.in-addr.arpa/
-server=/16.172.in-addr.arpa/
-server=/168.192.in-addr.arpa/
-server=/254.169.in-addr.arpa/
-server=/d.f.ip6.arpa/
+    # List of local zones to not forward to upstream resolver:
+    # The local domain (e.g. '/lan/') is automatically added by default
+    list server '/internal/'
+    list server '/intranet/'
+    list server '/private/'
+    list server '/workgroup/'
+    list server '/10.in-addr.arpa/'
+    list server '/16.172.in-addr.arpa/'
+    list server '/168.192.in-addr.arpa/'
+    list server '/254.169.in-addr.arpa/'
+    list server '/d.f.ip6.arpa/'
 ```
 
 **Note:** dnscrypt-proxy 2.0.36+ with option `block_undelegated=true` already blocks a [larger number of local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) from reaching upstream resolvers but adding zones here allows dnsmasq to handle it before it even reaches dnscrypt-proxy. If you want dnscrypt-proxy to log these blocked queries then don't add these zones to `/etc/dnsmasq.conf` to ensure that dnscrypt-proxy will do the blocking.
