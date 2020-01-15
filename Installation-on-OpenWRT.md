@@ -99,6 +99,7 @@ config dnsmasq
     list server '127.0.0.53'
     # List of local zones to not forward to upstream resolver:
     # The local domain (e.g. '/lan/') is automatically added by default
+    # /bind/, /invalid/, /local/, /localhost/, /onion/, /test/ are also added automatically
     list server '/internal/'
     list server '/intranet/'
     list server '/private/'
