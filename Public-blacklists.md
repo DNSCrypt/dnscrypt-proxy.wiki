@@ -74,3 +74,10 @@ Updated monthly and maintained by [crazy-max](https://github.com/crazy-max).
 https://github.com/jfoboss/dnscrypt-domain-blacklists
 
 Default domains-blacklist.conf with enabled RU AdList.
+
+## notracking/hosts-blocklists
+
+https://github.com/notracking/hosts-blocklists/tree/master/dnscrypt-proxy
+
+Blocklist from actively maintained sources and automatically updated, cleaned, optimized and moderated on a daily basis. 
+
