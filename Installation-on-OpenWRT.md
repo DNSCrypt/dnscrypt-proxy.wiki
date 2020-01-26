@@ -95,11 +95,10 @@ config dnsmasq
     option noresolv '1'
     # Change /etc/resolv.conf to direct local router processes to use local dnsmasq:
     option localuse '1'
-    # Upstream resolver to use for queries:
-    list server '127.0.0.53'
-    # List of local zones to not forward to upstream resolver:
-    # The local domain (e.g. '/lan/') is automatically added by default
-    # /bind/, /invalid/, /local/, /localhost/, /onion/, /test/ are also added automatically
+    # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
+    option boguspriv '1'
+    # Also don't forward these local zones to the upstream resolver:
+    # The local domain (e.g. /lan/) is already automatically added
     list server '/internal/'
     list server '/intranet/'
     list server '/private/'
@@ -109,6 +108,8 @@ config dnsmasq
     list server '/168.192.in-addr.arpa/'
     list server '/254.169.in-addr.arpa/'
     list server '/d.f.ip6.arpa/'
+    # Upstream dnscrypt-proxy resolver to use for queries:
+    list server '127.0.0.53'
 ```
 
 **Note:** dnscrypt-proxy 2.0.36+ with option `block_undelegated = true` already blocks a [larger number of local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) from reaching upstream resolvers but adding zones here as well is probably more efficient as it allows dnsmasq to handle it before it even reaches dnscrypt-proxy.
