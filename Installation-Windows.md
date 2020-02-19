@@ -132,7 +132,7 @@ Want to check that DNS resolution works?
 
 Want to completely delete that thing?
 
-Delete the directory. Done.
+./dnscrypt-proxy -service uninstall & Delete the directory. Done.
 
 ### Upgrading
 
