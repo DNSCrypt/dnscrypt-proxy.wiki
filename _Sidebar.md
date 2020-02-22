@@ -20,6 +20,7 @@
   - [Anonymized DNS](Anonymized-DNS)
   - [Built-in DoH server / Firefox ESNI](Local-DoH)
 - [Checking that your DNS traffic is encrypted](Checking)
+- [Automatic Updates](Updates)
 - [Server sources](DNS-server-sources)
 - [Public Blacklists and other configuration files](Public-blacklists)
 - [Building from source](building-from-source)
