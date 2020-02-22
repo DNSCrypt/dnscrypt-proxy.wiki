@@ -20,22 +20,24 @@ Then to get this script to automatically run add this as a cron job under `root`
 
 This script needs to be run as `root`.
 
-It assumes that you are running Linux on an `x86_64` CPU. Change `linux` and `x86_64` to the actual platform you are running if it is different (for example, on a Raspberry Pi, it should probably be `linux_arm` instead of `linux_x86_64`).
+It assumes that you are running Linux on an `x86_64` CPU. Change `linux` and `x86_64` in the `PLATFORM` and `CPU_ARCH` variables respectivly to the actual platform you are running if it is different (for example, on a Raspberry Pi, it should probably be `linux_arm` instead of `linux_x86_64`).
 
 ```sh
 #! /bin/sh
 
 INSTALL_DIR="/opt/dnscrypt-proxy"
 LATEST_URL="https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest"
+PLATFORM="linux"
+CPU_ARCH="x86_64"
 
 Update() {
     workdir="$(mktemp -d)"
     curl -sL $(curl -sL "$LATEST_URL" |
-        grep dnscrypt-proxy-linux_x86_64- | grep browser_download_url | head -1 | cut -d \" -f 4) |
-        tar xz -C "$workdir" -f - linux-x86_64/dnscrypt-proxy &&
-        [ -x linux-x86_64/dnscrypt-proxy ] &&
+        grep dnscrypt-proxy-${PLATFORM}_${CPU_ARCH}- | grep browser_download_url | head -1 | cut -d \" -f 4) |
+        tar xz -C "$workdir" -f - ${PLATFORM}-${CPU_ARCH}/dnscrypt-proxy &&
+        [ -x ${PLATFORM}-${CPU_ARCH}/dnscrypt-proxy ] &&
         mv -f "${INSTALL_DIR}/dnscrypt-proxy" "${INSTALL_DIR}/dnscrypt-proxy.old" || : &&
-        mv -f "${workdir}/linux-x86_64/dnscrypt-proxy" "${INSTALL_DIR}/" &&
+        mv -f "${workdir}/${PLATFORM}-${CPU_ARCH}/dnscrypt-proxy" "${INSTALL_DIR}/" &&
         cd "$INSTALL_DIR" && rm -fr "$workdir" &&
         ./dnscrypt-proxy -check && ./dnscrypt-proxy -service install 2>/dev/null || : &&
         ./dnscrypt-proxy -service restart || ./dnscrypt-proxy -service start
