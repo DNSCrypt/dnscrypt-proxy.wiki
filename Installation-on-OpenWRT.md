@@ -161,7 +161,7 @@ And reload Firewall: `/etc/init.d/firewall reload`
 
 ### Using the LUCI web interface:
 
-In the `System`/`Backup/Flash` page, click the `Configuration` tab and add the files you uploaded and the generated rc.d symlink to restore its enabled status after a sysupgrade.
+In the `System`/`Backup`/`Flash` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
 
 ```text
 /etc/init.d/dnscrypt-proxy
