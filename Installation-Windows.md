@@ -4,6 +4,8 @@ Note: these instructions are for users familiar with the command line.
 
 The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://simplednscrypt.org/) instead.
 
+Another way for advanced user [LESSLOAD-DNSCrypt](https://github.com/lessload/LESSLOAD-DNSCrypt) (one click base script).
+
 ## Overview
 
 ### Step 1: Get a PowerShell prompt
