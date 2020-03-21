@@ -16,7 +16,7 @@ Instead of directly reaching a server, an Anonymized DNS client encrypts the que
 
 The relay doesn't know the secret key, and cannot learn anything about the content of the query. It can only blindly forward the query to the actual DNS server, the only server that can decrypt it.
 
-The DNS server itself receives a connection from the relay, not from the actual client. So the only IP address is knows about is the one of the relay, making it impossible to map queries to clients
+The DNS server itself receives a connection from the relay, not from the actual client. So the only IP address it knows about is the IP of the relay, making it impossible to map queries to clients
 
 ## Anonymized DNSCrypt
 
