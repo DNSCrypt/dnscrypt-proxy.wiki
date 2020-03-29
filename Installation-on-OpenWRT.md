@@ -80,7 +80,7 @@ Looks good? Start it for real:
 
 ## Configure `dnsmasq` to forget about ISP's DNS and only use DNSCrypt
 
-Make sure to get the latest update of `dnsmasq`, since its option `localuse` was updated on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
+If you're using an OpenWRT version built before 23 February 2019, you need to update `dnsmasq`, since its option `localuse` was added on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
 
 ```sh
 opkg update; opkg upgrade dnsmasq
