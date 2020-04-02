@@ -132,7 +132,8 @@ Create firewall rules for redirecting all requests from `lan` zone clients to th
 config redirect
     option name 'Divert-DNS, port 53'
     option src 'lan'
-    option proto 'tcpudp'
+    option proto 'tcp'
+    option proto 'udp'
     option src_dport '53'
     option dest_port '53'
     option target 'DNAT'
@@ -140,7 +141,8 @@ config redirect
 config redirect
     option name 'Divert-DNS, port 853'
     option src 'lan'
-    option proto 'tcpudp'
+    option proto 'tcp'
+    option proto 'udp'
     option src_dport '853'
     option dest_port '853'
     option target 'DNAT'
@@ -148,7 +150,8 @@ config redirect
 config redirect
     option name 'Divert-DNS, port 5353'
     option src 'lan'
-    option proto 'tcpudp'
+    option proto 'tcp'
+    option proto 'udp'
     option src_dport '5353'
     option dest_port '5353'
     option target 'DNAT'
