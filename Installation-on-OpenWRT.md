@@ -121,7 +121,7 @@ Restart `dnsmasq` to switch to the new configuration:
 
 Check system log for any errors reported by `dnsmasq`:
 ```sh
-logread -l 100 | grep 127.0.0.53#53
+logread -l 100 | grep dnsmasq
 ```
 It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
 
