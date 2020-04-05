@@ -203,7 +203,7 @@ This configuration can be recommended if the following conditions are met:
 - dnscrypt-proxy has its own caching mechanism
 - the stock service is vulnerable, so disabling it will improve overall system security (same as remote access disabling)
 
--------------------------------------------
+-----------------------------------------------------
 
 ### 6.0) «DNS Client» (dnscache) service = [Disabled]
 
@@ -216,3 +216,48 @@ _The next services depend on this one:_
 ------ **6.1.1) «Routing and Remote Access» (RemoteAccess) service = [Disabled]**
 
 **6.2) «Network Connectivity Assistant» (NcaSvc) service = [Disabled]**
+
+-----------------------------------------------------
+
+## HELP : How Windows detects Internet access
+
+The NCSI feature allows to set triggers on each connection to another network or authorized Wi-Fi HotSpots. The connection to M$ servers is unencrypted. Each access to the Global Network is registered (`www.msftncsi.com`), recorded and stored in the file `ncsi.txt` on the M$ side.
+
+### Network Connectivity Status Indicator in Windows Tray
+
+Network Connectivity Status Indicator (NCSI) calls and uses «Network Location Awareness» (NlaSvc) service when connecting to a network. After establishing a connection, the OS tries to open a file `http://www.msftncsi.com/ncsi.txt` - a plain text file containing a Microsoft NCSI string. The expected response from the server is the header `200 OK` and this line. The second step is checking DNS operability. To do this, NCSI is trying to resolve the IP address of the host `dns.msftncsi.com`. Expected value is `131.107.255.255` 
+
+The next options are as follows: if both steps are successfully completed, the system will report the existence of an Internet connection; if `ncsi.txt` file is unavailable and `dns.msftncsi.com` can be resolved by other address, or its IP cannot be identified, the system reports that the Internet connection is unavailable. If `ncsi.txt` is not available, but `dns.msftncsi.com` was correctly resolved, the system notifies the user that browser authentication may be required. NCSI uses `HTTP` and `port 80`.
+
+**NOTE:**
+
+`www.msftconnecttest.com` replaces the obsolete value `www.msftncsi.com` starting from Windows 10 (1607).
+
+### «Network Location Awareness» (NlaSvc) service and why it's so special
+
+If the «DNS Client» service (dnscache) is disabled, some services - _the slowing down «Microsoft Account Sign-in Assistant» (wlidsvc) service and «Windows Update» (wuauserv) service_ - may try to resolve the IP themselves for the desired domain on `port 53 (UDP)`. If port `53` is not globally allowed in the firewall, but only for `svchost` processes, they will not succeed (same as other restricted thigs, unless they have separate permission rules).
+
+Exactly the «Network Location Awareness» (NlaSvc) service connects to `svchost` via DNS to get the IP address for the domain `dns.msftncsi.com`. That is, this service does not require global `Port 53` resolution, the standard `svchost` rule (`port 53 (UDP)` allowed for DNS access) is completely sufficient.
+
+-----------------------------------------------------
+
+### Network Connectivity Status Indicator (MS Docs) : [Link [1]](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc766017(v=ws.10)) | [Link [2]](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee126135(v=ws.10))
+
+-----------------------------------------------------
+
+## CMD : Windows NCSI - Semi-Automatic Reconfiguration
+
+**1) Commandlet + HELP in one bundle (have a look at the code inside)**
+
+**2) Setting GPO (manually) and Registry tweaks (auto)**
+
+**3) Disabling unnecessary services. WARNING: ONLY FOR LOCAL USER ACCOUNTS!**
+
+- Feel free to comment the correspondent part of the cmd-scenario, if you need this.
+- Disabling additional services is not included (see instruction above).
+
+### Download: [Network - Status Indicator (NCSI).cmd](https://anonfile.com/bct0k7m0od/Network_Status_Indicator_NCSI_zip)
+
+---------------------------------
+### Be smart. Be harden. Be free.
+---------------------------------
