@@ -235,9 +235,9 @@ The next options are as follows: if both steps are successfully completed, the s
 
 ### «Network Location Awareness» (NlaSvc) service and why it's so special
 
-If the «DNS Client» service (dnscache) is disabled, some services - _the slowing down «Microsoft Account Sign-in Assistant» (wlidsvc) service and «Windows Update» (wuauserv) service_ - may try to resolve the IP themselves for the desired domain on `port 53 (UDP)`. If port `53` is not globally allowed in the firewall, but only for `svchost` processes, they will not succeed (same as other restricted thigs, unless they have separate permission rules).
+If the «DNS Client» service (dnscache) is disabled, some services - _the slowing down «Microsoft Account Sign-in Assistant» (wlidsvc) service and «Windows Update» (wuauserv) service_ - may try to resolve the IP themselves for the desired domain on `Port 53 (UDP)`. If `Port 53` is not globally allowed in the firewall, but only for `svchost` processes, they will not succeed (same as other restricted things, unless they have separate permission rules).
 
-Exactly the «Network Location Awareness» (NlaSvc) service connects to `svchost` via DNS to get the IP address for the domain `dns.msftncsi.com`. That is, this service does not require global `Port 53` resolution, the standard `svchost` rule (`port 53 (UDP)` allowed for DNS access) is completely sufficient.
+Exactly the «Network Location Awareness» (NlaSvc) service connects to `svchost` via DNS to get the IP address for the domain `dns.msftncsi.com`. That is, this service does not require global `Port 53` resolution, the standard `svchost` rule (`Port 53 (UDP)` allowed for DNS access) is completely sufficient.
 
 -----------------------------------------------------
 
