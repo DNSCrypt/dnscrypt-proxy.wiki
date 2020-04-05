@@ -6,7 +6,7 @@ Once the items have been set up, the Network Icon in the tray and going online w
 
 ## NCSI Management and Configuration
 
-«Network Connectivity Status Indicator» (NCSI) can be completely reconfigured in two steps: by modifying the GPO and the Registry parameters. In this case these are two different locations to contol:
+«Network Connectivity Status Indicator» (NCSI) can be completely reconfigured in two steps: by modifying the GPO and the Registry parameters. In this case there are two different locations to contol:
 
 ### 1. Group policies with desired user settings. These are the main presets.
 
