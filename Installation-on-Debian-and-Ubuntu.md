@@ -151,7 +151,7 @@ Create a file `resolv.conf.override` as below. Match the permissions and owner. 
 ```sh
 $ cd /etc
 $ ll resolv.conf.override
--rwxrwxrwx 1 root root 172 Jun 26 20:38 resolv.conf.override*
+-rwxrwxr-x 1 root root 172 Jun 26 20:38 resolv.conf.override*
 $ cat resolv.conf.override
 nameserver 127.0.0.1
 ```
