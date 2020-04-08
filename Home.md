@@ -26,5 +26,6 @@ Here is the list of people who contributed to this documentation so far:
 - [aceJacek](https://github.com/acejacek) (@acejacek)
 - [Alexandr Fonari](https://github.com/afonari) (@afonari)
 - [DaCoolX](https://github.com/DaCoolX)
+- [AmirHossein Karimi](https://github.com/AmirHosseinKarimi)
 
 Did you contribute? Feel free to add your name to the list above!
