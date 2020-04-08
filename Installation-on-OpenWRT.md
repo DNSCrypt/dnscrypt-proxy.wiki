@@ -28,7 +28,7 @@ to (notice the IP address change):
 listen_addresses = ['127.0.0.53:53']
 ```
 
-In order to prevent leakage of queries from [these local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) (such as `.lan`) to upstream resolvers, ensure that you're running version 2.0.36 or later with this line present:
+In order to prevent leakage of queries from [these local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) (such as `168.192.in-addr.arpa`) to upstream resolvers, ensure that you're running version 2.0.36 or later with this line present:
 
 ```toml
 block_undelegated = true
@@ -86,7 +86,7 @@ If you're using an OpenWRT version built before 23 February 2019, you need to up
 opkg update; opkg upgrade dnsmasq
 ```
 
-Edit `/etc/config/dhcp` to disable `resolv.conf` and only use dedicated DNSCrypt server, and block some local zones from reaching upstream resolvers. 
+Edit `/etc/config/dhcp` to disable `resolv.conf` and only use the dedicated DNSCrypt resolver:
 
 ```dhcp
 config dnsmasq
@@ -97,22 +97,9 @@ config dnsmasq
     option localuse '1'
     # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
     option boguspriv '1'
-    # Also don't forward these local zones to the upstream resolver:
-    # The local domain (e.g. /lan/) is already automatically added
-    list server '/internal/'
-    list server '/intranet/'
-    list server '/private/'
-    list server '/workgroup/'
-    list server '/10.in-addr.arpa/'
-    list server '/16.172.in-addr.arpa/'
-    list server '/168.192.in-addr.arpa/'
-    list server '/254.169.in-addr.arpa/'
-    list server '/d.f.ip6.arpa/'
     # Upstream dnscrypt-proxy resolver to use for queries:
     list server '127.0.0.53'
 ```
-
-**Note:** dnscrypt-proxy 2.0.36+ with option `block_undelegated = true` already blocks a [larger number of local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) from reaching upstream resolvers but adding zones here as well is probably more efficient as it allows dnsmasq to handle it before it even reaches dnscrypt-proxy.
 
 Restart `dnsmasq` to switch to the new configuration:
 ```sh
