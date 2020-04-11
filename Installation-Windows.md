@@ -139,3 +139,7 @@ Want to completely delete that thing?
 ### Upgrading
 
 In order to install a new version, just stop the service, replace the executable file (`dnscrypt-proxy`) with the new version, and start the service again.
+
+### Troubleshooting
+
+If you are having problems with Windows showing your network as offline while using dnscrypt-proxy, check out the page on [Network Connectivity Status Indicator (NCSI)](Windows-NCSI).
