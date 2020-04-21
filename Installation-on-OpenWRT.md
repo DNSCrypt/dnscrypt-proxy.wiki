@@ -114,7 +114,7 @@ It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53
 
 ## Prevent clients on the local network from using external DNS servers
 
-Create firewall rules for redirecting all requests from `lan` zone clients to the local resolver by adding the following rules into `/etc/config/firewall`:
+Create firewall rules for redirecting all detectable DNS requests from `lan` zone clients to `dnscrypt-proxy` by adding the following rules into `/etc/config/firewall`:
 ```firewall
 config redirect
     option name 'Divert-DNS, port 53'
