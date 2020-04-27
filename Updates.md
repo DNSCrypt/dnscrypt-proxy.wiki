@@ -33,7 +33,7 @@ DNSCRYPT_PUBLIC_KEY="RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5"
 PLATFORM="linux"
 CPU_ARCH="x86_64"
 
-function Update() {
+Update() {
   workdir="$(mktemp -d)"
   download_url="$(curl -sL "$LATEST_URL" | grep dnscrypt-proxy-${PLATFORM}_${CPU_ARCH}- | grep browser_download_url | head -1 | cut -d \" -f 4)"
   echo "[INFO] Downloading update from '$download_url'..."
