@@ -2,7 +2,7 @@
 
 Note: these instructions are for users familiar with the command line.
 
-The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://simplednscrypt.org/) or [YogaDNS](https://yogadns.com/) instead.
+The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://simplednscrypt.org/) or [YogaDNS](https://yogadns.com/)(not opensource) instead.
 
 Another way for cmd user [LESSLOAD-DNSCrypt](https://github.com/lessload/LESSLOAD-DNSCrypt) (script support Web Portal login).
 
