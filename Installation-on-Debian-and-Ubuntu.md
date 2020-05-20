@@ -189,6 +189,15 @@ sudo service network-manager restart
 sudo service dnscrypt-proxy restart
 ```
 
+### Configure .socket (e.g. to change port)
+
+The package from the PPA use .socket instead of .service, so if you want to change the port or customize other options you have to edit this file
+
+```sh
+sudo nano /lib/systemd/system/dnscrypt-proxy.socket
+```
+
+
 ## Test
 
 ```sh
