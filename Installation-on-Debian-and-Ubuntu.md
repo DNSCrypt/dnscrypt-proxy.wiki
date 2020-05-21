@@ -189,14 +189,13 @@ sudo service network-manager restart
 sudo service dnscrypt-proxy restart
 ```
 
-### Configure .socket (e.g. to change port)
+### The `dnscrypt-proxy.socket` file (e.g. to change the local port)
 
-The package from the PPA use .socket instead of .service, so if you want to change the port or customize other options you have to edit this file
+The package from the PPA uses unsupported systemd sockets to accept connections. In order to configure the local port, the `dnscrypt-proxy.socket` file needs to be edited instead of the standard `dnscrypt-proxy.toml` file:
 
 ```sh
 sudo nano /lib/systemd/system/dnscrypt-proxy.socket
 ```
-
 
 ## Test
 
@@ -204,5 +203,5 @@ sudo nano /lib/systemd/system/dnscrypt-proxy.socket
 dnscrypt-proxy -resolve github.com
 dig dnscrypt.info | grep SERVER # Must show matching nameserver, e.g. 127.0.0.1#53, in resolv.conf
 ping -c1 google.com # Should show matching IP and ping successfully
-sudo tcpdump  # Should show specific resolver if it is not rotating
+sudo tcpdump -n dst port 443 # Should show specific resolver if it is not rotating
 ```
