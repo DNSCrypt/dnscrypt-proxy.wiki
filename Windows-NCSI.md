@@ -1,10 +1,10 @@
-***following instruction not recommend for Windows Home/Single language ,disable DNScache service will breake all UWP app***
-
 # Network Connectivity Status Indicator (NCSI)
 
 This topic offers you an immediate connection to the Internet after system boot, in contrast to the usual Windows behavior with interruptions and horrible delays. The settings described here will increase privacy and avoid tracking of your Login into OS connected to the Global Network. By default every connection event is registered on M$ servers side on the regular basis.
 
 Once the items have been set up, the Network Icon in the tray and going online will become lightning fast.
+
+Note: some users have been reporting issues with this procedure on Windows Home, where disabling the `DNSCache` service interferes with UWP applications (more details needed).
 
 ## NCSI Management and Configuration
 
