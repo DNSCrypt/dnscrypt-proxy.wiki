@@ -259,7 +259,3 @@ Exactly the «Network Location Awareness» (NlaSvc) service connects to `svchost
 - Disabling additional services is not included (see instruction above).
 
 ### Download: [Network - Status Indicator (NCSI).cmd](https://anonfile.com/bct0k7m0od/Network_Status_Indicator_NCSI_zip)
-
----------------------------------
-### Be smart. Be harden. Be free.
----------------------------------
