@@ -1,12 +1,60 @@
-# Installation on OpenWRT
+* [Which method to use?](#which-method-to-use?)
+* [opkg Installation (Basic)](#opkg-installation-basic)
+* [Manual installation (Advanced)](#manual-installation-advanced)
+* [Recommended tweaks](#recommended-tweaks)
+* [Verifying the configuration](#verifying-the-configuration)
 
-## Download
+## Which method to use?
+
+The basic `opkg` installation is for those looking for a simple no-frills installation, where updates are at the discretion of the package maintainer. **It is only available for OpenWRT 19.07+**
+
+The manual installation offers more flexibility, and is the preferred method for the more competent users.
+
+Whichever you choose, the additional [tweaks](#recommended-tweaks) are highly recommended.
+
+## opkg Installation (Basic)
+
+### Via LuCI
+
+`System`  > `Software` > `Update lists...`
+
+Type `dnscrypt-proxy2` in the `Filter` box then `Install` the desired package
+
+Add `127.0.0.53` to `Network` > `DHCP and DNS` > `General Settings` > `DNS forwardings`
+
+`Save & Apply`
+
+Restart `dnsmasq` in `System` > `Startup`
+
+### Via SSH
+
+```
+opkg update
+opkg install dnscrypt-proxy2
+uci add_list dhcp.@dnsmasq[0].server='127.0.0.53'
+uci commit dhcp
+/etc/init.d/dnsmasq restart
+```
+
+### Edit configuration
+
+Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Configuration) at  `/etc/dnscrypt-proxy2/dnscrypt-proxy.toml` e.g for `ssh`:
+
+```
+vi /etc/dnscrypt-proxy2/dnscrypt-proxy.toml
+/etc/init.d/dnscrypt-proxy restart
+```
+For an opkg install, the configuration files are located in `/etc/dnscrypt-proxy2`
+
+## Manual installation (Advanced)
+
+### Download
 
 Download the proper binary from the [releases](https://github.com/jedisct1/dnscrypt-proxy/releases) page. Get the right binary for your architecture. If you get a strange `parse error` later when trying to run the executable file, chances are that you didn't pick the right file for the CPU of your router.
 
-## Optional: compress the executable
+### Optional: compress the executable
 
-The `dnscrypt-proxy` file is quite large, but can be compressed for a massive reduction of its size, from ~12 Mb down to ~2 Mb.
+The `dnscrypt-proxy` file is quite large, but can be compressed for a massive reduction of its size, from ~12 MB down to ~2 MB.
 
 In order to do so, use [UPX](https://upx.github.io/) on any platform (Windows, Linux, macOS...) with the following command:
 
@@ -14,7 +62,7 @@ In order to do so, use [UPX](https://upx.github.io/) on any platform (Windows, L
 upx --lzma dnscrypt-proxy
 ```
 
-## Tweak the example file
+### Tweak the example file
 
 Rename `example-dnscrypt-proxy.toml` to `dnscrypt-proxy.toml`, and change at least the following line:
 
@@ -28,20 +76,13 @@ to (notice the IP address change):
 listen_addresses = ['127.0.0.53:53']
 ```
 
-In order to prevent leakage of queries from [these local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) (such as `168.192.in-addr.arpa`) to upstream resolvers, ensure that you're running version 2.0.36 or later with this line present:
-
-```toml
-block_undelegated = true
-```
-
-## Install the files on the router
+### Install the files on the router
 
 Use `scp` to copy:
 
 * `dnscrypt-proxy` to `/usr/sbin/`
 * The modified `dnscrypt-proxy.toml` file to `/etc/config/`
-* [This `init.d` file](https://raw.githubusercontent.com/etam/DNS-over-HTTPS-for-OpenWRT/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`.
-* Optionally, if your local domain is not `.lan`, and is not already present in [this file of blocked local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) then in the config set `blacklist_file = '/etc/config/blacklist.txt'` and create `/etc/config/blacklist.txt`, and add your zone(s) here, one per line, in the format `*.domain` (this is just in case some process other than `dnsmasq` connects to DNSCrypt directly, or when the built-in [DoH server](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Local-DoH) is queried).
+* [This `init.d` file](https://raw.githubusercontent.com/etam/DNS-over-HTTPS-for-OpenWRT/master/dnscrypt-proxy) by @etam saved as `/etc/init.d/dnscrypt-proxy`
 
 Then use `ssh` to log on the router and type:
 
@@ -50,53 +91,34 @@ chmod +x /usr/sbin/dnscrypt-proxy
 chmod +x /etc/init.d/dnscrypt-proxy
 ```
 
-## Install the ca-bundle package on the router
+### Install the ca-bundle package on the router
 
 The ca-bundle package is not installed by default in OpenWRT, which will cause issues if not installed. 
-
-Type:
 
 ```sh
 opkg update
 opkg install ca-bundle
 ```
 
-## Check that the proxy is properly installed
-
-Type:
+### Check that the proxy is properly installed
 
 ```sh
 dnscrypt-proxy -config /etc/config/dnscrypt-proxy.toml -check
 ```
 
-And watch for possible errors. 
-
-Looks good? Start it for real:
+And watch for possible errors. Looks good? Start it for real:
 
 ```sh
 /etc/init.d/dnscrypt-proxy enable
 /etc/init.d/dnscrypt-proxy start
 ```
 
-## Configure `dnsmasq` to forget about ISP's DNS and only use DNSCrypt
+### Configure `dnsmasq`
 
-If you're using an OpenWRT version built before 23 February 2019, you need to update `dnsmasq`, since its option `localuse` was added on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
-
-```sh
-opkg update; opkg upgrade dnsmasq
-```
-
-Edit `/etc/config/dhcp` to disable `resolv.conf` and only use the dedicated DNSCrypt resolver:
+Edit `/etc/config/dhcp` to direct dns queries to `dnscrypt-proxy`
 
 ```dhcp
 config dnsmasq
-    ...
-    # Ignore ISP's DNS:
-    option noresolv '1'
-    # Change /etc/resolv.conf to direct local router processes to use local dnsmasq:
-    option localuse '1'
-    # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
-    option boguspriv '1'
     # Upstream dnscrypt-proxy resolver to use for queries:
     list server '127.0.0.53'
 ```
@@ -112,9 +134,41 @@ logread -l 100 | grep dnsmasq
 ```
 It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
 
-## Prevent clients on the local network from using external DNS servers
+## Recommended tweaks
+
+### Prevent DNS leaks outside of `dnscrypt-proxy`
+
+Edit `/etc/config/dhcp`:
+
+```dhcp
+config dnsmasq
+    # Ignore ISP's DNS:
+    option noresolv '1'
+    # Change /etc/resolv.conf to direct local router processes to use local dnsmasq:
+    option localuse '1'
+    # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
+    option boguspriv '1'
+```
+
+**Note**: If you're using an OpenWRT version built before 23 February 2019, you need to update `dnsmasq`, since its option `localuse` was added on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
+
+```sh
+opkg update; opkg upgrade dnsmasq
+```
+
+### Prevent DNS queries to other local zones
+
+
+In order to prevent leakage of queries from [these local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) (such as `168.192.in-addr.arpa`) to upstream resolvers, ensure that you're running version 2.0.36 or later with this line present (it is now enabled by default in `/etc/config/dnscrypt-proxy.toml`):
+
+```toml
+block_undelegated = true
+```
+
+### Prevent clients on the local network from using external DNS servers
 
 Create firewall rules for redirecting all detectable DNS requests from `lan` zone clients to `dnscrypt-proxy` by adding the following rules into `/etc/config/firewall`:
+
 ```firewall
 config redirect
     option name 'Divert-DNS, port 53'
@@ -140,13 +194,14 @@ config redirect
     option dest_port '5353'
     option target 'DNAT'
 ```
+
 And reload Firewall: `/etc/init.d/firewall reload`
 
 **Note:** Alternatively, if you are using the [adblock](https://github.com/openwrt/packages/tree/master/net/adblock/files) package you can enable the `Force Local DNS` option which will create these rules automatically for you.
 
-## Make sure that the files you added are backed up
+### Make sure that the files you added are backed up (For manual installations)
 
-### Using the LUCI web interface:
+#### Using the LuCI web interface:
 
 In the `System`/`Backup`/`Flash` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
 
@@ -158,21 +213,23 @@ In the `System`/`Backup`/`Flash` page, click the `Configuration` tab and add the
 
 Configuration files in `/etc/config` are automatically saved already.
 
-### Using the command line:
+#### Using the command line:
 
 Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 
+
+
 ## Verifying the configuration
 
-### Check that you are not using your ISP resolver any more:
+#### Check that you are not using your ISP resolver any more:
 
 ```sh
 openwrt > dnscrypt-proxy -resolve google.com
 ```
 
-`Resolver IP` should not belong to your ISP. You can verify whoose network an IP address is on [IPtoASN](https://iptoasn.com).
+`Resolver IP` should not belong to your ISP. You can verify whose network an IP address is on [IPtoASN](https://iptoasn.com).
 
-### Check that processes on the router use `dnsmasq`:
+#### Check that processes on the router use `dnsmasq`:
 
 ```sh
 openwrt > cat /etc/resolv.conf
@@ -181,15 +238,15 @@ nameserver 127.0.0.1
 ```
 The above value for `nameserver` must be `127.0.0.1`, which is the `dnsmasq` server.
 
-**Note**: These entries will only show when dhcp option `localuse` is enabled as instructed above.
+**Note**: These entries might only show when dhcp option `localuse` is enabled as [instructed above](#prevent-dns-leaks-outside-of-dnscrypt-proxy).
 
-### 3rd party DNS tests
+#### 3rd party DNS tests
 
 The [DNS leak test](https://www.dnsleaktest.com/) and [DNS randomness test](https://www.dns-oarc.net/oarc/services/dnsentropy/) show the actual IP of your DNS server(s).
 
 You should make sure that any reported name or IP is **NOT** associated with the ISP you are using.
 
-If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your DNSCrypt service.
+If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your `dnscrypt-proxy` provider.
 
 [DNSSEC resolver test](http://dnssec.vs.uni-due.de/) determines whether your DNS resolver validates DNSSEC signatures.
 
