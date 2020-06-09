@@ -1,5 +1,5 @@
 * [Which method to use?](#which-method-to-use?)
-* [opkg Installation (Basic)](#opkg-installation-basic)
+* [opkg installation (Basic)](#opkg-installation-basic)
 * [Manual installation (Advanced)](#manual-installation-advanced)
 * [Recommended tweaks](#recommended-tweaks)
 * [Verifying the configuration](#verifying-the-configuration)
@@ -12,7 +12,7 @@ The manual installation offers more flexibility, and is the preferred method for
 
 Whichever you choose, the additional [tweaks](#recommended-tweaks) are highly recommended.
 
-## opkg Installation (Basic)
+## opkg installation (Basic)
 
 ### Via LuCI
 
@@ -149,7 +149,9 @@ config dnsmasq
     # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
     option boguspriv '1'
 ```
-
+```
+/etc/init.d/dnsmasq restart
+```
 **Note**: If you're using an OpenWRT version built before 23 February 2019, you need to update `dnsmasq`, since its option `localuse` was added on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
 
 ```sh
