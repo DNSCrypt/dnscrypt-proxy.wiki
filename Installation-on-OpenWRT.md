@@ -6,7 +6,7 @@
 
 ## Which method to use?
 
-The basic `opkg` installation is for those looking for a simple no-frills installation, where updates are at the discretion of the package maintainer. **It is only available for OpenWRT 19.07+**
+The basic `opkg` installation is for those looking for a simple no-frills installation, where updates are at the discretion of the package maintainer. Success is dependent upon the updated state of the package, it may not work if it goes stale. **This is only available for OpenWRT 19.07+**
 
 The manual installation offers more flexibility, and is the preferred method for the more competent users.
 
