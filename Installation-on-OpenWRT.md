@@ -1,4 +1,4 @@
-* [Which method to use?](#which-method-to-use?)
+* [Which method to use?](#which-method-to-use)
 * [opkg installation (Basic)](#opkg-installation-basic)
 * [Manual installation (Advanced)](#manual-installation-advanced)
 * [Recommended tweaks](#recommended-tweaks)
@@ -205,7 +205,7 @@ And reload Firewall: `/etc/init.d/firewall reload`
 
 #### Using the LuCI web interface:
 
-In the `System`/`Backup`/`Flash` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
+In the `System` > `Backup` > `Flash` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
 
 ```text
 /etc/init.d/dnscrypt-proxy
