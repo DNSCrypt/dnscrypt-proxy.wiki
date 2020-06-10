@@ -298,4 +298,4 @@ And you're good to go...
 dig google.com
 ```
 
-Should show the 127.0.0.1#53 as your server address.
+Should show `127.0.0.1#53` as your server address.
