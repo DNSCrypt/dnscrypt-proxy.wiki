@@ -189,7 +189,6 @@ To find which version is currently in use, type
 
 ```sh
 ./dnscrypt-proxy -version
-2.0.25
 ```
 
 Step 2, here above, explains how to download the latest version.
