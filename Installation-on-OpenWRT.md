@@ -44,7 +44,15 @@ Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/
 vi /etc/dnscrypt-proxy2/dnscrypt-proxy.toml
 /etc/init.d/dnscrypt-proxy restart
 ```
-In a package installation, the configuration files are located in `/etc/dnscrypt-proxy2`
+
+### Backups
+
+In a package installation, the configuration files are located in `/etc/dnscrypt-proxy2/`. To ensure all files here are backed up, in LuCI select `System` > `Backup / Flash Firmware`, click the `Configuration` tab and add the following line:
+
+```text
+/etc/dnscrypt-proxy2/
+```
+Then click `Save`. Alternatively, you can add the line to `/etc/sysupgrade.conf` directly.
 
 ## Manual installation (Advanced)
 
@@ -134,7 +142,7 @@ It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53
 
 #### Using LuCI
 
-In the `System` > `Backup` > `Flash` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
+In the `System` > `Backup / Flash Firmware` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
 
 ```text
 /etc/init.d/dnscrypt-proxy
