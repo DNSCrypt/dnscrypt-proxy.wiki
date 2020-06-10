@@ -14,7 +14,7 @@ Whichever you choose, the additional [tweaks](#recommended-tweaks) are highly re
 
 ## Package installation (Basic)
 
-### Via LuCI
+### Using the LuCI web interface
 
 `System`  > `Software` > `Update lists...`
 
@@ -26,7 +26,7 @@ Add `127.0.0.53` to `Network` > `DHCP and DNS` > `General Settings` > `DNS forwa
 
 Restart `dnsmasq` in `System` > `Startup`
 
-### Via SSH
+### Using the command line
 
 ```sh
 opkg update
@@ -38,7 +38,7 @@ uci commit dhcp
 
 ### Edit configuration
 
-Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Configuration) at  `/etc/dnscrypt-proxy2/dnscrypt-proxy.toml` e.g for `ssh`:
+Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Configuration) at  `/etc/dnscrypt-proxy2/dnscrypt-proxy.toml` e.g:
 
 ```sh
 vi /etc/dnscrypt-proxy2/dnscrypt-proxy.toml
@@ -130,6 +130,23 @@ logread -l 100 | grep dnsmasq
 ```
 It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
 
+### Make sure that the files you added are backed up
+
+#### Using LuCI
+
+In the `System` > `Backup` > `Flash` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
+
+```text
+/etc/init.d/dnscrypt-proxy
+/usr/sbin/dnscrypt-proxy
+/etc/rc.d/S18dnscrypt-proxy
+```
+Configuration files in `/etc/config` are automatically saved already.
+
+#### Using the command line
+
+Edit `/etc/sysupgrade.conf` to add files to be included in backups.
+
 ## Recommended tweaks
 
 ### Prevent DNS leaks outside of `dnscrypt-proxy`
@@ -198,23 +215,6 @@ config redirect
 And reload Firewall: `/etc/init.d/firewall reload`
 
 **Note:** Alternatively, if you are using the [adblock](https://github.com/openwrt/packages/tree/master/net/adblock/files) package you can enable the `Force Local DNS` option which will create these rules automatically for you.
-
-### Make sure that the files you added are backed up (For manual installations)
-
-#### Using the LuCI web interface:
-
-In the `System` > `Backup` > `Flash` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
-
-```text
-/etc/init.d/dnscrypt-proxy
-/usr/sbin/dnscrypt-proxy
-/etc/rc.d/S18dnscrypt-proxy
-```
-Configuration files in `/etc/config` are automatically saved already.
-
-#### Using the command line:
-
-Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 
 ## Verifying the configuration
 
