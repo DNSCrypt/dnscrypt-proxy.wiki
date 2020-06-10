@@ -1,5 +1,4 @@
 # Installing dnscrypt-proxy on macOS
-_Updated: 2019-06-24 13:32 CET_
 
 ## Overview
 
@@ -14,7 +13,6 @@ sudo -s
 ```
 
 _Type your system password, Terminal shows `bash-3.2#` as the new prompt. Just if you need to do so, you can go back to the previous prompt by typing `exit` then hit return._
-
 
 ### Step 2 - Download and run dnscrypt-proxy in Terminal
 
@@ -35,7 +33,6 @@ In Terminal, go to the folder where you just extracted it using the `cd` command
 ```sh
 cd /Users/bob/dnscrypt-proxy
 ```
-
 
 The `ls -l` command should list a dozen of files, among which you must see `dnscrypt-proxy` and `example-dnscrypt-proxy.toml`.
 
@@ -186,8 +183,6 @@ _These commands apply only to dnscrypt-proxy running as a service!_
 
 To completely uninstall it, uninstall the service, move the folder where you have decompressed the archive to the trash and empty the trash.
 
-***
-
 ### Upgrade dnscrypt-proxy
 
 To find which version is currently in use, type
@@ -205,12 +200,6 @@ Restart the service, type
 ./dnscrypt-proxy -service restart
 ```
 
-
-
-
-
-***
-
 ### Cohabitation with dnscrypt-proxy
 
 First, check that you are using the latest version!
@@ -227,11 +216,9 @@ During the installation, [Little Snitch](https://www.obdev.at/products/littlesni
 
 `dnscrypt-proxy wants to connect to ... on UDP/TCP port ...`
 
-
 You must 'Allow' them 'Forever' to run dnscrypt-proxy without problem.
 
 As dnscrypt-proxy service file is not signed, Little Snitch warns you that it might be a 'Suspicious process', it is normal, no need to worry! Always download dnscrypt-proxy from github.com, and if you are paranoid, check it with [Minisign](https://jedisct1.github.io/minisign/) tool and/or build it yourself.
-
 
 **— Drive Pulse**
 
@@ -243,8 +230,6 @@ It just informs you that the `dnscrypt-proxy.plist` file has been added to macOS
 
 See chapter 'Making things go fast - IPv6 blocking' for [DNSmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html).
 
-***
-
 ### Control dnscrypt-proxy from the menu bar
 
 [Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
@@ -252,8 +237,6 @@ See chapter 'Making things go fast - IPv6 blocking' for [DNSmasq](http://www.the
 This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
-
-***
 
 ### Error 127.0.0.1:53: bind: address already in use
 
@@ -286,32 +269,32 @@ to
 
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
 
-***
-
-### Installing on MACOS CATALINA
+### Installing on macOS Catalina
 
 Please follow the instructions as is up until:
 
-```xml
+```sh
 ./dnscrypt-proxy -service install
 ```
-After this, you will need to `enable` the service by:
 
-```xml
-navigate into System preferences and then Security and Privacy
-Then on the 'privacy' tab, You will now need to click the 'Lock' icon at the bottom to unlock it in order to make changes.
-Scroll down to `Full Disk Access` and click it in the left-hand pane.
-In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it's will be unchecked.
-Just click on the `tick` to enable it and press ok and close
-```
+After this, you will need to `enable` the service:
+
+- Navigate into System preferences and then Security and Privacy
+- Then on the 'privacy' tab, You will now need to click the 'Lock' icon at the bottom to unlock it in order to make changes.
+- Scroll down to `Full Disk Access` and click it in the left-hand pane.
+- In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it's will be unchecked.
+- Just click on the `tick` to enable it and press ok and close
 
 Now start the service:
-```xml
+
+```sh
 ./dnscrypt-proxy -service start
 ```
 
 And you're good to go...
-```xml
-nslookup google.com
+
+```sh
+dig google.com
 ```
-Should show the 127.0.0.1#53 as your server address
+
+Should show the 127.0.0.1#53 as your server address.
