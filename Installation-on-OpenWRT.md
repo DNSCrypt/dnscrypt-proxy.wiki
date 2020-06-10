@@ -8,7 +8,7 @@
 
 The basic `opkg` package installation is for those looking for a simple no-frills installation, where updates are at the discretion of the package maintainer. Success is dependent upon the updated state of the package, it may not work if it goes stale. **This is only available for OpenWRT 19.07+**
 
-The manual installation offers more flexibility, and is the preferred method for the more competent users.
+The advanced manual installation offers more flexibility, and is the preferred method for the more competent users.
 
 Whichever you choose, the additional [tweaks](#recommended-tweaks) are highly recommended.
 
@@ -28,7 +28,7 @@ Restart `dnsmasq` in `System` > `Startup`
 
 ### Via SSH
 
-```
+```sh
 opkg update
 opkg install dnscrypt-proxy2
 uci add_list dhcp.@dnsmasq[0].server='127.0.0.53'
@@ -40,7 +40,7 @@ uci commit dhcp
 
 Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Configuration) at  `/etc/dnscrypt-proxy2/dnscrypt-proxy.toml` e.g for `ssh`:
 
-```
+```sh
 vi /etc/dnscrypt-proxy2/dnscrypt-proxy.toml
 /etc/init.d/dnscrypt-proxy restart
 ```
@@ -117,19 +117,15 @@ And watch for possible errors. Looks good? Start it for real:
 
 Edit `/etc/config/dhcp` to direct dns queries to `dnscrypt-proxy`
 
-```dhcp
+```text
 config dnsmasq
     # Upstream dnscrypt-proxy resolver to use for queries:
     list server '127.0.0.53'
 ```
 
-Restart `dnsmasq` to switch to the new configuration:
+Restart `dnsmasq` to switch to the new configuration and check for any errors reported:
 ```sh
 /etc/init.d/dnsmasq restart
-```
-
-Check system log for any errors reported by `dnsmasq`:
-```sh
 logread -l 100 | grep dnsmasq
 ```
 It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
@@ -140,7 +136,7 @@ It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53
 
 Edit `/etc/config/dhcp`:
 
-```dhcp
+```text
 config dnsmasq
     # Ignore ISP's DNS:
     option noresolv '1'
@@ -149,8 +145,10 @@ config dnsmasq
     # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
     option boguspriv '1'
 ```
-```
+Restart `dnsmasq` to switch to the new configuration and check for any errors reported:
+```sh
 /etc/init.d/dnsmasq restart
+logread -l 100 | grep dnsmasq
 ```
 **Note**: If you're using an OpenWRT version built before 23 February 2019, you need to update `dnsmasq`, since its option `localuse` was added on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
 
@@ -171,7 +169,7 @@ block_undelegated = true
 
 Create firewall rules for redirecting all detectable DNS requests from `lan` zone clients to `dnscrypt-proxy` by adding the following rules into `/etc/config/firewall`:
 
-```firewall
+```text
 config redirect
     option name 'Divert-DNS, port 53'
     option src 'lan'
@@ -212,14 +210,11 @@ In the `System` > `Backup` > `Flash` page, click the `Configuration` tab and add
 /usr/sbin/dnscrypt-proxy
 /etc/rc.d/S18dnscrypt-proxy
 ```
-
 Configuration files in `/etc/config` are automatically saved already.
 
 #### Using the command line:
 
 Edit `/etc/sysupgrade.conf` to add files to be included in backups.
-
-
 
 ## Verifying the configuration
 
@@ -228,7 +223,6 @@ Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 ```sh
 openwrt > dnscrypt-proxy -resolve google.com
 ```
-
 `Resolver IP` should not belong to your ISP. You can verify whose network an IP address is on [IPtoASN](https://iptoasn.com).
 
 #### Check that processes on the router use `dnsmasq`:
