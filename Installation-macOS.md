@@ -255,15 +255,15 @@ As this file is in `/System`, changing it first requires to [disable SIP](http:/
 Change
 
 ```xml
-                <key>com.apple.mDNSResponder.dnsproxy</key>
-                <true/>
+<key>com.apple.mDNSResponder.dnsproxy</key>
+<true/>
 ```
 
 to
 
 ```xml
-                <key>com.apple.mDNSResponder.dnsproxy</key>
-                <false/>
+<key>com.apple.mDNSResponder.dnsproxy</key>
+<false/>
 ```
 
 
