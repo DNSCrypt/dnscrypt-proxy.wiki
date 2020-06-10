@@ -44,13 +44,13 @@ Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/
 vi /etc/dnscrypt-proxy2/dnscrypt-proxy.toml
 /etc/init.d/dnscrypt-proxy restart
 ```
-For an opkg install, the configuration files are located in `/etc/dnscrypt-proxy2`
+In a package installation, the configuration files are located in `/etc/dnscrypt-proxy2`
 
 ## Manual installation (Advanced)
 
 ### Download
 
-Download the proper binary from the [releases](https://github.com/jedisct1/dnscrypt-proxy/releases) page. Get the right binary for your architecture. If you get a strange `parse error` later when trying to run the executable file, chances are that you didn't pick the right file for the CPU of your router.
+Download the [latest binary here](https://github.com/DNSCrypt/dnscrypt-proxy/releases/latest). Get the right binary for your architecture. If you get a strange `parse error` later when trying to run the executable file, chances are that you didn't pick the right file for the CPU of your router.
 
 ### Optional: compress the executable
 
