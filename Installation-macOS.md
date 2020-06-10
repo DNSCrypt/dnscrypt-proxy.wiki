@@ -285,3 +285,33 @@ to
 
 
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
+
+***
+
+### Installing on MACOS CATALINA
+
+Please follow the instructions as is up until:
+
+```xml
+./dnscrypt-proxy -service install
+```
+After this, you will need to `enable` the service by:
+
+```xml
+navigate into System preferences and then Security and Privacy
+Then on the 'privacy' tab, You will now need to click the 'Lock' icon at the bottom to unlock it in order to make changes.
+Scroll down to `Full Disk Access` and click it in the left-hand pane.
+In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it's will be unchecked.
+Just clock to enable it and press ok and close
+```
+
+Now start the service:
+```xml
+./dnscrypt-proxy -service start
+```
+
+And you're good to go...
+```xml
+nslookup google.com
+```
+Should show the 127.0.0.1#53 as your server address
