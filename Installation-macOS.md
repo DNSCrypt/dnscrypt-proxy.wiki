@@ -286,6 +286,8 @@ After this, you will need to `enable` the service:
 - In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it's will be unchecked.
 - Just click on the `tick` to enable it and press ok and close
 
+![OSX Security ](https://user-images.githubusercontent.com/554607/84306442-61394580-ab53-11ea-998b-9eaf7ddc89d2.png)
+
 Now start the service:
 
 ```sh
