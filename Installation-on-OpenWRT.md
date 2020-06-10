@@ -1,18 +1,18 @@
 * [Which method to use?](#which-method-to-use)
-* [opkg installation (Basic)](#opkg-installation-basic)
+* [Package installation (Basic)](#package-installation-basic)
 * [Manual installation (Advanced)](#manual-installation-advanced)
 * [Recommended tweaks](#recommended-tweaks)
 * [Verifying the configuration](#verifying-the-configuration)
 
 ## Which method to use?
 
-The basic `opkg` installation is for those looking for a simple no-frills installation, where updates are at the discretion of the package maintainer. Success is dependent upon the updated state of the package, it may not work if it goes stale. **This is only available for OpenWRT 19.07+**
+The basic `opkg` package installation is for those looking for a simple no-frills installation, where updates are at the discretion of the package maintainer. Success is dependent upon the updated state of the package, it may not work if it goes stale. **This is only available for OpenWRT 19.07+**
 
 The manual installation offers more flexibility, and is the preferred method for the more competent users.
 
 Whichever you choose, the additional [tweaks](#recommended-tweaks) are highly recommended.
 
-## opkg installation (Basic)
+## Package installation (Basic)
 
 ### Via LuCI
 
