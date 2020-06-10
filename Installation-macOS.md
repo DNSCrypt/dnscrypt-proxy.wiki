@@ -302,7 +302,7 @@ navigate into System preferences and then Security and Privacy
 Then on the 'privacy' tab, You will now need to click the 'Lock' icon at the bottom to unlock it in order to make changes.
 Scroll down to `Full Disk Access` and click it in the left-hand pane.
 In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it's will be unchecked.
-Just clock to enable it and press ok and close
+Just click on the `tick` to enable it and press ok and close
 ```
 
 Now start the service:
