@@ -283,7 +283,7 @@ After this, you will need to `enable` the service:
 - Navigate into System preferences and then Security and Privacy
 - Then on the 'privacy' tab, You will now need to click the 'Lock' icon at the bottom to unlock it in order to make changes.
 - Scroll down to `Full Disk Access` and click it in the left-hand pane.
-- In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it's will be unchecked.
+- In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it will be unchecked.
 - Just click on the `tick` to enable it and press ok and close
 
 ![OSX Security ](https://user-images.githubusercontent.com/554607/84306442-61394580-ab53-11ea-998b-9eaf7ddc89d2.png)
