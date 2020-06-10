@@ -186,6 +186,7 @@ To completely uninstall it, uninstall the service, move the folder where you hav
 ### Upgrade dnscrypt-proxy
 
 To find which version is currently in use, type
+
 ```sh
 ./dnscrypt-proxy -version
 2.0.25
@@ -196,6 +197,7 @@ Step 2, here above, explains how to download the latest version.
 Replace <u>only</u> the Unix executable file `dnscrypt-proxy` (~11 MB) with the latest version.
 
 Restart the service, type
+
 ```sh
 ./dnscrypt-proxy -service restart
 ```
