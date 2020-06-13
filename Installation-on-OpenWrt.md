@@ -6,7 +6,7 @@
 
 ## Which method to use?
 
-The basic `opkg` package installation is for those looking for a simple no-frills installation, where updates are at the discretion of the [package maintainer](https://github.com/openwrt/packages/tree/openwrt-19.07/net/dnscrypt-proxy2). Success is dependent upon the updated state of the package, it may not work if it goes stale. **This is only available for OpenWRT 19.07+**
+The basic `opkg` package installation is for those looking for a simple no-frills installation, where updates are at the discretion of the [package maintainer](https://github.com/openwrt/packages/tree/openwrt-19.07/net/dnscrypt-proxy2). Success is dependent upon the updated state of the package, it may not work if it goes stale. **This is only available for OpenWrt 19.07+**
 
 The advanced manual installation offers more flexibility, and is the preferred method for the more competent users.
 
@@ -106,7 +106,7 @@ chmod +x /etc/init.d/dnscrypt-proxy
 
 ### Install the ca-bundle package on the router
 
-The ca-bundle package is not installed by default in OpenWRT, which will cause issues if not installed. 
+The ca-bundle package is not installed by default in OpenWrt, which will cause issues if not installed. 
 
 ```sh
 opkg update
@@ -180,7 +180,7 @@ Restart `dnsmasq` to switch to the new configuration and check for any errors re
 /etc/init.d/dnsmasq restart
 logread -l 100 | grep dnsmasq
 ```
-**Note**: If you're using an OpenWRT version built before 23 February 2019, you need to update `dnsmasq`, since its option `localuse` was added on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
+**Note**: If you're using an OpenWrt version built before 23 February 2019, you need to update `dnsmasq`, since its option `localuse` was added on [23 Feb 2019](https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=c17a68cc61a0f8a28e19c7f60b24beaf1a1a402d):
 
 ```sh
 opkg update; opkg upgrade dnsmasq
