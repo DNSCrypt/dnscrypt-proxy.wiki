@@ -1,6 +1,6 @@
 # Anonymized DNS
 
-[[List of public Anonymized DNS relays](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v2/relays.md)]
+[[List of public Anonymized DNS relays](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/relays.md)]
 
 DNS encryption was a huge step towards making DNS more secure, preventing intermediaries from recording and tampering with DNS traffic.
 
@@ -56,7 +56,7 @@ But what is `example-server-1` exactly?
 
 What are `anon-example-1` and `anon-example-2`?
 
-These are relays. A list of relays can be found in the [`relays.md`](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v2/relays.md) file that is automatically downloaded by default along with other server lists.
+These are relays. A list of relays can be found in the [`relays.md`](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/relays.md) file that is automatically downloaded by default along with other server lists.
 
 So, neither the servers nor `dnscrypt-proxy` chooses what relays will be used to reach a server. You are in control.
 
