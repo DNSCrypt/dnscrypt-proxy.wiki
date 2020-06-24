@@ -42,7 +42,7 @@ cert_key_file = "privkey.pem"
 
 Firefox and Cloudflare are running an experiment called ESNI. ESNI is the name of an obsolete version of ECH (Encrypted ClientHello), a TLS extension to hide the server name in TLS (including HTTPS) connections.
 
-While this may eventually be a significant privacy improvement, it current has some caveats to be aware of:
+While this may eventually be a significant privacy improvement, it currently has some caveats to be aware of:
 
 - It is a work-in-progress design and has not yet seen significant (or really any) security analysis.
 - It hasn't been deployed anywhere, besides an early prototype implemented in Firefox and on Cloudflare servers. Even when using Firefox, ESNI will never be used except when connecting to some websites from Cloudflare customers.
