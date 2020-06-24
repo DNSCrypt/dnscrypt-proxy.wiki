@@ -93,7 +93,7 @@ However, specific rules can also be configured to only apply on certain days, or
 
 This can be useful for parental control, or to restrict the traffic to a minimal subset of domains when no one in your house is supposed to be accessing the Internet.
 
-In order to apply time-based rules, a schedule has to be defined. This happens in the `[schedules]` section of the configuration file:
+In order to apply time-based rules, a schedule has to be defined. This happens in the `[schedules]` section of the **`dnscrypt-proxy.toml`** configuration file:
 
 ```toml
 [schedules]
@@ -137,7 +137,7 @@ And a schedule doesn't have to be defined for every day of the week. In the abov
 
 In order to apply a rule only when a schedule is active, the rule must be followed with `@` and the schedule name.
 
-For example, the following rule in a blacklist:
+For example, the following rule in a blacklist config file (i.e. `dnscrypt-blacklist-domains.txt`):
 
 ```text
 *.youtube.* @time-to-sleep
