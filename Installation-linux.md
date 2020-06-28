@@ -256,8 +256,9 @@ Save and close file. IP used in `nameserver` is a default address, used in DNSCr
 
 (For more informations please check `man resolvconf` and `libc` section [in:] **CONSUMERS OF NAMESERVER INFORMATION**). Finally, reboot computer - it seems to be the best method or restart networking/resolvconf (via `service(8)` or `systemctl(1)` commands) and check `/etc/resolv.conf` file again.
 
-There is one more method: edit `/etc/dhcp/dhclient.conf` file and remove `domain-name, domain-name-servers, domain-search` from the `request` line. However, this line can be also commented with `#` and next add 
-exactly the same line but without `domain-*` options - just to be prepared for eventually issues etc., because _"(...) this only works on some networks, and not on others. If the DHCP server sends unsolicited domain-name-servers (et al.) responses, dhclient will still heed them, and will still overwrite the resolv.conf file."_ [1] There is also `prepend domain-name-servers` option (see `man dhclient.conf`).
+There is one more method: edit `/etc/dhcp/dhclient.conf` (in Debian-based distributions) file and remove `domain-name, domain-name-servers, domain-search` from the `request` line. (This line can be also commented with `#` and next add exactly the same line but without `domain-*` options - just to be prepared and have a "copy" etc. There is also `prepend domain-name-servers` option (see `man dhclient.conf`). 
+
+According to Debian Wiki webpage _"(...) this only works on some networks, and not on others. If the DHCP server sends unsolicited domain-name-servers (et al.) responses, dhclient will still heed them, and will still overwrite the resolv.conf file."_ [1].
 
 [1] see _"Modifying /etc/dhcp/dhclient.conf"_ [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf)
 
