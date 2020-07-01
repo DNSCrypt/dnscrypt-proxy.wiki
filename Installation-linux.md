@@ -147,7 +147,7 @@ Looks like it was successfully able to resolve `example.com`? Sweet! Try a few m
 
 If anything ever goes wrong and you want to revert everything:
 
-* If you uninstalled `resolvconf`, reinstall it with `apt-get install resolv.conf`
+* If you uninstalled `resolvconf`, reinstall it with `apt-get install resolvconf`
 * Restore the `/etc/resolv.conf` backup: `cp /etc/resolv.conf.backup /etc/resolv.conf`
 * If you really can't resolve anything any more, even after rebooting, put this in `/etc/resolv.conf`: `nameserver 1.0.0.1`
 
