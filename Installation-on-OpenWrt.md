@@ -162,7 +162,7 @@ Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 
 ## Recommended tweaks
 
-### Prevent DNS leaks outside of `dnscrypt-proxy`
+### Prevent DNS leaks outside of `dnscrypt-proxy` and disable `dnsmasq` cache
 
 Edit `/etc/config/dhcp`:
 
@@ -174,6 +174,8 @@ config dnsmasq
     option localuse '1'
     # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
     option boguspriv '1'
+    # Disable dnsmasq cache because we don't want to cache twice and the dnscrypt-proxy cache is superior
+    option cachesize '0'
 ```
 Restart `dnsmasq` to switch to the new configuration and check for any errors reported:
 ```sh
