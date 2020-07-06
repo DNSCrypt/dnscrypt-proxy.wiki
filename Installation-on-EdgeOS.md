@@ -81,12 +81,13 @@ dig @localhost -p 5353 google.com
 
 You should get an answer.
 
-If all went well, configure router settings and redirect queries to dnscrypt-proxy:
+If all went well, configure router settings and redirect queries to dnscrypt-proxy and to prevent dnsmasq using your ISP's DNS in parallel on port 53 unencrypted (the below assumes your WAN is on eth0):
 
 ```text
 configure
 delete service dns forwarding system 
 set service dns forwarding options 'server=127.0.0.1#5353'
+set interfaces ethernet eth0 dhcp-options name-server no-update
 commit
 ```
 
