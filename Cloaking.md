@@ -1,6 +1,6 @@
 # Cloaking
 
-Cloaking is a `HOSTS` (or `/etc/hosts`) file on steroids.
+Cloaking is a `HOSTS` (or `/etc/hosts`) file on steroids.  You can point to a cloaking file using the `cloaking_rules` key in the dnscrypt-proxy.toml configuration file.  
 
 An example is worth a thousands words:
 
