@@ -192,7 +192,7 @@ nslookup net10.rebindtest.com       # blocked 10.0.0.1
 nslookup net127.rebindtest.com      # blocked 127.0.0.1
 nslookup net172.rebindtest.com      # blocked 172.16.0.1
 nslookup net192.rebindtest.com      # blocked 192.168.0.1
-nslookup phishing.testcategory.com  # blocked 0.0.0.0 only when using cloudflare-security DNS
+nslookup phishing.testcategory.com  # blocked 0.0.0.0 only when using cloudflare-security/family DNS
 nslookup nudity.testcategory.com    # blocked 0.0.0.0 only when using cloudflare-family DNS
 ```
 # [Cloaking](Cloaking)
