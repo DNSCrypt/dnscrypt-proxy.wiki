@@ -184,4 +184,13 @@ In order to only allow access to some domains at specific times or on specific d
 ```
 **Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebind protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can whitelist the relevant domain(s). In the case of Plex, add `plex.direct` to `whitelist.txt`.
 
+### Rebind testing
+Test DNS rebind protection with `nslookup` or `dig`:
+```
+nslookup net4.rebindtest.com    # not blocked, should return 4.4.4.4
+nslookup net10.rebindtest.com
+nslookup net127.rebindtest.com
+nslookup net172.rebindtest.com
+nslookup net192.rebindtest.com
+```
 # [Cloaking](Cloaking)
