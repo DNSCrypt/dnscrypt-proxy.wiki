@@ -175,8 +175,8 @@ config dnsmasq
     option noresolv '1'
     # Ensures that /etc/resolv.conf directs local system processes to use dnsmasq and hence dnscrypt-proxy
     option localuse '1'
-    # Don't forward RFC 1918 private addresses and RFC 6761 top level domains
-    option boguspriv '1'
+    # Disable because dnscrypt-proxy's block_undelegated already blocks RFC 1918 private addresses and RFC 6761 top level domains
+    option boguspriv '0'
     # Disable dnsmasq cache because we don't want to cache twice and the dnscrypt-proxy cache is superior
     option cachesize '0'
 ```
