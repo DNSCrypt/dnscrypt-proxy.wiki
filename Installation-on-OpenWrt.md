@@ -239,6 +239,13 @@ And reload Firewall: `/etc/init.d/firewall reload`
 
 **Note:** Alternatively, if you are using the [adblock](https://github.com/openwrt/packages/tree/master/net/adblock/files) package you can enable the `Force Local DNS` option which will create these rules automatically for you.
 
+### Optional: Use `dnscrypt-proxy` for DNS rebind protection
+`dnsmasq` can do [DNS rebind protection](https://openwrt.org/docs/guide-user/base-system/dhcp), but it can be useful to perform this in `dnscrypt-proxy` instead. For example, if you use a filtered DNS service like Cloudflare Security, responses from blocked domains are `0.0.0.0` which causes `dnsmasq` to fill the system log with `possible DNS-rebind attack detected` messages. Using `dnscrypt-proxy` keeps the system log clean and can still optionally log to a separate file (e.g. `ip-blocked.log`). Steps as follows:
+
+1. [Enable DNS rebind protection](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Filters#dns-rebind-protection) in `dnscrypt-proxy` then restart `dnscrypt-proxy`
+2. Disable DNS rebind protection in `dnsmasq` by setting `option rebind_protection '0'` in `/etc/config/dhcp` then restart `dnsmasq`
+
+
 ## Logging DNS queries with client IPs
 
 `dnscrypt-proxy` can [log queries](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Logging), but in this OpenWrt configuration it cannot log the requesting client IP address because `dnsmasq` is forwarding the request to `dnscrypt-proxy`. It can be helpful to know the requesting client IP in order to identify which device is making a particular DNS query. This can be achieved by enabling query logging in `dnsmasq` as follows:
