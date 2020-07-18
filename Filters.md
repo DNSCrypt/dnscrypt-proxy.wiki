@@ -1,4 +1,11 @@
-# Filters
+* [Introduction](#introduction)
+* [Filter patterns](#filter-patterns)
+* [A note on whitelists](#a-note-on-whitelists)
+* [Public blacklists](#public-blacklists)
+* [Time-based filters](#time-based-filters)
+* [DNS rebind protection](#dns-rebind-protection)
+
+## Introduction
 
 Filters are a powerful set of built-in features, that let you control exactly what domain names and IP addresses your application are allowed to connect to, and when.
 
@@ -146,5 +153,35 @@ For example, the following rule in a blacklist config file (i.e. `dnscrypt-black
 would block Youtube only between 23:00 and 7:00.
 
 In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blacklisted, and time-based exceptions will be defined in the whitelist.
+
+## DNS rebind protection
+`dnscrypt-proxy` can perform [DNS rebind protection](https://en.wikipedia.org/wiki/DNS_rebinding#Protection) with its IP blacklist feature. Add the following entries to your `ip-blacklist.txt` file:
+
+```sh
+# Localhost rebind protection
+0.0.0.0
+127.0.0.*
+
+# RFC1918 rebind protection
+10.*
+172.16.*
+172.17.*
+172.18.*
+172.19.*
+172.20.*
+172.21.*
+172.22.*
+172.23.*
+172.24.*
+172.25.*
+172.26.*
+172.27.*
+172.28.*
+172.29.*
+172.30.*
+172.31.*
+192.168.*
+```
+**Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebind protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can whitelist the relevant domain(s). In the case of Plex, add `plex.direct` to `whitelist.txt`.
 
 # [Cloaking](Cloaking)
