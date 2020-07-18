@@ -169,7 +169,7 @@ Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 
 Edit `/etc/config/dhcp`:
 
-```text
+```sh
 config dnsmasq
     # Ignore ISP's DNS by not reading upstream servers from /etc/resolv.conf
     option noresolv '1'
@@ -205,9 +205,9 @@ In order to prevent leakage of queries from [these local zones](https://github.c
 block_undelegated = true
 ```
 
-### Prevent clients on the local network from using external DNS servers
+### Force clients on the LAN to send DNS queries to `dnscrypt-proxy`
 
-Create firewall rules for redirecting all detectable DNS requests from `lan` zone clients to `dnscrypt-proxy` by adding the following rules into `/etc/config/firewall`:
+Create firewall rules for redirecting all **detectable** DNS requests from `lan` zone clients to `dnscrypt-proxy` by adding the following rules into `/etc/config/firewall`:
 
 ```text
 config redirect
@@ -237,7 +237,7 @@ config redirect
 
 And reload Firewall: `/etc/init.d/firewall reload`
 
-**Note:** Alternatively, if you are using the [adblock](https://github.com/openwrt/packages/tree/master/net/adblock/files) package you can enable the `Force Local DNS` option which will create these rules automatically for you.
+**Note:** This will not prevent clients bypassing these rules by using local encrypted DNS. That's beyond the scope of this guide.
 
 ### Optional: Use `dnscrypt-proxy` for DNS rebind protection
 `dnsmasq` can do [DNS rebind protection](https://openwrt.org/docs/guide-user/base-system/dhcp), but it can be useful to perform this in `dnscrypt-proxy` instead. For example, if you use a filtered DNS service like Cloudflare Security, responses from blocked domains are `0.0.0.0` which causes `dnsmasq` to fill the system log with `possible DNS-rebind attack detected` messages. Using `dnscrypt-proxy` keeps the system log clean and can still optionally log to a separate file (e.g. `ip-blocked.log`). Steps as follows:
