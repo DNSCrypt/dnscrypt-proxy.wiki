@@ -205,11 +205,15 @@ In order to prevent leakage of queries from [these local zones](https://github.c
 block_undelegated = true
 ```
 
-### Force clients on the LAN to send DNS queries to `dnscrypt-proxy`
+### Force LAN clients to send DNS queries to `dnscrypt-proxy`
 
-Create firewall rules for redirecting all **detectable** DNS requests from `lan` zone clients to `dnscrypt-proxy` by adding the following rules into `/etc/config/firewall`:
+By default most clients will use the DNS server assigned by DHCP which is the device running `dnscrypt-proxy`. However there are many ways a client can bypass this with an alternative DNS server. The following firewall rules outlines some common workarounds but it is not possible to thwart every approach, like local DoH on port 443 or servers running on non-standard ports.
+
+Add the following rules into `/etc/config/firewall`:
 
 ```text
+# Redirect unencrypted DNS requests to dnscrypt-proxy
+# This will thwart manual DNS client settings and hardcoded DNS servers like in Google devices
 config redirect
     option name 'Divert-DNS, port 53'
     option src 'lan'
@@ -218,26 +222,28 @@ config redirect
     option dest_port '53'
     option target 'DNAT'
 
-config redirect
-    option name 'Divert-DNS, port 853'
+# Block DNS-over-TLS over port 853
+# Assuming you're not actually running a DoT stub resolver
+config rule
+    option name 'Reject-DoT'
     option src 'lan'
-    option proto 'tcp udp'
-    option src_dport '853'
+    option dest 'wan'
+    list proto 'tcp udp'
     option dest_port '853'
-    option target 'DNAT'
+    option target 'REJECT'
 
+# Optional: Redirect queries to DNS servers running on non-standard ports. Can repeat for 9953, 1512, 54. Check https://github.com/parrotgeek1/ProxyDNS for examples.
+# Warning: can break stuff, don't use this one if you run an mDNS server
 config redirect
     option name 'Divert-DNS, port 5353'
     option src 'lan'
     option proto 'tcp udp'
     option src_dport '5353'
-    option dest_port '5353'
+    option dest_port '53'
     option target 'DNAT'
 ```
 
 And reload Firewall: `/etc/init.d/firewall reload`
-
-**Note:** This will not prevent clients bypassing these rules by using local encrypted DNS like DoH. That's beyond the scope of this guide.
 
 ### Optional: Use `dnscrypt-proxy` for DNS rebind protection
 `dnsmasq` can do [DNS rebind protection](https://openwrt.org/docs/guide-user/base-system/dhcp), but it can be useful to perform this in `dnscrypt-proxy` instead. For example, if you use a filtered DNS service like Cloudflare Security, responses from blocked domains are `0.0.0.0` which causes `dnsmasq` to fill the system log with `possible DNS-rebind attack detected` messages. Using `dnscrypt-proxy` keeps the system log clean and can still optionally log to a separate file (e.g. `ip-blocked.log`). Steps as follows:
