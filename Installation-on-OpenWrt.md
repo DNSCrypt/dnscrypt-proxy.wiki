@@ -212,7 +212,7 @@ By default most clients will use the DNS server assigned by DHCP which is the de
 Add the following rules into `/etc/config/firewall`:
 
 ```text
-# Redirect unencrypted DNS requests to dnscrypt-proxy
+# Redirect unencrypted DNS queries to dnscrypt-proxy
 # This will thwart manual DNS client settings and hardcoded DNS servers like in Google devices
 config redirect
     option name 'Divert-DNS, port 53'
@@ -225,14 +225,14 @@ config redirect
 # Block DNS-over-TLS over port 853
 # Assuming you're not actually running a DoT stub resolver
 config rule
-    option name 'Reject-DoT'
+    option name 'Reject-DoT, port 853'
     option src 'lan'
     option dest 'wan'
     list proto 'tcp udp'
     option dest_port '853'
     option target 'REJECT'
 
-# Optional: Redirect queries to DNS servers running on non-standard ports. Can repeat for 9953, 1512, 54. Check https://github.com/parrotgeek1/ProxyDNS for examples.
+# Optional: Redirect queries for DNS servers running on non-standard ports. Can repeat for 9953, 1512, 54. Check https://github.com/parrotgeek1/ProxyDNS for examples.
 # Warning: can break stuff, don't use this one if you run an mDNS server
 config redirect
     option name 'Divert-DNS, port 5353'
