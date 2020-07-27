@@ -1,16 +1,16 @@
 # Usage with systemd
 
-`dnscrypt-proxy` can be started with systemd. The `-service install` option will install a systemd service for you.
+`dnscrypt-proxy` can be started with `systemd`. The `-service install` option will install a `systemd` service for you.
 
-Only read what follows if you are a systemd expert and think you need a complicated configuration. Everybody else should just follow the generic Linux installation instructions, not this guide. 
+Only read what follows if you are a `systemd` expert and think you need a complicated configuration. Everybody else should just follow the generic Linux installation instructions, not this guide. (However, `systemd` socket activation can be easily disabled).
 
-Socket emulation from systemd ("socket activation") may work but this is not a well-tested configuration. Use native sockets (`listen_addresses` in the `dnscrypt-proxy.toml` configuration file) whenever possible.
+Socket emulation from `systemd` ("socket activation") may work but this is not a well-tested configuration. Use native sockets (`listen_addresses` in the `dnscrypt-proxy.toml` configuration file) whenever possible.
 
 **Do not open a support ticket if you are using dnscrypt-proxy with systemd sockets.**
 
-Packages from distribution repositories (e.g. Arch Linux) may set up systemd sockets by default.
+Packages from distribution repositories (e.g. Arch Linux, Ubuntu) may set up `systemd` sockets by default.
 
-In order to use systemd sockets, and only these, the `listen_addresses` property in the `dnscrypt-proxy` configuration file should be empty:
+In order to use `systemd` sockets, and only these, the `listen_addresses` option in the `dnscrypt-proxy.toml` configuration file should be empty:
 
 ```toml
 listen_addresses = []
@@ -25,7 +25,7 @@ systemd[1]: dnscrypt-proxy.socket: TCP_DEFER_ACCEPT failed: Protocol not availab
 
 They happen because systemd tries to apply TCP only options for UDP socket. This shouldn't affect functionality.
 
-If `DynamicUser=yes` option is enabled in systemd service then you may need to adjust log and cache files paths in `dnscrypt-proxy.toml`. Those should be put under `/var/log/dnscrypt-proxy/` and `/var/cache/dnscrypt-proxy/` accordingly.
+If `DynamicUser=yes` option is enabled in `systemd` service then you may need to adjust log and cache files paths in `dnscrypt-proxy.toml`. Those should be put under `/var/log/dnscrypt-proxy/` and `/var/cache/dnscrypt-proxy/` accordingly (create those folders if needed).
 
 Here are sample systemd units for a standalone installation:
 
@@ -150,7 +150,14 @@ DeferAcceptSec=1
 WantedBy=sockets.target
 ```
 
-Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf` 
+Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf`. It seems, that using following commands is also sufficient:
+
+```
+sudo systemctl start dnscrypt-proxy.socket
+sudo systemctl enable dnscrypt-proxy.socket
+sudo systemctl start dnscrypt-proxy.service
+sudo systemctl enable dnscrypt-proxy.service
+```
 
 --
 
