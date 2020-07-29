@@ -246,7 +246,7 @@ nameserver 127.0.2.1
 options edns0
 ```
 
-Save and close file. IP used in `nameserver` is a default address, used in DNSCrypt (see [e.g.] `dnscrypt-proxy.socket` file etc.) but it depends on User setting.
+Save and close file. IP used in `nameserver` is a default address, found in Debian package (see [e.g.] `dnscrypt-proxy.socket` file etc.) but it can be changed - so it depends on User setting.
 
 (For more informations please check `man resolvconf` and `libc` section [in:] **CONSUMERS OF NAMESERVER INFORMATION**). Finally, reboot computer - it seems to be the best method or restart networking/resolvconf (via `service(8)` or `systemctl(1)` commands) and check `/etc/resolv.conf` file again.
 
