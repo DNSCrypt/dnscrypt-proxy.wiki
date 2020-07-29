@@ -221,28 +221,7 @@ Delete the directory. Done.
 
 ### Running as a non-root user
 
-The following command adds the required attributes to the `dnscrypt-proxy` file so that it can run as a non-root user:
-
-```sh
-sudo setcap cap_net_bind_service=+pe dnscrypt-proxy
-```
-
-This may not work on some distributions and file systems. 
-
-However, Linux distributions that have adopted `systemd` (e.g. Arch Linux, Ubuntu etc.), support various options and features to harden and run DNSCrypt as a non-root user. By default, during installation process, a dedicated `_dnscrypt-proxy` user (Ubuntu) is created and there is `/lib/systemd/system/dnscrypt-proxy.service` file available with some hardening options already added (of course, User can add even more options but it's highly recommended to read `systemd.exec` man page; see [1]). It is worth reading about `DynamicUser` option.
-
-According to the above, it seems, that setting capability by using - for example - `setcap(8)` command is not necessary because of the `systemd` and socket activation (see `/lib/systemd/system/dnscrypt-proxy.socket` file). On the other side, DNSCrypt can be also started without using `systemd` sockets. However, there are various opinions and facts to consider all the pros and cons. Generally, socket activation doesn't need additional privileges.
-
-With `systemd` socket activaction disabled, an option to bind a socket to Internet domain privileged ports (ports numbers less than `1024`) is needed. Otherwise, for example `[FATAL] listen udp 127.0.2.1:53: bind: permission denied` error can appear etc. There are two options, that allows to bind a privileged ports - in this case `53`:
-
-```
-CapabilityBoundingSet=CAP_NET_BIND_SERVICE
-AmbientCapabilities=CAP_NET_BIND_SERVICE
-```
-
-Both controls, which capabilities to include in so-called capability bounding set. However, the first one, can/should be used with a process running as a `root` user. Second option, is useful in situations where a process is working as a non-privileged user, but we still want to give it some capabilities. (That's our case: bind a privileged port as a non-root user etc.) To check, if DNSCrypt is running and listening as a non-privileged user, run e.g. `sudo ss -plunt` command.
-
-[1] This man page lists the configuration options: [systemd.exec](https://www.freedesktop.org/software/systemd/man/systemd.exec.html)
+Uncomment the `user_name` property in the configuration file, and set it to an existing system user in order to run `dnscrypt-proxy` as a non-root user, while still being able to listen to the default DNS port.
 
 ### If the content of `/etc/resolv.conf` doesn't stick
 
