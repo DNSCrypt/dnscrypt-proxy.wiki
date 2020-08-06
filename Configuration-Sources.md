@@ -92,6 +92,9 @@ require_nolog = true
 
 # Server must not enforce its own blacklist (for parental control, ads blocking...)
 require_nofilter = true
+
+# Skip resolvers incompatible with anonymization instead of using them directly
+skip_incompatible = false
 ```
 
 If you require servers to support DNSSEC and no logs, but use a list that doesn't have any matching these criteria, the proxy will not be able to start, since no resolvers are valid for your selection.
