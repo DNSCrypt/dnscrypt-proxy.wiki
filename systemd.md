@@ -163,11 +163,11 @@ sudo systemctl enable dnscrypt-proxy.service
 
 ### Disable systemd socket activation
 
-In order to use DNSCrypt-Proxy without `systemd` socket activation, firstly User should consider various pros and cons. For example, main Developer - Mr Frank Denis suggests to not using `systemd` socket at all. On the other hand, some Users express their own opinions, suggesting that `systemd` socket activaction is a better choice (for more informations, please check **1.** - these are the threads, that concern `systemd` and socket activation etc.)
+In order to use DNSCrypt-Proxy without systemd socket activation, firstly User should consider various pros and cons. For example, main Developer - Mr Frank Denis suggests to not using systemd socket at all. On the other hand, some Users express their own opinions, suggesting that systemd socket activaction is a better choice (for more informations, please check **1.** - these are various threads, that concern systemd and socket activation etc.)
 
-Anyway, disabling `systemd` socket activation is relative simple, not to say trivial. In short, everything is about stopping and disabling `dnscrypt-proxy.socket` unit, commenting or removing options, related with `systemd` sockets, that are found in the `dnscrypt-proxy.service` file (and eventually `dnscrypt-proxy-resolvconf.service`) - see above examples [in:] **Usage with systemd**. The next step is to add the correct IP address to the `listen_addresses` option found in the `dnscrypt-proxy.toml` configuration file. Finally, restart DNSCrypt service and check the status.
+Anyway, disabling systemd socket activation is relative simple, not to say trivial. In short, everything is about stop and disable `dnscrypt-proxy.socket` unit, comment or remove options - related with systemd sockets - found in `dnscrypt-proxy.service` file (and eventually `dnscrypt-proxy-resolvconf.service`; see above examples [in:] **Usage with systemd**). The next step is to add a correct IP address to the `listen_addresses` option found in `dnscrypt-proxy.toml` configuration file. Finally, restart DNSCrypt-Proxy and then check service status.
 
-Here is an example of commands used to achieve above goal. (Please note that this section was written based on the experience with the Linux distribution shipped with `systemd` support/enabled. Furthermore, **mousepad** — a simple text editor was used, but it completely depends on Users preferences - just use your favorite editor).
+Here is an example of commands used to achieve above goal. (Please note that this description is based on the experience with Linux distribution shipped with systemd. Furthermore, **mousepad** — a simple text editor was used, but it completely depends on Users preferences - just use your favorite editor).
 
 ```
 # Stop and disable socket unit
@@ -176,9 +176,9 @@ Here is an example of commands used to achieve above goal. (Please note that thi
 sudo systemctl stop dnscrypt-proxy.socket
 sudo systemctl disable dnscrypt-proxy.socket
 
-# Comment all `systemd` sockets options* found in both
-# files and reload `systemd` manager configuration
-# to make sure `systemd` has read any changes
+# Comment all systemd sockets options* found in both
+# files and reload systemd manager configuration
+# to make sure systemd has read any changes
 # * e.g. `Also=dnscrypt-proxy.socket`
 # -----------------------------------------------------
 sudo mousepad /lib/systemd/system/dnscrypt-proxy.service
@@ -193,14 +193,14 @@ sudo mousepad /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 
 # Restart DNSCrypt service and check if everything is okay			
 # (there shouldn't be any `WARNING` or `FATAL` messages and
-# information about wiring `systemd` TCP/UDP sockets
+# information about wiring systemd TCP/UDP sockets
 # should be replaced with "Now listening on TCP/UDP" etc.)
 # ----------------------------------------------------------
 sudo systemctl restart dnscrypt-proxy.service
 journalctl -u dnscrypt-proxy.service
 systemctl status dnscrypt-proxy.service
 ```
-**Note**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide `systemctl show dnscrypt-proxy.socket` command in **ExecStart=** option etc.) but it seems, that this file is not needed when `systemd` socket activation is disabled. However, there is no difference when `dnscrypt-proxy-resolvconf.service` is enalbed and used or not. It's up to you - you decide. A short discussion: see **2**.
+**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide **ExecStart=** option etc.) but it seems, that this file is not needed when systemd socket activation is disabled. Anyway, there is no difference when `dnscrypt-proxy-resolvconf.service` is enalbed and used or not. It's up to you - you decide. A short discussion: see **2**.
 
 1. https://github.com/DNSCrypt/dnscrypt-proxy/issues?q=systemd+socket
 2. https://github.com/DNSCrypt/dnscrypt-proxy/issues/1394
@@ -209,8 +209,6 @@ For more informations about used commands, please check `man-pages`:
 
 1. `systemctl(1)`
 2. `journalctl(1)`
-3. `systemctl(1)`
-
 
 --
 
