@@ -12,7 +12,7 @@ sudo apt purge dnscrypt-proxy
 
 The generic [instructions for Linux](Installation-linux) work fine on Debian and Ubuntu. The additional instructions below are not required if you are going that route.
 
-### Debian Testing _(`buster`)_, Debian Unstable _(`sid`)_
+### Debian Testing _(`bullseye`)_, Debian Unstable _(`sid`)_
 
 Version 2.x of [**DNSCrypt-Proxy**](https://github.com/jedisct1/dnscrypt-proxy) is included with Debian Testing and Debian Unstable.  By adding the correspondent repository for either `testing`, `unstable`, or both, you'll be able to install a fully automatic installation of **DNSCrypt-Proxy**.  Meaning that no manual configuration is required, and it work after an `apt install dnscrypt-proxy` install.
 
