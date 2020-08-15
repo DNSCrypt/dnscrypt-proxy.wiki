@@ -51,16 +51,6 @@ Mirrors of Frank Denis' lists provided by evilvibes
 
 Visible online here: https://dnsr.evilvibes.com
 
-URL: https://dnsr.evilvibes.com/opennic.md
-
-URL: https://dnsr.evilvibes.com/parental-control.md
-
-URL: https://dnsr.evilvibes.com/public-resolvers.md
-
-URL: https://dnsr.evilvibes.com/onion-services.md
-
-URL: https://dnsr.evilvibes.com/relays.md
-
 Mirrors of Frank Denis' lists provided by Staticaly
 
 https://cdn.staticaly.com/gh/DNSCrypt/dnscrypt-resolvers/master/v3/opennic.md
