@@ -233,9 +233,9 @@ See chapter 'Making things go fast - IPv6 blocking' for [DNSmasq](http://www.the
 
 ### Control dnscrypt-proxy from the menu bar
 
-[Bitbar](https://getbitbar.com/) is a really nice tool to add very useful features to your macOS menu bar.
+[BitBar](https://github.com/matryer/bitbar) is a really nice tool to add very useful features to your macOS menu bar.
 
-This includes [dnscrypt-proxy switcher](https://getbitbar.com/plugins/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
+This includes [dnscrypt-proxy switcher](https://github.com/matryer/bitbar-plugins/blob/master/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
