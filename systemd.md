@@ -177,15 +177,15 @@ sudo systemctl stop dnscrypt-proxy.socket
 sudo systemctl disable dnscrypt-proxy.socket
 
 # Comment all systemd sockets options* found in both
-# files and reload systemd manager configuration
+# files and reload systemd configuration manager
 # to make sure systemd has read any changes
-# * e.g. `Also=dnscrypt-proxy.socket`
-# -----------------------------------------------------
+# (*e.g. `Also=dnscrypt-proxy.socket`)
+# ---------------------------------------------------
 sudo mousepad /lib/systemd/system/dnscrypt-proxy.service
 sudo mousepad /lib/systemd/system/dnscrypt-proxy-resolvconf.service
 sudo systemctl daemon-reload
 
-# Edit configuration file and add an address to
+# Edit configuration file and add an IP address to
 # the `listen_address` option, e.g. '127.0.0.1:53'
 # (however, it depends on User configuration)
 # -------------------------------------------------
@@ -200,7 +200,7 @@ sudo systemctl restart dnscrypt-proxy.service
 journalctl -u dnscrypt-proxy.service
 systemctl status dnscrypt-proxy.service
 ```
-**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide **ExecStart=** option etc.) but it seems, that this file is not needed when systemd socket activation is disabled. Anyway, there is no difference when `dnscrypt-proxy-resolvconf.service` is enalbed and used or not. It's up to you - you decide. A short discussion: see **2**.
+**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide **ExecStart=** option etc.) but it seems, that this file is not needed when systemd socket activation is disabled. Anyway, it seems, that there is not any difference if `dnscrypt-proxy-resolvconf.service` is enalbed or not. It's up to you - you decide. A short discussion: see **2**.
 
 1. https://github.com/DNSCrypt/dnscrypt-proxy/issues?q=systemd+socket
 2. https://github.com/DNSCrypt/dnscrypt-proxy/issues/1394
