@@ -275,11 +275,13 @@ and then restart `dnscrypt-proxy`.
 
 In order to install a new version, just replace the executable file (`dnscrypt-proxy`) with the new version, and restart the service.
 
-## Usage with systemd
+## Systemd sockets activation
 
-`dnscrypt-proxy` can be started with systemd.
+Some Linux distributions ship with a non-standard configuration using `systemd` to handle incoming sockets instead of `dnscrypt-proxy`.
 
-Since this is a complicated topic for experienced Linux users, there is a dedicated page: [dnscrypt-proxy with systemd](systemd).
+This is a complicated topic for experienced Linux users, with a dedicated page: [dnscrypt-proxy with systemd](systemd).
+
+If you are using the packages provided here, you can ignore this, unless you really know you want to use systemd sockets even if these are not recommended with `dnscrypt-proxy`.
 
 ## Automatic updates of the proxy
 
