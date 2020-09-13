@@ -57,3 +57,5 @@ The example configuration already includes some popular sources, that you can co
 Be aware that all 3rd party lists include false positives and obsolete entries. Using a few high-quality, well-maintained lists is always preferable to trying to create the biggest possible list.
 
 If an external source is unreachable or returns temporary errors, an existing output list will not be overwritten, so that the previous version can still be used. That behavior can be changed with the `--ignore-retrieval-failure` options.
+
+For automated background updates, the script can be run as a `cron` job.
