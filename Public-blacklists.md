@@ -30,14 +30,6 @@ An extensive and constantly updated set of blacklists, forwarding and cloaking r
 
 Maintained by [CNMan](https://github.com/CNMan).
 
-## DNSCrypt-Proxy v2 Blacklist Filter
-
-https://github.com/CHEF-KOCH/dnscrypt-proxy-blacklist-filter
-
-A regexp blacklist filter and IP filter list for dnscrypt-proxy v2.
-
-Updated monthly and maintained by [CHEF-KOCH](https://github.com/CHEF-KOCH).
-
 ## dnscrypt-lists
 
 https://github.com/zeffy/dnscrypt-lists
