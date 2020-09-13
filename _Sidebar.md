@@ -22,6 +22,7 @@
 - [Checking that your DNS traffic is encrypted](Checking)
 - [Automatic Updates](Updates)
 - [Server sources](DNS-server-sources)
+- [Combining blocklists](Combining-Blocklists)
 - [Public Blacklists and other configuration files](Public-blacklists)
 - [Building from source](building-from-source)
   - [Building the Android version on non Android OS](Building-the-Android-version-on-non-Android-OS)
