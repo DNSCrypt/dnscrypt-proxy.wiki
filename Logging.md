@@ -12,7 +12,7 @@ The configuration file includes a `[query_log]` section:
 
 ```toml
 [query_log]
-file = 'query.log'
+file = '/var/log/dnscrypt-proxy/query.log'
 format = 'tsv'
 ignored_qtypes = ['DNSKEY', 'NS']
 ```
