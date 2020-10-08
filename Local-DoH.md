@@ -12,6 +12,12 @@ openssl req -x509 -nodes -newkey rsa:2048 -days 5000 -sha256 -keyout \
   localhost.pem -out localhost.pem
 ```
 
+During generating a RSA private key, User will be aksed to answer various questions (vide `Country Name`, `Organization Name`, `Email Address` and so on) - however, mentioned input fields can be empty. Now, `localhost.pem` file should be copied to, placed in `/etc/dnscrypt-proxy/` directory. It's also a good idea to change file owner (only DNSCrypt-Proxy user should have access to such important file etc.):
+
+```# chown _dnscrypt-proxy localhost.pem```
+
+Please note, that `_dnscrypt-proxy` is a default user - in Debian GNU/Linux - created during DNSCrypt-Proxy installation process (please check `User=` option [in:] `/lib/systemd/system/dnscrypt-proxy.service` file).
+
 Next, edit the configuration file, look for the `local_doh` section and uncomment the relevant lines:
 
 ```toml
@@ -22,8 +28,16 @@ cert_file = "localhost.pem"
 cert_key_file = "localhost.pem"
 ```
 
-With the settings above, the URL of the local DoH server would be `https://127.0.0.1:3000/dns-query`.
+Now, `dnscrypt-proxy` should be restarted. With the settings above, the URL of the local DoH server would be `https://127.0.0.1:3000/dns-query`. Here is a small exception of the system logs:
 
+```
+[NOTICE] dnscrypt-proxy 2.0.44
+[NOTICE] Now listening to https://127.0.0.1:3000/dns-query [DoH]
+[INFO] [cloudflare] TLS version: 304 - Protocol: h2 - Cipher suite: 4865
+[NOTICE] [cloudflare] OK (DoH) - rtt: 54ms
+[NOTICE] Server with the lowest initial latency: cloudflare (rtt: 54ms)
+[NOTICE] dnscrypt-proxy is ready - live servers: 1
+```
 ### Serving external queries
 
 It is possible, but not recommended, to configure `local_doh` to listen to outside queries, for example:
