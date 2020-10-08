@@ -72,7 +72,11 @@ However, `dnscrypt-proxy`'s local DoH server can be configured in Firefox, so th
 After having set up the `local DoH` feature as documented above, open the DoH server full URL (ex: `https://127.0.0.1:3000/dns-query`) as a regular website with Firefox.
 
 The first time, the web browser will notice that the certificate is self-signed and complain about it.
-This is expected. Click "Advanced" and "I accept the risks". This is okay, you are only going to connect to your own machine.
+This is expected. Click "Advanced" and "I accept the risks". This is okay, you are only going to connect to your own machine. Please note, that without above step - without "accept the risk", using a DNS server to resolve the IP address of any website will be not working and there will be many TLS handshake error messages in system log files, such as - for example:
+
+```
+dnscrypt-proxy[13628]: http: TLS handshake error from 127.0.0.1:38984: remote error: tls: bad certificate
+```
 
 Next, type `about:config` in the URL bar, search for `trr` and make the following changes:
 
