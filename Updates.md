@@ -18,9 +18,12 @@ Initially make sure all the above requirements are met.
 
 Then to get this script to automatically run add this as a cron job under `root` using `sudo crontab -e` but, change the file path to the file path the script is saved.
 
-Run 'sudo crontab -e' in terminal.If running for the first time, it would ask you to choose an editor.
+Run 'sudo crontab -e' in terminal. If running for the first time, it would ask you to choose an editor. nano is the recommended one.
 
+Enter this command in a new line:
 `0 */12 * * * /path/dnscrypt-proxy-update.sh`
+
+replace 'path' with where you saved the dnscrypt-proxy-update.sh file.
 
 This script needs to be run as `root`.
 
