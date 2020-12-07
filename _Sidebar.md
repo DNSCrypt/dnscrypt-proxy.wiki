@@ -17,6 +17,7 @@
   - [Cloaking](Cloaking)
   - [Forwarding](Forwarding)
   - [Load-balancing options](Load-Balancing-Options)
+  - [Logging](Logging)
   - [Anonymized DNS](Anonymized-DNS)
   - [Built-in DoH server / Firefox ESNI](Local-DoH)
 - [Checking that your DNS traffic is encrypted](Checking)
