@@ -25,9 +25,62 @@ If the `file` property is not defined, no logs will be stored.
 
 The `tsv` format is a simple list of Tab-Separated Values, easy to parse but also easy to read.
 
-[`ltsv`](http://ltsv.org) is a structured format that is less human-readable, but simple to parse and usually a better fit for log processors.
+[`ltsv`](http://ltsv.org) is a structured format that is less human-readable, but has more information, is simple to parse and is usually a better fit for log processors.
 
 By default, all types of DNS queries are logged. In order to reduce the noise, the optional `ignored_qtypes` property can contain a list of record types to be ignored.
+
+## NX log
+
+The `[nx_log]` section:
+
+```toml
+[nx_log]
+file = 'nx.log`
+```
+
+can be used to log queries that were sent by clients to domains that don't exist.
+
+Such queries can be due to obsolete software, misconfigured software, or even by malware trying to call home. They are important to review from time to time.
+
+## Blocked names
+
+```toml
+[blocked_names]
+log_file = 'blocked-names.log`
+```
+
+This section can be used to log names that have been blocked using block lists.
+
+## Blocked IP addresses
+
+```toml
+[blocked_ips]
+log_file = 'blocked-ips.log'
+```
+
+Names for which at least one IP address matches a block list can be blocked. They can be logged by uncommenting the `log_file` line in the dedicated section.
+
+## Allowed names
+
+```toml
+[allowed_names]
+log_file = 'allowed-names.log'
+```
+
+The `[allowed_names]` section contains "exceptions": names that should not be blocked even though they may match block lists.
+
+Logging these is mainly only useful for debugging purposes.
+
+## Allowed IPs
+
+```toml
+[allowed_ips]
+log_file = 'allowed-ips.log'
+```
+
+Similarly, a set of IP addresses to never block can be provided. If at least one IP addreses in that list is present in a response, the response wil not be blocked.
+
+This can be logged, even though this is also mainly only useful for debugging purposes.
 
 ## Custom log format / log processors
 
