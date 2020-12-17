@@ -69,5 +69,6 @@ ads.*                 192.168.100.1
 ads.*                 192.168.100.2
 ads.*                 ::1
 ```
+### PS. Cloaking rule doesn't make domain have multiple IP, it just randomly select one IP of that domain per one query.
 
 # [Forwarding](Forwarding)
