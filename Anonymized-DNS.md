@@ -155,10 +155,10 @@ After applying above changes and restarting DNSCrypt-Proxy service, log and/or s
 [NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-bcn]
 ```
 
-Of course, there are some doubts. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_". Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy etc.
+Of course, there are some doubts. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_". Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy.
 
-Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such a server then DNS queries are practically obvious. On the other hand, using multiple providers means that no single provider can see all User DNS traffic etc.
+Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such a server then DNS queries are practically obvious. On the other hand, using multiple providers means that no single provider can see all User DNS traffic.
 
 The situation is completely different in the case of DNS servers, such as Google, CloudFlare or Quad9 where User can "_hide_" more "_preciselly_". But now, here comes the question of trust. Anyway, there are so many aspects but this is not the content of this post.
 
-The described configuration has been tested and verified.
+(_The described configuration has been tested and verified._)
