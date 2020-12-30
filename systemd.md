@@ -177,7 +177,7 @@ sudo systemctl stop dnscrypt-proxy.socket
 sudo systemctl disable dnscrypt-proxy.socket
 
 # Comment all systemd sockets options* found in both
-# files and reload systemd configuration manager
+# files and reload the systemd configuration manager
 # to make sure systemd has read any changes
 # (*e.g. `Also=dnscrypt-proxy.socket`)
 # ---------------------------------------------------
@@ -191,24 +191,23 @@ sudo systemctl daemon-reload
 # -------------------------------------------------
 sudo mousepad /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 
-# Restart DNSCrypt service and check if everything is okay			
-# (there shouldn't be any `WARNING` or `FATAL` messages and
-# information about wiring systemd TCP/UDP sockets
-# should be replaced with "Now listening on TCP/UDP" etc.)
-# ----------------------------------------------------------
+# Restart DNSCrypt-Proxy service (of course,
+# it's one of the most important command here)
+# ---------------------------------------------
 sudo systemctl restart dnscrypt-proxy.service
+
+# Now, check if everything is okay (there shouldn't be
+# any `WARNING` or `FATAL` messages and information about
+# wiring systemd TCP/UDP sockets should be replaced with
+# "Now listening on TCP/UDP" etc.)
+# --------------------------------------------------------
 journalctl -u dnscrypt-proxy.service
 systemctl status dnscrypt-proxy.service
 ```
-**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide **ExecStart=** option etc.) but it seems, that this file is not needed when systemd socket activation is disabled. Anyway, it seems, that there is not any difference with `dnscrypt-proxy-resolvconf.service` enabled or not. It's up to you - you decide. A short discussion: see **2**.
+**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide **ExecStart=** option etc.) but it seems, that this file is not needed when systemd socket activation is disabled and there is no difference with `dnscrypt-proxy-resolvconf.service` enabled or not. It's up to you - you decide. A short discussion: see **2**.
 
 1. https://github.com/DNSCrypt/dnscrypt-proxy/issues?q=systemd+socket
 2. https://github.com/DNSCrypt/dnscrypt-proxy/issues/1394
-
-For more informations about used commands, please check `man-pages`: 
-
-1. `systemctl(1)`
-2. `journalctl(1)`
 
 --
 
