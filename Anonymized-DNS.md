@@ -101,7 +101,7 @@ If you are seeing the `incompatible with anonymization` message even with compat
 
 ## Using servers and relays operated by different entities
 
-When using all available DNSCrypt servers (by default `server_names` option is commented out) with anonymization ("_DNS Anonymization is only compatible with servers supporting the DNSCrypt protocol_"), it may happen that the server will use its own `relay` (e.g. `bcn-dnscrypt` server and `anon-bcn` relay) when - for example - User will choose such `relay`. That's what should be avoided.
+When using all available DNSCrypt servers (by default `server_names` option is commented out) with anonymization ("_DNS Anonymization is only compatible with servers supporting the DNSCrypt protocol_"), it'a possible that the server will use its own relay (e.g. `bcn-dnscrypt` server and `anon-bcn` relay) when - for example - User will choose such relay for anonymization. That's what should be avoided.
 
 There is an important statement made above: "_You probably want relays and the servers they relay to, to be operated by different entities_ (...)" (please see "**Configuring anoymized DNS in dnscrypt-proxy**" subsection). It's a key information for a privacy oriented Users. So, how above goal can be achieved using Anonymized DNS?
 
@@ -110,9 +110,9 @@ It's relatively simple, because of `disabled_server_names` option, found in `dns
 
 **_CONFIGURATION_**
 
-At the beginning, User has to choose - for example - two servers, which also offer anonymized `relays`. Let's take for example: `'cs-fr` and `bcn-dnscrypt` servers. Because both servers will be avoided - they will be added to the `disabled_server_names` option, these Anonymized DNS relays can be used to reach servers: `anon-cs-fr` and `anon-bcn`. (NOTE: if it's about relays number, it seems, that two is a good choice; probably three is the biggest, suggested value).
+At the beginning, User has to choose - for example - two servers, which also offer anonymized relays. Let's take for example: `'cs-fr` and `bcn-dnscrypt` servers. Because both servers will be avoided - they will be added to the `disabled_server_names` option, these Anonymized DNS relays can be used to reach servers: `anon-cs-fr` and `anon-bcn`. (**NOTE:** if it's about relays number, it seems, that two is a good choice; probably three is the biggest, suggested value; more info needed!).
 
-Below is an example configuration with exceptions from `dnscrypt-proxy.toml` file. Please note, that DoH protocol is disabled so only DNSCrypt servers will be used.
+Below is an example configuration with exceptions from `dnscrypt-proxy.toml` file. Please note, that DoH protocol is disabled so only DNSCrypt-capable servers are used.
 
 ```
 # Servers from the "public-resolvers" source.
@@ -145,9 +145,9 @@ routes = [
 ]
 ```
 
-The important thing is that, with above configuration, there is no possibility to use server and relay operated by the same entities, which is very important from a privacy point of view. For even greater privacy, `skip_incompatible` option responsible for: "_skip resolvers incompatible with anonymization instead of using them directly_" (please see `example-dnscrypt-proxy.toml` file) is set to `true`.
+The most important thing: with above configuration, there is no possibility to use server and relay operated by the same entities, which is very important from a privacy point of view. For even greater privacy, `skip_incompatible` option responsible for: "_skip resolvers incompatible with anonymization instead of using them directly_" (please see `example-dnscrypt-proxy.toml` file) is set to `true`.
 
-Additionaly, load balancing strategy (see `lb_strategy` option) has been set to `random` - by default, it is commented out (DNSCrypt-Proxy ver. 2.0.44). It's a good solution, due to the large number of DNSCrypt servers available and because they will be choosed randomly etc. So, it also improves privacy, because DNS queries are spread across multiple providers/servers (which may provide additional protection).
+Additionaly, load balancing strategy (please see [`lb_strategy`](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options) description) has been set to `random` - by default, it is commented out (DNSCrypt-Proxy ver. 2.0.44). It's a good solution/strategy, due to the large number of DNSCrypt servers available and because they will be choosed randomly. So, it also improves privacy, because DNS queries are spread across multiple providers/servers (which may provide additional protection).
 
 After applying above changes and restarting DNSCrypt-Proxy service, log and/or status should contain the following information:
 
@@ -155,10 +155,10 @@ After applying above changes and restarting DNSCrypt-Proxy service, log and/or s
 [NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-bcn]
 ```
 
-Of course, there are some doubts. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_". Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy.
+Of course, there are some doubts. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_" in queries stream. Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy.
 
-Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such a server then DNS queries are practically obvious. On the other hand, using multiple providers means that no single provider can see all User DNS traffic.
+Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such server then DNS queries are practically obvious. On the other hand, using multiple providers means that no single provider can see all User DNS traffic.
 
-The situation is completely different in the case of DNS servers, such as Google, CloudFlare or Quad9 where User can "_hide_" more "_preciselly_". But now, here comes the question of trust. Anyway, there are so many aspects but this is not the content of this post.
+The situation seems to be completely different in the case of the bigger DNS servers/providers where User can "_hide_" more "_preciselly_". But now, here comes the question of **_Trust_**. Anyway, there are so many aspects that require description, closer look etc., but it's not the intention of this post.
 
 (_The described configuration has been tested and verified._)
