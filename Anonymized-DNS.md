@@ -108,34 +108,35 @@ There is an important statement made above: "_You probably want relays and the s
 It's relatively simple, because of `disabled_server_names` option, found in `dnscrypt-proxy.toml` file and used to define, declare server names to avoid, even if they match all criteria (vide `require_{dnssec,log,nofilter}` options).
 
 
-**_CONFIGURATION_**
+**● _CONFIGURATION_**
 
-At the beginning, User has to choose - for example - two servers, which also offer anonymized relays. Let's take for example: `'cs-fr` and `bcn-dnscrypt` servers. Because both servers will be avoided - they will be added to the `disabled_server_names` option, these Anonymized DNS relays can be used to reach servers: `anon-cs-fr` and `anon-bcn`. (**NOTE:** if it's about relays number, it seems, that two is a good choice; probably three is the biggest, suggested value; more info needed!).
+At the beginning, User has to choose - for example - two servers, which also offer anonymized relays. Let's take for example: `cs-fr` and `bcn-dnscrypt` servers. Because both servers will be not used anyway, these Anonymized DNS relays can be used to reach servers: `anon-cs-fr` and `anon-bcn`. (**NOTE:** if it's about relays number, it seems, that two is a good choice; probably three is the biggest, suggested value; more info needed!).
 
-Below is an example configuration with exceptions from `dnscrypt-proxy.toml` file. Please note, that DoH protocol is disabled so only DNSCrypt-capable servers are used.
+Below is an example configuration with exceptions from `dnscrypt-proxy.toml` file. Please note, that DoH protocol is disabled so only DNSCrypt-capable servers will be used.
 
 ```
 # Servers from the "public-resolvers" source.
 # (NOTE: this option must be commented out!)
-# --------------------------------------------
+# -------------------------------------------
 #server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
 
-# Server names to avoid
-# even if they match all criteria.
-# ---------------------------------
+# Server names to avoid even if
+# they match all criteria.
+# -----------------------------
 disabled_server_names = ['cs-fr', 'bcn-dnscrypt']
 
 # Server type to use.
-# --------------------
+# -------------------
 dnscrypt_servers = true
 doh_servers = false
 
-# Randomly choose server.
-# ------------------------
+# Determine which server will be
+# elected for every query.
+# ------------------------------
 lb_strategy = 'random'
 
 # Anonymized DNS section.
-# ------------------------
+# -----------------------
 skip_incompatible = true
 
 [anonymized_dns]
@@ -147,18 +148,18 @@ routes = [
 
 The most important thing: with above configuration, there is no possibility to use server and relay operated by the same entities, which is very important from a privacy point of view. For even greater privacy, `skip_incompatible` option responsible for: "_skip resolvers incompatible with anonymization instead of using them directly_" (please see `example-dnscrypt-proxy.toml` file) is set to `true`.
 
-Additionaly, load balancing strategy (please see [`lb_strategy`](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options) description) has been set to `random` - by default, it is commented out (DNSCrypt-Proxy ver. 2.0.44). It's a good solution/strategy, due to the large number of DNSCrypt servers available and because they will be choosed randomly. So, it also improves privacy, because DNS queries are spread across multiple providers/servers (which may provide additional protection).
+Additionaly, load balancing strategy (please see [`lb_strategy`](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options) description) has been set to `random` - by default, it is commented out (DNSCrypt-Proxy ver. 2.0.44). It's a good solution/strategy, due to the large number of DNSCrypt servers available and because they will be choosed randomly. Every DNS query, will go thru one of the many different resolvers. So, it also improves privacy, because DNS queries are spread across multiple providers/servers (which may provide additional protection).
 
-After applying above changes and restarting DNSCrypt-Proxy service, log and/or status should contain the following information:
+After applying above changes, restart DNSCrypt-Proxy service and check log and/or status - there should be the following information:
 
 ```
 [NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-bcn]
 ```
 
-Of course, there are some doubts. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_" in queries stream. Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy.
+Of course, beyond any doubt, there are some facts to consider. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_" in queries stream. Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy.
 
-Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such server then DNS queries are practically obvious. On the other hand, using multiple providers means that no single provider can see all User DNS traffic.
+Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such server then DNS queries are practically obvious for so-called "_observer_". On the other hand, using multiple providers means that no single provider can see all DNS traffic (none of them should have entire DNS activity).
 
-The situation seems to be completely different in the case of the bigger DNS servers/providers where User can "_hide_" more "_preciselly_". But now, here comes the question of **_Trust_**. Anyway, there are so many aspects that require description, closer look etc., but it's not the intention of this post.
+The situation seems to be completely different in the case of the bigger DNS servers/providers where User can "_hide_" more "_preciselly_". But now, here comes the question: do you **trust** them? Anyway, there are so many aspects that require closer look etc., but it's not the intention of this post.
 
 (_The described configuration has been tested and verified._)
