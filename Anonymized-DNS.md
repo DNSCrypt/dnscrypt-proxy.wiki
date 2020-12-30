@@ -101,7 +101,7 @@ If you are seeing the `incompatible with anonymization` message even with compat
 
 ## Using servers and relays operated by different entities
 
-When using all available DNSCrypt servers (by default `server_names` option is commented out) with anonymization ("_DNS Anonymization is only compatible with servers supporting the DNSCrypt protocol_"), it'a possible that the server will use its own relay (e.g. `bcn-dnscrypt` server and `anon-bcn` relay) when - for example - User will choose such relay for anonymization. That's what should be avoided.
+When using all available DNSCrypt servers (by default `server_names` option is commented out) with anonymization ("_DNS Anonymization is only compatible with servers supporting the DNSCrypt protocol_"), it's possible that the server will use its own relay (e.g. `bcn-dnscrypt` server and `anon-bcn` relay) when - for example - User will choose such relay for anonymization. That's what should be avoided.
 
 There is an important statement made above: "_You probably want relays and the servers they relay to, to be operated by different entities_ (...)" (please see "**Configuring anoymized DNS in dnscrypt-proxy**" subsection). It's a key information for a privacy oriented Users. So, how above goal can be achieved using Anonymized DNS?
 
