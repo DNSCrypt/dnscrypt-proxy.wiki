@@ -107,7 +107,10 @@ There is an important statement made above: "_You probably want relays and the s
 
 It's relatively simple, because of `disabled_server_names` option, found in `dnscrypt-proxy.toml` file and used to define, declare server names to avoid, even if they match all criteria (vide `require_{dnssec,log,nofilter}` options).
 
-Now, User has to choose - for example - two servers, which also offer anonymized `relays`. Let's take for example: `'cs-fr` and `bcn-dnscrypt` servers. Because both servers will be avoided - they will be added to the `disabled_server_names` option, these Anonymized DNS relays can be used to reach servers: `anon-cs-fr` and `anon-bcn`. (NOTE: if it's about relays number, it seems, that two is a good choice; probably three is the biggest, suggested value).
+
+**_CONFIGURATION_**
+
+At the beginning, User has to choose - for example - two servers, which also offer anonymized `relays`. Let's take for example: `'cs-fr` and `bcn-dnscrypt` servers. Because both servers will be avoided - they will be added to the `disabled_server_names` option, these Anonymized DNS relays can be used to reach servers: `anon-cs-fr` and `anon-bcn`. (NOTE: if it's about relays number, it seems, that two is a good choice; probably three is the biggest, suggested value).
 
 Below is an example configuration with exceptions from `dnscrypt-proxy.toml` file. Please note, that DoH protocol is disabled so only DNSCrypt servers will be used.
 
@@ -152,9 +155,9 @@ After applying above changes and restarting DNSCrypt-Proxy service, log and/or s
 [NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-bcn]
 ```
 
-Of course, there are some doubts. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_". Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such a server then DNS queries are practically obvious. On the other hand, using multiple providers means that no single provider can see all User DNS traffic etc.
+Of course, there are some doubts. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_". Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy etc.
 
-Summarizing: with a resolver, that doesn't get a lot of traffic Users can lost a lot of anonymity, privacy.
+Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such a server then DNS queries are practically obvious. On the other hand, using multiple providers means that no single provider can see all User DNS traffic etc.
 
 The situation is completely different in the case of DNS servers, such as Google, CloudFlare or Quad9 where User can "_hide_" more "_preciselly_". But now, here comes the question of trust. Anyway, there are so many aspects but this is not the content of this post.
 
