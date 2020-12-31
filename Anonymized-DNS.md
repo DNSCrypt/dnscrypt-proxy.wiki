@@ -101,11 +101,11 @@ If you are seeing the `incompatible with anonymization` message even with compat
 
 ## Using servers and relays operated by different entities
 
-While all available DNSCrypt servers are in use (by default `server_names` option is commented out) with anonymization ("_DNS Anonymization is only compatible with servers supporting the DNSCrypt protocol_") it's possible that such server will use its own relay (e.g. `bcn-dnscrypt` server and `anon-bcn` relay) if - for example - User will choose this relay for anonymization. That's what should be avoided.
+While all available DNSCrypt servers are in use (by default `server_names` option is commented out) with anonymization (vide "_DNS Anonymization is only compatible with servers supporting the DNSCrypt protocol_") it's possible that such server will use its own relay (e.g. `bcn-dnscrypt` server with `anon-bcn` relay) if - for example - User will choose such relay for anonymization. That's what should be avoided.
 
 There is an important statement made above: "_You probably want relays and the servers they relay to, to be operated by different entities_ (...)" (please see "**Configuring anoymized DNS in dnscrypt-proxy**" subsection). It's a key information for a privacy oriented Users. So, how above goal can be achieved using Anonymized DNS?
 
-It's relatively simple, because of `disabled_server_names` option - found in `dnscrypt-proxy.toml` file - used to define, declare server names to avoid, even if they match all criteria (vide `require_{dnssec,log,nofilter}` options).
+It's relatively simple, because there is a `disabled_server_names` option - found in the `dnscrypt-proxy.toml` file - used to define, declare server names to avoid, even if they match all criteria (vide `require_{dnssec,log,nofilter}` options).
 
 
 **● _CONFIGURATION:_**
@@ -148,7 +148,7 @@ routes = [
 
 The most important thing: with above configuration, there is no possibility to use server and relay operated by the same entities, which is very important from a privacy point of view. Also, `skip_incompatible` option responsible for: "_skip resolvers incompatible with anonymization instead of using them directly_" (please see `example-dnscrypt-proxy.toml` file) is set to `true`.
 
-Additionaly, load balancing strategy (please see [`lb_strategy`](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options) description) has been set to `random` - by default, it is commented out (DNSCrypt-Proxy ver. 2.0.44). It's a good solution/strategy, due to the large number of DNSCrypt servers available and because they will be choosed randomly. Every DNS query, will go thru one of the many different resolvers. So, it also improves privacy, because DNS queries are spread across multiple providers/servers (which may provide additional protection).
+Additionaly, load balancing strategy (please see [`lb_strategy`](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options) description) has been set to `random` - by default, it is commented out (DNSCrypt-Proxy ver. 2.0.44). It's a good solution/strategy, due to the large number of DNSCrypt servers available and because they will be choosed randomly. Every DNS query will go thru one of the many different resolvers. So, it also improves privacy, because DNS queries are spread across multiple providers/servers (which may provide additional protection).
 
 After applying above changes, restart DNSCrypt-Proxy service and check log and/or status - there should be the following information:
 
@@ -158,8 +158,8 @@ After applying above changes, restart DNSCrypt-Proxy service and check log and/o
 
 Of course, beyond any doubt, there are some facts to consider. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_" in queries stream. Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy.
 
-Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is the only user of such server then DNS queries are practically obvious for so-called "_observer_". On the other hand, using multiple providers means that no single provider can see all DNS traffic (none of them should have entire DNS activity).
+Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is only one of few users of such server then DNS queries are practically obvious for so-called "_observer_". On the other hand, using multiple providers means that no single provider can see all DNS traffic (none of them should have entire DNS activity).
 
-The situation seems to be completely different in the case of the bigger DNS servers/providers where User can "_hide_" more "_preciselly_". But now, here comes the question: do you **trust** them? Anyway, there are so many aspects that require closer look etc., but it's not the intention of this post.
+The situation seems to be completely different in the case of the biggests DNS servers/providers where User can "_hide_" more "_preciselly_". But now, here comes the question: **do you trust them**? Anyway, there are so many aspects that require closer look etc., but it's not the intention of this post.
 
 (_The described configuration has been tested and verified._)
