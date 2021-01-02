@@ -2,13 +2,13 @@
 
 ## Installation
 
-Example with FreeBSD/amd64 and version 2.0.39. Change accordingly depending on [current version and desired architecture](https://github.com/DNSCrypt/dnscrypt-proxy/releases).
+Example with FreeBSD/amd64 and version 2.0.45. Change accordingly depending on [current version and desired architecture](https://github.com/DNSCrypt/dnscrypt-proxy/releases).
 
 ```sh
 cd /tmp
-fetch -m https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.0.39/dnscrypt-proxy-freebsd_amd64-2.0.39.tar.gz
+fetch -m https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.0.45/dnscrypt-proxy-freebsd_amd64-2.0.45.tar.gz
 mkdir dnscrypt-proxy
-tar -zxf dnscrypt-proxy-freebsd_amd64-2.0.39.tar.gz -C dnscrypt-proxy
+tar -zxf dnscrypt-proxy-freebsd_amd64-2.0.45.tar.gz -C dnscrypt-proxy
 mv dnscrypt-proxy/freebsd-amd64/dnscrypt-proxy /usr/local/bin/dnscrypt-proxy
 chown root:wheel /usr/local/bin/dnscrypt-proxy
 chmod +x /usr/local/bin/dnscrypt-proxy
@@ -17,7 +17,7 @@ cp dnscrypt-proxy/freebsd-amd64/example-dnscrypt-proxy.toml /usr/local/etc/dnscr
 ```
 
 Edit the configuration `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml` to suit your needs.  
-(I would suggest `listen_addresses = ['127.0.0.1:5353']` to avoid conflicts with the regular Pfsense DNS services, in addition to your own preferences regarding which servers to use, etc.)
+(I would suggest `listen_addresses = ['127.0.0.1:5300']` to avoid conflicts with the regular Pfsense DNS services, in addition to your own preferences regarding which servers to use, etc.)
 
 
 ## Launching dnscrypt-proxy at boot
@@ -59,7 +59,7 @@ do-not-query-localhost: no
 
 forward-zone:
   name: "."
-  forward-addr: 127.0.0.1@5353
+  forward-addr: 127.0.0.1@5300
 
 ```
 
