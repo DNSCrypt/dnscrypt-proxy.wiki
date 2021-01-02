@@ -90,9 +90,6 @@ Instead of building blacklists from scratch, you can use some of the available o
 
 ### [Public blacklists](Public-blacklists)
 
-* https://firebog.net/
-* https://github.com/StevenBlack/hosts#list-of-all-hosts-file-variants
-
 Anybody can maintain a blacklist and share it online. Don't hesitate to do so, and to add links to that wiki page!
 
 ## Time-based filters
