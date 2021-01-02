@@ -60,3 +60,15 @@ https://github.com/notracking/hosts-blocklists/tree/master/dnscrypt-proxy
 
 Blocklist from actively maintained sources and automatically updated, cleaned, optimized and moderated on a daily basis. 
 
+## Steven Black lists
+
+https://github.com/StevenBlack/hosts#list-of-all-hosts-file-variants
+
+Consolidating and extending hosts files from several well-curated
+sources.
+
+## Firebog's big blocklist collection
+
+https://firebog.net
+
+A list of lists.
