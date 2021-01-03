@@ -78,9 +78,11 @@ If a resolver also acts as a relay, it's possible to use its regular stamp inste
 
 A wildcard (`*`) can be used instead of a server name in order to apply a set of relays to all servers. Only use this if you have `server_names` defined, with a small set of servers that don't overlap with relays.
 
+A wildcard can also be used as a relay (`via=["*"]`). In that case, the proxy will automatically choose the relays, selecting them by trying to avoid relays and servers to be on the same network.
+
 ## Caveats
 
-Relaying is currently incompatible with `cisco`, as this resolver doesn't implement DNSCrypt v2 yet, and doesn't support large queries.
+Relaying is currently incompatible with `cisco`, as this resolver doesn't correctly implement DNSCrypt yet, and doesn't support large queries.
 
 For each server, a random relay from the set is chosen when the proxy starts, and the same relay will be used until the proxy is restarted. Relay randomization and failover will be implemented in future versions.
 
@@ -96,70 +98,47 @@ Like DNSCrypt, this is an open specification: [Anonymized DNSCrypt specification
 
 Anonymization requires the ability to send large (fragmented) UDP packets.
 
-If you are seeing the `incompatible with anonymization` message even with compatible resolvers, it is likely that your router was mistakenly configured to block UDP fragments. You need to disable this option, that breaks the UDP protocol without any security benefits.
-
+If you are seeing the `incompatible with anonymization` or `couldn't be reached anonymously` messages even with compatible resolvers, it is likely that your router was mistakenly configured to block UDP fragments. You need to disable this option, that breaks the UDP protocol without any security benefits.
 
 ## Using servers and relays operated by different entities
 
-While all available DNSCrypt servers are in use (by default `server_names` option is commented out) with anonymization (vide "_DNS Anonymization is only compatible with servers supporting the DNSCrypt protocol_") it's possible that such server will use its own relay (e.g. `bcn-dnscrypt` server with `anon-bcn` relay) if - for example - User will choose such relay for anonymization. That's what should be avoided.
+Using a relay operated by the same entity as the server it relays to would defeat the purpose of anonymization. 
 
-There is an important statement made above: "_You probably want relays and the servers they relay to, to be operated by different entities_ (...)" (please see "**Configuring anoymized DNS in dnscrypt-proxy**" subsection). It's a key information for a privacy oriented Users. So, how above goal can be achieved using Anonymized DNS?
+When using wildcards, `dnscrypt-proxy` tries to choose relays so that they are not on the same network as the servers they relay to. However, this is very likely to be suboptimal from a performance and privacy perspective. A manual selection is always preferred.
 
-It's relatively simple, because there is a `disabled_server_names` option - found in the `dnscrypt-proxy.toml` file - used to define, declare server names to avoid, even if they match all criteria (vide `require_{dnssec,log,nofilter}` options).
+You may also leverage `disabled_server_names` to prevent servers operated by entities used by relays from being used. Here is an illustration of such configuration.
 
+In the following example, we have two servers, `cs-fr` and `bcn-dnscrypt`, that can also act as relays. We disable them as servers, and enable them as relays. 
 
-**● _CONFIGURATION:_**
+The relevant parts of the `dnscrypt-proxy.toml` file would be as follows:
 
-At the beginning, User has to choose - for example - two servers, which also offer anonymized relays. Let's take for example: `cs-fr` and `bcn-dnscrypt`. Because both servers will not be used anyway, these Anonymized DNS relays can be used: `anon-cs-fr` and `anon-bcn`. (**NOTE:** if it's about relays number, it seems, that two is a good choice; probably three is the biggest, suggested value; more info needed!).
-
-Below is an example configuration with exceptions from `dnscrypt-proxy.toml` file. Please note, that DoH protocol is disabled so only DNSCrypt-capable servers are used.
-
-```
-# Servers from the "public-resolvers" source.
-# (NOTE: this option must be commented out!)
-# -------------------------------------------
+```toml
+# Here, `server_names` is empty or commented out, so that all servers
+# matching filters can be used
 #server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
 
-# Server names to avoid even if
-# they match all criteria.
-# -----------------------------
+# Server names to disable, because we use them as relays
 disabled_server_names = ['cs-fr', 'bcn-dnscrypt']
 
-# Require servers.
-# ----------------
+# Filters
 dnscrypt_servers = true
 doh_servers = false
 
-# Load-balancing strategy (determine which
-# server will be selected for every query).
-# -----------------------------------------
-lb_strategy = 'random'
-
 # Anonymized DNS section.
 # -----------------------
-skip_incompatible = true
-
 [anonymized_dns]
 
 routes = [
    { server_name='*', via=['anon-cs-fr', 'anon-bcn'] }
 ]
+
+skip_incompatible = true
 ```
 
-The most important thing: with above configuration, there is no possibility to use server and relay operated by the same entities, which is very important from a privacy point of view. Also, `skip_incompatible` option responsible for: "_skip resolvers incompatible with anonymization instead of using them directly_" (please see `example-dnscrypt-proxy.toml` file) is set to `true`.
+With the above configuration, there is no possibility to use a server and a relay operated by the same entities, which is very important from a privacy point of view. Also, the `skip_incompatible` option skips resolvers incompatible with anonymization instead of using them directly (cf. the `example-dnscrypt-proxy.toml` file) when set to `true`.
 
-Additionaly, load balancing strategy (please see [`lb_strategy`](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options) description) has been set to `random` - by default, it is commented out (DNSCrypt-Proxy ver. 2.0.44). It's a good solution/strategy, due to the large number of DNSCrypt servers available and because they will be choosed randomly. Every DNS query will go thru one of the many different resolvers. So, it also improves privacy, because DNS queries are spread across multiple providers/servers (which may provide additional protection).
-
-After applying above changes, restart DNSCrypt-Proxy service and check log and/or status - there should be the following information:
+After applying above changes, restart the `dnscrypt-proxy` service and check the logs and/or status - there should be the following information:
 
 ```
 [NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-bcn]
 ```
-
-Of course, beyond any doubt, there are some facts to consider. For example, User has to decide whether it's better to spread DNS queries between multiple different servers, however often with no informations about its DNS traffic situation etc. If such traffic is relative small, then it's harder to, let say, "_hide_" in queries stream. Summarizing: with a resolver, that doesn't get a lot of traffic, Users can lost a lot of anonymity, privacy.
-
-Generally, such providers may provide smaller privacy/protection, because of less traffic to "_hide in_". If, for example, User is only one of few users of such server then DNS queries are practically obvious for so-called "_observer_". On the other hand, using multiple providers means that no single provider can see all DNS traffic (none of them should have entire DNS activity).
-
-The situation seems to be completely different in the case of the biggests DNS servers/providers where User can "_hide_" more "_preciselly_". But now, here comes the question: **do you trust them**? Anyway, there are so many aspects that require closer look etc., but it's not the intention of this post.
-
-(_The described configuration has been tested and verified._)
