@@ -128,7 +128,7 @@ readonly BASE_DIR="/opt"
 readonly TARG_DIR="${BASE_DIR}/dnscrypt-proxy"
 readonly LATEST_URL="https://api.github.com/repos/jedisct1/dnscrypt-proxy/releases/latest"
 readonly RESOLVERS_URL_PREFIX="https://download.dnscrypt.info/resolvers-list/v3/"
-
+readonly DNSCRYPT_PUBLIC_KEY="RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5"
 readonly LOCAL_VERSION=$("${TARG_DIR}/dnscrypt-proxy" -version)
 readonly REMOTE_VERSION=$(curl -sL "$LATEST_URL" | grep "tag_name" | head -1 | cut -d \" -f 4)
 
