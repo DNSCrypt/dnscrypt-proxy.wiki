@@ -194,7 +194,6 @@ Update() {
   fi
 
   if [ -x "$(command -v minisign)" ]; then
-    #curl --request GET -sL --url "${download_url}.minisig" --output "$workdir/${download_file}.minisig"
     download $BASE_DIR 644 ${DOWNLOAD_URL}.minisig
     minisign -Vm "${BASE_DIR}/${DNSCRYPT_TAR}" -P "$DNSCRYPT_PUBLIC_KEY"
     valid_file=$?
