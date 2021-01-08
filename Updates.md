@@ -214,19 +214,9 @@ Update() {
     mv -f ${BASE_DIR}/${DNSCRYPT_ARCH_TAR}/* ${TARG_DIR}/ &&
     chmod u+x "${TARG_DIR}/dnscrypt-proxy" &&
   Update-Resolv
-
-  updated_successfully=$?
   [ -f "${BASE_DIR}/${DNSCRYPT_TAR}" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}" 
   [ -f "${BASE_DIR}/${DNSCRYPT_ARCH_TAR}" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_ARCH_TAR}"
   [ -f "${BASE_DIR}/${DNSCRYPT_TAR}.minisig" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}.minisig"
-  if [ $updated_successfully -eq 0 ]; then
-    echo -e "$INFO DNSCrypt-proxy has been successfully updated!"
-    return 0
-  else
-    echo -e "$ERROR Unable to complete DNSCrypt-proxy update. Update has been aborted." >&2
-	
-    return 1
-  fi
 }
 
 Update-Resolv() {
@@ -238,6 +228,21 @@ Update-Resolv() {
     chown root:root ${TARG_DIR}/public-resolvers.md ${TARG_DIR}/public-resolvers.md.minisig ${TARG_DIR}/relays.md ${TARG_DIR}/relays.md.minisig ||
     ./dnscrypt-proxy -check && ./dnscrypt-proxy -service install 2>/dev/null || : &&
     ./dnscrypt-proxy -service restart || ./dnscrypt-proxy -service start
+  updated_successfully=$?
+  if [ $updated_successfully -eq 0 ] && [ "$1" == "0" ]; then
+    echo -e "$INFO DNSCrypt-proxy has been successfully updated!"
+    return 0
+  elif [ $updated_successfully -eq 1 ] && [ "$1" == "0" ]; then
+    echo -e "$ERROR Unable to complete DNSCrypt-proxy update. Update has been aborted." >&2
+    return 1
+  fi
+  if [ $updated_successfully -eq 0 ] && [ "$1" == "1" ]; then
+    echo -e "$INFO DNSCrypt-proxy Resolver files have been successfully updated!"
+    return 0
+  elif [ $updated_successfully -eq 1 ] && [ "$1" == "1" ]; then
+    echo -e "$ERROR Unable to complete DNSCrypt-proxy Resolver file update. Update has been aborted." >&2
+    return 1
+  fi
 }
 
 if [ ! -f "${TARG_DIR}/dnscrypt-proxy" ]; then
@@ -258,14 +263,8 @@ if [ "$LOCAL_VERSION" != "$REMOTE_VERSION" ]; then
   exit $?
 else
   Update-Resolv
-  updated_successfully=$?
-  if [ $updated_successfully -eq 0 ]; then
-    echo -e "$INFO DNSCrypt-proxy Resolver files have been successfully updated!"
-  else
-    echo -e "$ERROR Unable to complete DNSCrypt-proxy Resolver file update. Update has been aborted." >&2
-  fi
   echo -e "$INFO No new version available for DNSCrypt-proxy."
-  exit 0
+  exit $?
 fi
 
 ``` 
