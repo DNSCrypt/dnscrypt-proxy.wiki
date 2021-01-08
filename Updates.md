@@ -230,17 +230,17 @@ Update-Resolv() {
     ./dnscrypt-proxy -service restart || ./dnscrypt-proxy -service start
   updated_successfully=$?
   if [ $updated_successfully -eq 0 ] && [ "$1" == "0" ]; then
-    echo -e "$INFO DNSCrypt-proxy has been successfully updated!"
+    echo -e "$INFO DNSCrypt-proxy has been successfully updated! Resolver files have been checked!"
     return 0
   elif [ $updated_successfully -eq 1 ] && [ "$1" == "0" ]; then
-    echo -e "$ERROR Unable to complete DNSCrypt-proxy update. Update has been aborted." >&2
+    echo -e "$ERROR Unable to complete DNSCrypt-proxy update & check Resolver files. Update & check has been aborted." >&2
     return 1
   fi
   if [ $updated_successfully -eq 0 ] && [ "$1" == "1" ]; then
-    echo -e "$INFO DNSCrypt-proxy Resolver files have been successfully updated!"
+    echo -e "$INFO DNSCrypt-proxy Resolver files have been checked!"
     return 0
   elif [ $updated_successfully -eq 1 ] && [ "$1" == "1" ]; then
-    echo -e "$ERROR Unable to complete DNSCrypt-proxy Resolver file update. Update has been aborted." >&2
+    echo -e "$ERROR Unable to check DNSCrypt-proxy Resolver files. Check has been aborted." >&2
     return 1
   fi
 }
