@@ -213,7 +213,7 @@ Update() {
     mv -f "${TARG_DIR}/dnscrypt-proxy" "${TARG_DIR}/dnscrypt-proxy.old" &&
     mv -f ${BASE_DIR}/${DNSCRYPT_ARCH_TAR}/* ${TARG_DIR}/ &&
     chmod u+x "${TARG_DIR}/dnscrypt-proxy" &&
-  Update-Resolv
+  Update-Resolv 0
   [ -f "${BASE_DIR}/${DNSCRYPT_TAR}" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}" 
   [ -f "${BASE_DIR}/${DNSCRYPT_ARCH_TAR}" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_ARCH_TAR}"
   [ -f "${BASE_DIR}/${DNSCRYPT_TAR}.minisig" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}.minisig"
@@ -262,7 +262,7 @@ if [ "$LOCAL_VERSION" != "$REMOTE_VERSION" ]; then
   Update
   exit $?
 else
-  Update-Resolv
+  Update-Resolv 1
   echo -e "$INFO No new version available for DNSCrypt-proxy."
   exit $?
 fi
