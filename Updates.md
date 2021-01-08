@@ -261,10 +261,8 @@ else
   updated_successfully=$?
   if [ $updated_successfully -eq 0 ]; then
     echo -e "$INFO DNSCrypt-proxy Resolver files have been successfully updated!"
-    return 0
   else
     echo -e "$ERROR Unable to complete DNSCrypt-proxy Resolver file update. Update has been aborted." >&2
-    return 1
   fi
   echo -e "$INFO No new version available for DNSCrypt-proxy."
   exit 0
