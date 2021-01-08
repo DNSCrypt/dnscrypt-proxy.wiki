@@ -212,7 +212,7 @@ Update() {
     mv -f "${TARG_DIR}/dnscrypt-proxy" "${TARG_DIR}/dnscrypt-proxy.old" &&
     mv -f ${BASE_DIR}/${DNSCRYPT_ARCH_TAR}/* ${TARG_DIR}/ &&
     chmod u+x "${TARG_DIR}/dnscrypt-proxy" &&
-	Update-Resolv
+  Update-Resolv
 
   updated_successfully=$?
 
