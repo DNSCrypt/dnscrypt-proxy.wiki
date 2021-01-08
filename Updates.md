@@ -201,7 +201,7 @@ Update() {
     if [ $valid_file -ne 0 ]; then
       echo -e "$ERROR Downloaded file has failed signature verification. Update aborted." >&2
       [ -f "${BASE_DIR}/${DNSCRYPT_TAR}" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}" 
-      [ -f "${DOWNLOAD_URL}.minisig" ] && rm -Rf "${DOWNLOAD_URL}.minisig"
+      [ -f "${BASE_DIR}/${DNSCRYPT_TAR}.minisig" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}.minisig"
       return 1
     fi
   else
@@ -218,7 +218,7 @@ Update() {
   updated_successfully=$?
   [ -f "${BASE_DIR}/${DNSCRYPT_TAR}" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}" 
   [ -f "${BASE_DIR}/${DNSCRYPT_ARCH_TAR}" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_ARCH_TAR}"
-  [ -f "${DOWNLOAD_URL}.minisig" ] && rm -Rf "${DOWNLOAD_URL}.minisig"
+  [ -f "${BASE_DIR}/${DNSCRYPT_TAR}.minisig" ] && rm -Rf "${BASE_DIR}/${DNSCRYPT_TAR}.minisig"
   if [ $updated_successfully -eq 0 ]; then
     echo -e "$INFO DNSCrypt-proxy has been successfully updated!"
     return 0
