@@ -136,7 +136,7 @@ cd /etc/dnscrypt-proxy
 sudo cp dnscrypt-proxy.toml dnscrypt-proxy.toml.original  # non-idempotent
 ```
 
-In `dnscrypt-proxy.toml`, replace `listen_addresses = ['127.0.0.1:53']` with `listen_addresses = []`. For some reason, the package installs systemd sockets instead of standard sockets.
+In `dnscrypt-proxy.toml`, replace `listen_addresses = ['127.0.0.1:53']` with `listen_addresses = []` (by default, there shouldn't be any IP address in `listen_addresses` option). For some reason, the package installs systemd sockets instead of standard sockets (however, if User don't want to use such a method, systemd socket activation can be disabled (please check [Disable systemd socket activaction.](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/systemd#disable-systemd-socket-activation)).
 
 Further configuration changes can be made later as needed, but in order to help with troubleshooting, keep the changes to a minimum for now.
 
