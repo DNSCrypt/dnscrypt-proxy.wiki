@@ -10,7 +10,7 @@ On Unix systems, the following command will pause the proxy:
 pkill -STOP dnscrypt-proxy
 ```
 
-If applications cannot resolve anything any more, it probably means that all your DNS traffic was going through the proxy, and was therefore encrypted and authenticated.
+If applications cannot resolve anything now (e.g. no website is available and/or reachable), it probably means that all your DNS traffic was going through the proxy, and was therefore encrypted and authenticated.
 
 To resume execution, use the following command:
 
@@ -18,7 +18,7 @@ To resume execution, use the following command:
 pkill -CONT dnscrypt-proxy
 ```
 
-Alternatively, you can completely stop and restart it.
+Alternatively, you can completely stop and restart it (e.g. using systemd `systemctl(1)` utility or `service(8)` command etc).
 
 On Windows systems, you can stop/start the service.
 
@@ -55,4 +55,4 @@ IP 		  Hostname 		             ISP 		                   Country
 51.15.122.250 	  scaleway-ams.dnscrypt.info. 	     Scaleway 	            Amsterdam, Netherlands
 ```
 
-The output should contain informations about server or servers configured by User. If that's true and methods mentioned above (vide **_Block a domain_** or _**Enable query logging**_) works as described and have expected results then DNSCrypt-Proxy probably runs okay. (However, if DNS Leak test shows different IP address/server - e.g. of your ISP, it means that there is a leak).
+The output should contain informations about server or servers configured by the User. If that's true and methods mentioned above (vide **_Block a domain_** or _**Enable query logging**_) works as described and have expected results then DNSCrypt-Proxy probably runs okay. (However, if DNS Leak test shows different IP address/server - e.g. of your ISP, it means that there is a leak).
