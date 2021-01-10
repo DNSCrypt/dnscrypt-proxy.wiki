@@ -207,7 +207,7 @@ sudo systemctl restart dnscrypt-proxy.service
 journalctl -u dnscrypt-proxy.service
 systemctl status dnscrypt-proxy.service
 ```
-**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide **ExecStart=** option etc.) but it seems, that this file is not needed when systemd socket activation is disabled and there is no difference with `dnscrypt-proxy-resolvconf.service` enabled or not. A short discussion: see **2**.
+**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide `ExecStart=` option) but it seems, that this file is not needed when systemd socket activation is disabled and there is no difference with `dnscrypt-proxy-resolvconf.service` enabled or not. A short discussion: see **2**.
 
 1. https://github.com/DNSCrypt/dnscrypt-proxy/issues?q=systemd+socket
 2. https://github.com/DNSCrypt/dnscrypt-proxy/issues/1394
