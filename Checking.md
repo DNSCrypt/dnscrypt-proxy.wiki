@@ -55,4 +55,6 @@ IP 		  Hostname 		             ISP 		                   Country
 51.15.122.250 	  scaleway-ams.dnscrypt.info. 	     Scaleway 	            Amsterdam, Netherlands
 ```
 
-The output should contain informations about server or servers configured by the User (as in above example) or choosed by DNSCrypt-Proxy itself (based on available filters options in `dnscrypt-proxy.toml` file, e.g. `require_*`, `{doh,dnscrypt}_servers` etc.) If that's true and methods mentioned above (vide **_Block a domain_** or _**Enable query logging**_) works as described and have expected results then DNSCrypt-Proxy probably runs okay. (However, if DNS Leak test shows different IP address/server - e.g. of your ISP, it means that there is a leak).
+The output should contain informations about server or servers configured by the User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration via available filters in `dnscrypt-proxy.toml` file, e.g. `require_{dnssec,nolog,nofilter}`, `{doh,dnscrypt}_servers` options etc.) 
+
+If that's true and methods mentioned above (vide **_Block a domain_** or _**Enable query logging**_) works as described and have expected results then DNSCrypt-Proxy probably runs okay. (However, if DNS Leak test shows different IP address/server - e.g. of your ISP, it means that there is a leak).
