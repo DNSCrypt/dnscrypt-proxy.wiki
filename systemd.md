@@ -176,9 +176,9 @@ Here are commands used to achieve above goal. (Please note that this method has 
 sudo systemctl stop dnscrypt-proxy.socket
 sudo systemctl disable dnscrypt-proxy.socket
 
-# Edit and comment out all systemd socket options
-# (e.g. `Also=dnscrypt-proxy.socket`) found in both files.
-# --------------------------------------------------------
+# Edit and comment all systemd socket related options
+# (e.g. `#Also=dnscrypt-proxy.socket`) found in both files.
+# ---------------------------------------------------------
 sudo mousepad /lib/systemd/system/dnscrypt-proxy.service
 sudo mousepad /lib/systemd/system/dnscrypt-proxy-resolvconf.service
 
