@@ -28,7 +28,7 @@ The overhead is minimal. Unlike DoH where headers may still reveal a lot of info
 
 For relay operators, Anonymized DNSCrypt is less of a commitment than running a Tor node. Queries can only be relayed over UDP, they need to match a very strict format, amplification is impossible, and loops are prevented. Relays can essentially be only used for encrypted DNS traffic.
 
-## Configuring anoymized DNS in `dnscrypt-proxy`
+## Configuring anonymized DNS in `dnscrypt-proxy`
 
 This requires a fairly recent version of `dnscrypt-proxy`. Support for Anonymized DNSCrypt was introduced in version 2.0.29.
 
