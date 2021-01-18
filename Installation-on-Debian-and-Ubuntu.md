@@ -20,7 +20,7 @@ Version 2.x of [**DNSCrypt-Proxy**](https://github.com/jedisct1/dnscrypt-proxy) 
 
 #### Adding Repository
 
-> **NB!** This overwrites existing files.  Be sure to check for old files.
+> **Note:** This overwrites existing files.  Be sure to check for old files.
 
 ##### Debian Testing
 
@@ -78,23 +78,6 @@ And complete the setup with a reboot.
 ### Ubuntu
 
 DNSCrypt-Proxy 2.x is included in Ubuntu 18.10+ repositories, install it with `sudo apt install dnscrypt-proxy`
-
-
-#### Ubuntu PPA
-
-For older Ubuntu versions, or if you need newer DNSCrypt-Proxy version than included in Ubuntu repositories, you can use PPA:
-
-```sh
-sudo add-apt-repository ppa:shevchuk/dnscrypt-proxy && \
-sudo apt update && \
-sudo apt install dnscrypt-proxy
-```
-
-The package installs its custom set of systemd configuration files; issues should be directly reported to the PPA maintainer.
-
-The package also includes dnsmasq config file to make it use dnscrypt-proxy (see `/etc/dnsmasq.d/dnscrypt-proxy`). If dnsmasq is not used on your system, this file doesn't affect anything.
-
-The same package should also work fine on Debian.
 
 ## Configuration
 
