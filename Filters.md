@@ -3,7 +3,7 @@
 * [A note on whitelists](#a-note-on-whitelists)
 * [Public blacklists](#public-blacklists)
 * [Time-based filters](#time-based-filters)
-* [DNS rebind protection](#dns-rebind-protection)
+* [DNS rebinding protection](#dns-rebinding-protection)
 
 ## Introduction
 
@@ -154,15 +154,15 @@ would block Youtube only between 23:00 and 7:00.
 
 In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blacklisted, and time-based exceptions will be defined in the whitelist.
 
-## DNS rebind protection
-`dnscrypt-proxy` can perform [DNS rebind protection](https://en.wikipedia.org/wiki/DNS_rebinding#Protection) with its IP blacklist feature. Add the following entries to your `ip-blacklist.txt` file:
+## DNS rebinding protection
+`dnscrypt-proxy` can perform [DNS rebinding protection](https://en.wikipedia.org/wiki/DNS_rebinding#Protection) with its IP blacklist feature. Add the following entries to your `ip-blacklist.txt` file:
 
 ```sh
-# Localhost rebind protection
+# Localhost rebinding protection
 0.0.0.0
 127.0.0.*
 
-# RFC1918 rebind protection
+# RFC1918 rebinding protection
 10.*
 172.16.*
 172.17.*
@@ -182,10 +182,10 @@ In order to only allow access to some domains at specific times or on specific d
 172.31.*
 192.168.*
 ```
-**Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebind protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can whitelist the relevant domain(s). In the case of Plex, add `plex.direct` to `whitelist.txt`. Captive portal domains which resolve to private addresses can also be whitelisted in the same way.
+**Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebinding protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can whitelist the relevant domain(s). In the case of Plex, add `plex.direct` to `whitelist.txt`. Captive portal domains which resolve to private addresses can also be whitelisted in the same way.
 
-### Rebind protection testing
-Test DNS rebind protection with `nslookup` or `dig`:
+### Rebinding protection testing
+Test DNS rebinding protection with `nslookup` or `dig`:
 ```sh
 nslookup net4.rebindtest.com        # not blocked, should return 4.4.4.4
 nslookup net10.rebindtest.com       # 10.0.0.1 blocked
