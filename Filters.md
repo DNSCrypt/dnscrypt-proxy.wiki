@@ -195,4 +195,10 @@ nslookup net192.rebindtest.com      # 192.168.0.1 blocked
 nslookup phishing.testcategory.com  # 0.0.0.0 blocked (this IP is returned only when using cloudflare-security/family DNS)
 nslookup nudity.testcategory.com    # 0.0.0.0 blocked (this IP is returned only when using cloudflare-family DNS)
 ```
+
+### Further reading/research
+[State of DNS Rebinding - DEF CON 27](https://bit.ly/Singularity_Defcon27)
+
+[Singularity of Origin - A DNS rebinding attack framework](https://github.com/nccgroup/singularity)
+
 # [Cloaking](Cloaking)
