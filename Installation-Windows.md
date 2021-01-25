@@ -53,38 +53,38 @@ Does it look like it started properly? If not, try to find out why. Here are som
 
 No errors? Amazing!
 
-Don't close the terminal window yet. We're going to change the system DNS settings.
-
 ### Step 3: change the system DNS settings
 
-Open the network settings, and in the TCP/IP panel, if it's automatically, change it to manually, if it's manually, remove all existing DNS IP addresses (backup first), and then set it to `127.0.0.1`.
-
-Furthermore, you will prefer to add a secondary DNS to allow `dnscrypt-proxy` to use it at startting up to retrieve the initial resolvers. For example the one chosen as DNS fallback inside the dnscrypt-proxy.toml configuration file, '9.9.9.9', or the one you prefer.
-
-Back to the command-line. If dnscrypt-proxy is running, hit `Control` and `C` in the terminal window to stop it. And then to launch the server in an extra window, run:
+If dnscrypt-proxy is running, hit `Control` and `C` in the terminal window to stop it. And then to launch the server in an extra window, run:
 ```bat
 start dnscrypt-proxy
 ```
 
-Switch to your previous terminal window. Let's check that everything works by sending a first query using dnscrypt-proxy:
+Switch to your previous terminal window. Let's check that everything works by sending a first query using `dnscrypt-proxy`:
 
 ```bat
 dnscrypt-proxy -resolve example.com
 ```
 
-Looks like it was successfully able to resolve `example.com`? Sweet! Try a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
+Looks like it was successfully able to resolve `example.com`? Sweet!
 
-If anything ever goes wrong and you want to revert everything, open the network preferences pane, and delete all the DNS addresses you manually entered.
+It's time to change your system DNS settings.
+
+Open the network settings, and in the TCP/IP panel, if it's automatically, change it to manually, if it's manually, remove all existing DNS IP addresses (backup first), and then set it to `127.0.0.1`.
+
+Furthermore, you will prefer to add a secondary DNS to allow `dnscrypt-proxy` to use it at startting up to retrieve the initial resolvers. For example the one chosen as DNS fallback inside the `dnscrypt-proxy.toml` configuration file, '9.9.9.9', or the one you prefer. It's also useful when `dnscrypt-proxy` is out of service.
+
+Try a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
+
+If anything ever goes wrong, you can revert the settings (with the backup).
 
 ### Step 4: Tweak the configuration file
-
-Hit `Control` and `C` in the `dnscrypt-proxy` terminal window to stop it.
 
 The `dnscrypt-proxy.toml` file has plenty of options you can tweak. Tweak them if you like. But tweak them one by one, so that if you ever screw up, you will know what exact change made this happen.
 
 The message `bare keys cannot contain '\n'` typically means that there is a syntax error in the configuration file.
 
-Type `start dnscrypt-proxy` to start the server, and `Control`-`C` to stop it. Test, tweak, stop, test, tweak, stop until you are satisfied.
+Hit `Control` and `C` in the `dnscrypt-proxy` terminal window when you need to stop/restart it, type `start dnscrypt-proxy` to start the server, and test. Tweak, restart, test, tweak, restart, test until you are satisfied.
 
 Are you satisfied? Good, let's jump to step 5!
 
@@ -141,6 +141,7 @@ Want to completely delete that thing?
 ## Upgrading
 
 In order to install a new version, just stop the service, replace the executable file (`dnscrypt-proxy`) with the new version, and start the service again.
+A few versions may need you upgrade the settings. It's rare.
 
 ## Troubleshooting
 
