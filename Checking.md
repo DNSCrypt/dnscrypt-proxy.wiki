@@ -47,12 +47,14 @@ Another thing User can do, to verify if DNSCrypt-Proxy works is to perform simpl
 
 Below is an example output of an extended DNS Leak test, with three servers configured via `server_names` option found in `dnscrypt-proxy.toml` file. Here they are: **meganerd** (DNSCrypt server by MegaNerd.nl, hosted in Amsterdam), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com, maintained by Frank Denis) and **doh-fi-snopyta** (DoH Server in Finland, run by Noah Seefried).
 
-```
-IP 		  Hostname 		             ISP 		                   Country
---------------------------------------------------------------------------------------------------
-209.250.241.25 	  jarjar.meganerd.nl. 	             Choopa, LLC 	    Amsterdam, Netherlands
-212.47.228.136 	  scaleway-fr.dnscrypt.info. 	     Scaleway 	                            France
-95.216.24.230 	  95.216.24.230. 	             Hetzner Online GmbH 	 Helsinki, Finland 
+```sh
+,-------------------------------------------------------------------------------------------------.
+| IP 		  | Hostname 		         | ISP 		         | Country                |
+'-------------------------------------------------------------------------------------------------'
+| 209.250.241.25  |  jarjar.meganerd.nl. 	 | Choopa, LLC 	         | Amsterdam, Netherlands |
+| 212.47.228.136  |  scaleway-fr.dnscrypt.info.  | Scaleway 	         | France                 |
+| 95.216.24.230   |  95.216.24.230. 	         | Hetzner Online GmbH   | Helsinki, Finland      |
+`-------------------------------------------------------------------------------------------------'
 ```
 
 The output should contain informations about server or servers configured by User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration via available filters in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}`, and `{doh,dnscrypt}_servers` options etc.) 
