@@ -51,12 +51,14 @@ Below is an example output of an extended DNS Leak test, with three servers conf
 ,-------------------------------------------------------------------------------------------------.
 | IP 		  | Hostname 		         | ISP 		         | Country                |
 '-------------------------------------------------------------------------------------------------'
-| 209.250.241.25  |  jarjar.meganerd.nl. 	 | Choopa, LLC 	         | Amsterdam, Netherlands |
-| 212.47.228.136  |  scaleway-fr.dnscrypt.info.  | Scaleway 	         | France                 |
-| 95.216.24.230   |  95.216.24.230. 	         | Hetzner Online GmbH   | Helsinki, Finland      |
+| 209.250.241.25    jarjar.meganerd.nl. 	   Choopa, LLC 	           Amsterdam, Netherlands |
+| 212.47.228.136    scaleway-fr.dnscrypt.info.     Scaleway 	           France                 |
+| 95.216.24.230     95.216.24.230. 	           Hetzner Online GmbH     Helsinki, Finland      |
 `-------------------------------------------------------------------------------------------------'
 ```
 
 The output should contain informations about server or servers configured by User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration via available filters in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}`, and `{doh,dnscrypt}_servers` options etc.) 
 
 If DNS Leak test shows/points to configured servers and methods mentioned above (vide **_Block a domain_** or _**Enable query logging**_) works as described and have expected results then DNSCrypt-Proxy probably runs okay. (However, if DNS Leak test shows different IP address/server - e.g. of your **ISP**, it - probably - means, that there is a leak and something is wrong).
+
+**NOTE:** It seems to be a good idea, to redo DNS Leak test, especially after software (e.g. related with networking etc.), system or web browser updates. We cannot be one hundred percent sure, that if today there isn't a DNS Leak, there won't be one tomorrow.
