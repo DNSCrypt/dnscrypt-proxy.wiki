@@ -18,7 +18,7 @@ To resume execution, use the following command:
 pkill -CONT dnscrypt-proxy
 ```
 
-Alternatively, you can completely stop and restart it (e.g. using systemd `systemctl(1)` utility or `service(8)` command etc).
+Alternatively, you can completely stop and restart service, using e.g. systemd `systemctl(1)` utility (which is the service manager found in distributions, that have made the switch to systemd) or `service(8)` command (which works even for distributions, that have migrated to systemd).
 
 On Windows systems, you can stop/start the service.
 
