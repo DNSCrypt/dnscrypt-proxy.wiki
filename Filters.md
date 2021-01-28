@@ -185,20 +185,20 @@ In order to only allow access to some domains at specific times or on specific d
 **Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebinding protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can whitelist the relevant domain(s). In the case of Plex, add `plex.direct` to `whitelist.txt`. Captive portal domains which resolve to private addresses can also be whitelisted in the same way.
 
 ### Rebinding protection testing
+
 Test DNS rebinding protection with `nslookup` or `dig`:
+
 ```sh
 nslookup net4.rebindtest.com        # not blocked, should return 4.4.4.4
 nslookup net10.rebindtest.com       # 10.0.0.1 blocked
 nslookup net127.rebindtest.com      # 127.0.0.1 blocked
 nslookup net172.rebindtest.com      # 172.16.0.1 blocked
 nslookup net192.rebindtest.com      # 192.168.0.1 blocked
-nslookup phishing.testcategory.com  # 0.0.0.0 blocked (this IP is returned only when using cloudflare-security/family DNS)
-nslookup nudity.testcategory.com    # 0.0.0.0 blocked (this IP is returned only when using cloudflare-family DNS)
 ```
 
-### Further reading/research
-[State of DNS Rebinding - DEF CON 27](https://bit.ly/Singularity_Defcon27)
+Further reading/research:
 
-[Singularity of Origin - A DNS rebinding attack framework](https://github.com/nccgroup/singularity)
+* [State of DNS Rebinding - DEF CON 27](https://bit.ly/Singularity_Defcon27)
+* [Singularity of Origin - A DNS rebinding attack framework](https://github.com/nccgroup/singularity)
 
 # [Cloaking](Cloaking)
