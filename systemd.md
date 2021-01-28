@@ -150,7 +150,7 @@ DeferAcceptSec=1
 WantedBy=sockets.target
 ```
 
-Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf`. It seems, that using following commands is also sufficient:
+Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf`. It seems, that using following commands are also sufficient:
 
 ```
 sudo systemctl start dnscrypt-proxy.socket
