@@ -95,6 +95,8 @@ And now, for something intense, go to the dnscrypt-proxy directory, and type:
 ./dnscrypt-proxy
 ```
 
+#### Troubleshooting
+
 Does it look like it started properly? If not, try to find out why. Here are some hints:
 
 * `dnscrypt-proxy.toml: no such file or directory`: copy the example configuration file as `dnscrypt-proxy.toml` as documented above.
