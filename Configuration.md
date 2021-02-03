@@ -40,7 +40,7 @@ server_names = ['exampledns']
 
 If you start `dnscrypt-proxy` with this configuration, it will complain about not knowing anything about `exampledns`.
 
-Fair enough, what `exampledns` is hasn't been defined anywhere yet.
+Fair enough, what if `exampledns` hasn't been defined anywhere yet.
 
 Edit the file again, and scroll all the way down to the `[static]` section:
 
