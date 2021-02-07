@@ -152,7 +152,15 @@ For example, the following rule in a blacklist config file (i.e. `dnscrypt-black
 
 would block Youtube only between 23:00 and 7:00.
 
-In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blacklisted, and time-based exceptions will be defined in the whitelist.
+In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blacklisted, and time-based exceptions will be defined in the allowlist.
+
+## Allowlist-only
+
+`dnscrypt-proxy` can also be configured to block everything, except domains that have been explicitly allowed.
+
+In order to do so:
+* block all domains with a `blocked-names.txt` file that only contains `*.*`
+* add domains to allow in the `allowed-names.txt` file.
 
 ## DNS rebinding protection
 `dnscrypt-proxy` can perform [DNS rebinding protection](https://en.wikipedia.org/wiki/DNS_rebinding#Protection) with its IP blacklist feature. Add the following entries to your `ip-blacklist.txt` file:
