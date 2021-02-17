@@ -110,15 +110,23 @@ server_names = []
 require_dnssec = true
 ```
 
-`cisco` will not be used even if found in the sources, because it doesn't support DNSSEC.
+`maria` will not be used even if found in the sources, because it doesn't support DNSSEC.
 
 But adding explicit names instead of letting the proxy find the fastest among all choices automatically:
 
 ```toml
-server_names = ['cisco', 'cisco-ipv6']
+server_names = ['maria', 'maria-ipv6']
 ```
 
 will use the listed set of resolvers, no matter what the filters are.
+
+## Disabling servers by name
+
+No matter what features they support, one or more servers can also be excluded from automatic selection:
+
+```toml
+disabled_server_names = ['galland', 'galland-ipv6']
+```
 
 ## Where to find more sources?
 
