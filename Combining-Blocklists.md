@@ -14,8 +14,8 @@ Named `generate-domains-blocklist.py`, the tool requires a Python interpreter. P
 
 The script is included in the `dnscrypt-proxy` source code in the `utils` directory. It can also be downloaded directly here:
 
-- [`generate-domains-blocklist.py`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/utils/generate-domains-blocklists/generate-domains-blocklist.py)
-- [example configuration files](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/utils/generate-domains-blocklists/generate-domains-blocklist.py)
+- [`generate-domains-blocklist.py`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/utils/generate-domains-blocklist/generate-domains-blocklist.py)
+- [example configuration files](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/utils/generate-domains-blocklist/generate-domains-blocklist.py)
 
 It can be run with the `python3 generate-domains-blocklist.py` command, followed by relevant parameters.
 
@@ -48,7 +48,7 @@ The most common usage pattern is simply:
 python3 generate-domains-blocklist.py -o blocklist.txt
 ```
 
-which will load its configuration from a [`domains-blocklist.conf`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/utils/generate-domains-blocklists/domains-blocklist.conf) configuration file.
+which will load its configuration from a [`domains-blocklist.conf`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/utils/generate-domains-blocklist/domains-blocklist.conf) configuration file.
 
 Edit that configuration file to include a combination of local (starting with `file:`) files and remote (starting with `https://`) lists.
 
