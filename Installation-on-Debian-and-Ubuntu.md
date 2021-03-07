@@ -183,7 +183,7 @@ sudo nano /lib/systemd/system/dnscrypt-proxy.socket
 ## Test
 
 ```sh
-dnscrypt-proxy -resolve github.com
+dnscrypt-proxy -resolve github.com -config /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 dig dnscrypt.info | grep SERVER # Must show matching nameserver, e.g. 127.0.0.1#53, in resolv.conf
 ping -c1 google.com # Should show matching IP and ping successfully
 sudo tcpdump -n dst port 443 # Should show specific resolver if it is not rotating
