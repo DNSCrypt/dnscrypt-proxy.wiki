@@ -246,11 +246,13 @@ However, it is still possible, that setting `immutable` flag will be not possibl
 nameserver 127.0.0.1
 options edns0
 ```
-Save and close file. Please note, that IP address used in Debian (and hence in Ubuntu) package is `127.0.2.1`, but it can be changed; see `Listen{Stream,Datagram}` options [in:] `dnscrypt-proxy.socket` file. (If it's about **EDNS0**, please remeber, that "_DNS query packets with EDNS0 extension are not compatible with non-EDNS0 DNS servers. The option must be used only when all the DNS servers listed in nameserver lines are able to handle EDNS0 extension_". For more informations, please check "_RFC 2671 - Extension Mechanisms for DNS (EDNS0)_"; https://tools.ietf.org/html/rfc2671)
+Save and close file. Please note, that IP address used in Debian (and hence in Ubuntu) package is `127.0.2.1`, but it can be easily changed via `Listen{Stream,Datagram}` options [in:] `dnscrypt-proxy.socket` file etc. (Additionaly, when it comes to EDNS0 extension, please check "_RFC 2671 - Extension Mechanisms for DNS (EDNS0)_"; https://tools.ietf.org/html/rfc2671).  
 
-(For additional informations, check `man resolvconf` and `libc` section [in:] **CONSUMERS OF NAMESERVER INFORMATION**). Finally, reboot computer - it seems to be the best method or restart networking/resolvconf (via `service(8)` or `systemctl(1)` commands) and check `/etc/resolv.conf` file again.
+Finally, reboot computer - it seems to be the best method - or restart networking/resolvconf (by using `service(8)` or `systemctl(1)` commands) and then check `/etc/resolv.conf` file again.
 
-There is one more method: edit `/etc/dhcp/dhclient.conf` (in Debian-based distributions) file and remove `domain-name, domain-name-servers, domain-search` from the `request` line. However, according to Debian Wiki: _"(...) this only works on some networks, and not on others. If the DHCP server sends unsolicited domain-name-servers (et al.) responses, dhclient will still heed them, and will still overwrite the resolv.conf file."_ [1]. Users can also check `prepend domain-name-servers` option (see `man dhclient.conf` for more informations).
+There is one more method: edit `/etc/dhcp/dhclient.conf` (in Debian-based distributions) file and remove `domain-name, domain-name-servers, domain-search` from the `request` line. However please remember, that according to Debian Wiki: _"(...) this only works on some networks, and not on others. If the DHCP server sends unsolicited domain-name-servers (et al.) responses, dhclient will still heed them, and will still overwrite the resolv.conf file."_ [1]. 
+
+Because the problems with the `/etc/resolv.conf` file can be different, it is worth read, among others things, man pages for `dhclient.conf` (see especially `prepend domain-name-servers` option), `resolvconf` and `libc` section [in:] **CONSUMERS OF NAMESERVER INFORMATION**.
 
 [1] see _"Modifying /etc/dhcp/dhclient.conf"_ [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf)
 
