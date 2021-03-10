@@ -246,7 +246,7 @@ However, it is still possible, that setting `immutable` flag will be not possibl
 nameserver 127.0.0.1
 options edns0
 ```
-Save and close file. Please note, that IP address used in Debian (and hence in Ubuntu) package is `127.0.2.1`, but it can be easily changed via `Listen{Stream,Datagram}` options [in:] `dnscrypt-proxy.socket` file etc. (Additionaly, when it comes to EDNS0 extension, please check "_RFC 2671 - Extension Mechanisms for DNS (EDNS0)_"; https://tools.ietf.org/html/rfc2671).  
+Save and close file. Please note, that IP address used in Debian (and hence in Ubuntu) package is `127.0.2.1`, but it can be easily changed via `Listen{Stream,Datagram}` options [in:] `dnscrypt-proxy.socket` file etc. (Additionaly, when it comes to **EDNS0** extension, please check "_RFC 2671 - Extension Mechanisms for DNS (EDNS0)_"; https://tools.ietf.org/html/rfc2671).  
 
 Finally, reboot computer - it seems to be the best method - or restart networking/resolvconf (by using `service(8)` or `systemctl(1)` commands) and then check `/etc/resolv.conf` file again.
 
