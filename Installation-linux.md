@@ -252,7 +252,7 @@ Finally, reboot computer - it seems to be the best method - or restart networkin
 
 There is one more method: edit `/etc/dhcp/dhclient.conf` (in Debian-based distributions) file and remove `domain-name, domain-name-servers, domain-search` from the `request` line. However please remember, that according to Debian Wiki: _"(...) this only works on some networks, and not on others. If the DHCP server sends unsolicited domain-name-servers (et al.) responses, dhclient will still heed them, and will still overwrite the resolv.conf file."_ [1]. 
 
-Because the problems with the `/etc/resolv.conf` file can be different, it is worth read, among others things, man pages for `dhclient.conf` (see especially `prepend domain-name-servers` option), `resolvconf` and `libc` section [in:] **CONSUMERS OF NAMESERVER INFORMATION**.
+Because the problems with the `/etc/resolv.conf` file can be different, it is worth read, among other things, man pages for `dhclient.conf` (see especially `prepend domain-name-servers` option), `resolvconf` and `libc` section [in:] **"CONSUMERS OF NAMESERVER INFORMATION"**.
 
 [1] see _"Modifying /etc/dhcp/dhclient.conf"_ [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf)
 
