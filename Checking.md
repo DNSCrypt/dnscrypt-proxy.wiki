@@ -28,7 +28,7 @@ sudo systemctl restart dnscrypt-proxy
 sudo service dnscrypt-proxy stop
 ​sudo service dnscrypt-proxy start
 ​sudo service dnscrypt-proxy restart
-```sh
+```
 
 On Windows systems, User can achieve similar results, simply by closing and start application again. There is also popular "Task Manager" (to open, press `Ctrl+Alt+Delete` and click "Task Manager" on the screen or just press `Ctrl+Shift+Esc`) where User can close application and then start it again etc.
 
