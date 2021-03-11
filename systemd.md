@@ -188,25 +188,25 @@ sudo mousepad /lib/systemd/system/dnscrypt-proxy-resolvconf.service
 
 # Reload the systemd configuration manager to make
 # the new changes available (this command should be
-# used every time user modify the service file).
+# used every time user modify the `.service` file).
 # -------------------------------------------------
 sudo systemctl daemon-reload
 
-# Edit configuration file and add an IP address to
-# the `listen_address` option, e.g. '127.0.0.1:53'
-# (however, it depends on User configuration).
-# ------------------------------------------------
+# Edit configuration file, add an IP address and port
+# number ('IP:port' format) to the `listen_address`
+# option, e.g. '127.0.0.1:53' (however, it depends on
+# User configuration).
+# ---------------------------------------------------
 sudo mousepad /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 
-# Restart DNSCrypt-Proxy service (of course, it's
-# one of the most important command here).
-# -----------------------------------------------
+# Restart DNSCrypt-Proxy service.
+# -------------------------------
 sudo systemctl restart dnscrypt-proxy.service
 
 # Check if everything is okay (there shouldn't be any
 # `WARNING` or `FATAL` messages and information about
-# wiring systemd TCP/UDP sockets should be replaced
-# with "Now listening on TCP/UDP" etc.).
+# "wiring systemd TCP/UDP sockets" should be replaced
+# with "Now listening on TCP/UDP").
 # ---------------------------------------------------
 journalctl -u dnscrypt-proxy.service
 systemctl status dnscrypt-proxy.service
