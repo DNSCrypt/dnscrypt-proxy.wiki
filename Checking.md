@@ -4,7 +4,7 @@ Once everything has been setup, if you want to verify that your DNS traffic is a
 
 ## Stop or pause the proxy
 
-On Unix systems, the following command will pause the proxy:
+On Unix systems the following commands will pause the proxy:
 
 ```sh
 pkill -STOP dnscrypt-proxy
@@ -18,9 +18,19 @@ To resume execution, use the following command:
 pkill -CONT dnscrypt-proxy
 ```
 
-Alternatively, you can completely stop and restart service, using e.g. systemd `systemctl(1)` utility (which is the service manager found in distributions, that have made the switch to systemd) or `service(8)` command (which works even for distributions, that have migrated to systemd).
+Alternatively, on Linux, you can completely stop and start (or restart, of course) service using e.g. systemd `systemctl(1)` utility (which is the service manager found in distributions, that have made the switch to systemd) or `service(8)` command (which works even for distributions, that have migrated to systemd). Here are examples:
 
-On Windows systems, you can stop/start the service.
+```sh
+sudo systemctl stop dnscrypt-proxy
+sudo systemctl start dnscrypt-proxy
+sudo systemctl restart dnscrypt-proxy
+
+sudo service dnscrypt-proxy stop
+​sudo service dnscrypt-proxy start
+​sudo service dnscrypt-proxy restart
+```sh
+
+On Windows systems, User can achieve similar results, simply by closing and start application again. There is also popular "Task Manager" (to open, press `Ctrl+Alt+Delete` and click "Task Manager" on the screen or just press `Ctrl+Shift+Esc`) where User can close application and then start it again etc.
 
 ## Block a domain
 
