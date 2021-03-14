@@ -279,11 +279,11 @@ In order to install a new version, just replace the executable file (`dnscrypt-p
 
 ## Systemd sockets activation
 
-Some Linux distributions ship with a non-standard configuration using `systemd` to handle incoming sockets instead of `dnscrypt-proxy`.
+Some Linux distributions ship `dnscrypt-proxy` with a non-standard configuration using `systemd` to handle incoming sockets instead of `dnscrypt-proxy`.
 
-This is a complicated topic for experienced Linux users, with a dedicated page: [dnscrypt-proxy with systemd](systemd).
+This is unsupported. Do not open issues here if you experience issues with such a configuration.
 
-If you are using the packages provided here, you can ignore this, unless you really know you want to use systemd sockets even if these are not recommended with `dnscrypt-proxy`.
+For experienced Linux users who really want to use this, there is a dedicated page: [dnscrypt-proxy with systemd](systemd).
 
 ## Automatic updates of the proxy
 
