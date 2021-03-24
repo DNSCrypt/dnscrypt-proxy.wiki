@@ -102,7 +102,7 @@ If you are seeing the `incompatible with anonymization` or `couldn't be reached 
 
 ## Using servers and relays operated by different entities
 
-Using a relay operated by the same entity as the server it relays to would defeat the purpose of anonymization. 
+Using a relay operated by the same entity as the server it relays to, would defeat the purpose of anonymization. Below, there is an explanation about how to avoid such a situation.
 
 When using wildcards, `dnscrypt-proxy` tries to choose relays so that they are not on the same network as the servers they relay to. However, this is very likely to be suboptimal from a performance and privacy perspective. A manual selection is always preferred.
 
