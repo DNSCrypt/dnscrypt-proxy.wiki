@@ -67,8 +67,8 @@ Below is an example output of an extended DNS Leak test, with three servers conf
 `-------------------------------------------------------------------------------------------------'
 ```
 
-The output should contain informations about server or servers configured by User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration via available filters in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}`, and `{doh,dnscrypt}_servers` options etc.) 
+The output should contain informations about server or servers configured by User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration via available filters in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}` and `{doh,dnscrypt}_servers` options etc.) As we can see above, everything is okay - the result is compliant with User configuration.
 
-If DNS Leak test shows/points to configured servers and methods mentioned above (vide "_Block a domain_" or "_Enable query logging_") works as described and have expected results, DNSCrypt-Proxy probably runs okay. (However, if DNS Leak test shows different IP address/server - e.g. of your **ISP**, it - probably - means, that there is a leak and something is wrong).
+If DNS Leak test shows the configured servers and other methods (see above - "_Block a domain_" or "_Enable query logging_") are working as described and have an expected results, DNSCrypt-Proxy probably runs good. (However, if DNS Leak test shows different IP address/server - e.g. of your **ISP**, it - probably - means, that there is a leak and something is wrong).
 
 **NOTE:** It seems to be a good idea, to redo DNS Leak test, especially after software (e.g. related with networking etc.), system or web browser updates. We cannot be one hundred percent sure, that if today there isn't a DNS Leak, there won't be one tomorrow.
