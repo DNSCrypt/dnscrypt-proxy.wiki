@@ -53,7 +53,7 @@ sudo tcpdump -n dst port 53 and \
 
 Another thing User can do, to verify if DNSCrypt-Proxy works is to perform simple DNS Leak test. It can be done by using e.g. [dnsleaktest.com](https://www.dnsleaktest.com/) website. Differences between **Standard** and **Extended** tests can be found here: [Standard vs Extended](https://www.dnsleaktest.com/what-is-the-difference.html).
 
-Below, there is an example of an extended test, with three servers configured via `server_names` option found in `dnscrypt-proxy.toml` file. Here they are: **meganerd** (DNSCrypt server by MegaNerd.nl, hosted in Amsterdam), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com, maintained by Frank Denis) and **doh-fi-snopyta** (DoH Server in Finland, run by Noah Seefried).
+Below, there is an example of an extended test, with three servers configured via `server_names` option found in `dnscrypt-proxy.toml` file. Here they are: **meganerd** (DNSCrypt server by MegaNerd.nl, hosted in Amsterdam), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com, maintained by Frank Denis, in Paris) and **dnscrypt.one** (DNSCrypt resolver hosted in Germany, Nuremberg).
 
 ```sh
 ,-------------------------------------------------------------------------------------------------.
@@ -61,11 +61,11 @@ Below, there is an example of an extended test, with three servers configured vi
 '-------------------------------------------------------------------------------------------------'
 | 209.250.241.25    jarjar.meganerd.nl. 	   Choopa, LLC 	           Amsterdam, Netherlands |
 | 212.47.228.136    scaleway-fr.dnscrypt.info.     Scaleway 	           France                 |
-| 95.216.24.230     95.216.24.230. 	           Hetzner Online GmbH     Helsinki, Finland      |
+| 144.91.106.227    dnscrypt.one.	           Contabo GmbH            Nuremberg, Germany     |
 `-------------------------------------------------------------------------------------------------'
 ```
 
-The output should contain informations about server or servers configured by User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration via available filters in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}` and `{doh,dnscrypt}_servers` options etc.) As we can see above, everything is okay - the result is compliant with User configuration.
+The output should contain informations about server or servers configured by User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration with available filters in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}` and `{doh,dnscrypt}_servers` options etc.) As we can see above, everything is okay - the result is compliant with User configuration.
 
 If DNS Leak test shows the configured servers and other methods (see above - "_Block a domain_" or "_Enable query logging_") are working as described and have an expected results, DNSCrypt-Proxy probably runs good. (However, if DNS Leak test shows different IP address/server - e.g. of your **ISP**, it - probably - means, that there is a leak and something is wrong).
 
