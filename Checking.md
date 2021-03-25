@@ -18,19 +18,17 @@ To resume execution, use the following command:
 pkill -CONT dnscrypt-proxy
 ```
 
-Alternatively, on Linux, you can completely stop and start (or restart, of course) service using e.g. systemd `systemctl(1)` utility (which is the service manager found in distributions, that have made the switch to systemd) or `service(8)` command (which works even for distributions, that have migrated to systemd). Here are examples:
+Alternatively, on Linux, you can completely stop - now DNSCrypt-Proxy shouldn't resolve anything - and start service again using e.g. systemd `systemctl(1)` utility (which is the service manager found in distributions, that have made the switch to systemd) or `service(8)` command (which works even for distributions, that have migrated to systemd). Here are examples:
 
 ```sh
 sudo systemctl stop dnscrypt-proxy
 sudo systemctl start dnscrypt-proxy
-sudo systemctl restart dnscrypt-proxy
 
 sudo service dnscrypt-proxy stop
 ​sudo service dnscrypt-proxy start
-​sudo service dnscrypt-proxy restart
 ```
 
-On Windows systems, User can achieve similar results, simply by closing and start application again. There is also popular "Task Manager" (to open, press `Ctrl+Alt+Delete` and click "Task Manager" on the screen or just press `Ctrl+Shift+Esc`) where User can close application and then start it again etc.
+On Windows systems, User can achieve similar results, simply by closing and start application again. There is popular "Task Manager" (to open, press `Ctrl+Alt+Delete` and click "Task Manager" on the screen or just press `Ctrl+Shift+Esc`) where User can close application and then start it again etc.
 
 ## Block a domain
 
@@ -53,9 +51,9 @@ sudo tcpdump -n dst port 53 and \
 
 ## Verify DNS provider via DNS Leak test
 
-Another thing User can do, to verify if DNSCrypt-Proxy works is to perform simple DNS Leak test. It can be done by using [dnsleaktest.com](https://www.dnsleaktest.com/) website. Differences between **Standard** and **Extended** tests can be found here: [Standard vs Extended](https://www.dnsleaktest.com/what-is-the-difference.html).
+Another thing User can do, to verify if DNSCrypt-Proxy works is to perform simple DNS Leak test. It can be done by using e.g. [dnsleaktest.com](https://www.dnsleaktest.com/) website. Differences between **Standard** and **Extended** tests can be found here: [Standard vs Extended](https://www.dnsleaktest.com/what-is-the-difference.html).
 
-Below is an example output of an extended DNS Leak test, with three servers configured via `server_names` option found in `dnscrypt-proxy.toml` file. Here they are: **meganerd** (DNSCrypt server by MegaNerd.nl, hosted in Amsterdam), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com, maintained by Frank Denis) and **doh-fi-snopyta** (DoH Server in Finland, run by Noah Seefried).
+Below, there is an example of an extended test, with three servers configured via `server_names` option found in `dnscrypt-proxy.toml` file. Here they are: **meganerd** (DNSCrypt server by MegaNerd.nl, hosted in Amsterdam), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com, maintained by Frank Denis) and **doh-fi-snopyta** (DoH Server in Finland, run by Noah Seefried).
 
 ```sh
 ,-------------------------------------------------------------------------------------------------.
