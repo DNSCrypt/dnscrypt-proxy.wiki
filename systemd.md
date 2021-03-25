@@ -187,9 +187,9 @@ sudo mousepad /lib/systemd/system/dnscrypt-proxy.service
 sudo mousepad /lib/systemd/system/dnscrypt-proxy-resolvconf.service
 
 # Reload the systemd configuration manager to make
-# the new changes available (this command should be
-# used every time user modify the `.service` file).
-# -------------------------------------------------
+# the new changes available (NOTE: this command should
+# be used every time user modify the `.service` files).
+# -----------------------------------------------------
 sudo systemctl daemon-reload
 
 # Edit configuration file, add an IP address and port
