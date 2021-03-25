@@ -169,7 +169,7 @@ Despite all of this, User must know that systemd socket mechanism is designed to
 
 Moreover, there is additional advantage: systemd will open sockets, not the application process itself. That way, User don't have to grant additional permissions, such as `CAP_NET_BIND_SERVICE` capability (allows bind a socket to so-called "_Privileged Ports_" - port numbers less than `1024`). And one of the most important thing: when sockets are used, systemd runs DNSCrypt-Proxy as a dedicated user (e.g. `_dnscrypt-proxy`), so there is no need to drop privileges etc.
 
-Anyway, disabling systemd socket activation is relative simple, not to say trivial. Below, there is a short  "description" with comments and various commands used to achieve this goal. (Please note, that **mousepad** — a simple text editor was used, but it completely depends on User preferences - just use your favorite editor).
+Anyway, disabling systemd socket activation is relative simple, not to say trivial. Below, there is a short  "description" with comments and various commands used to achieve this goal. (Please note, that **mousepad** is a simple text editor. Everything depends on User preferences - just use your favorite application/editor).
 
 ```sh
 # Stop and disable socket units (it seems,
