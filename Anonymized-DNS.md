@@ -12,11 +12,11 @@ Anonymized DNS prevents servers from learning anything about client IP addresses
 
 ## How does it work?
 
-Instead of directly reaching a server, an Anonymized DNS client encrypts the query for the final server, but sends it to a relay.
+Instead of directly reaching a server, that is one of the public resolvers, an Anonymized DNS client encrypts the query for the final server, but sends it to a relay.
 
-The relay doesn't know the secret key, and cannot learn anything about the content of the query. It can only blindly forward the query to the actual DNS server, the only server that can decrypt it.
+The relay doesn't know the secret key, and cannot learn anything about the content of the query. It can only blindly forward the query to the DNS recursive resolver, the only server that can decrypt it.
 
-The DNS server itself receives a connection from the relay, not from the actual client. So the only IP address it knows about is the IP of the relay, making it impossible to map queries to clients
+The DNS resolver itself receives a connection from the relay, not from the actual client. So the only IP address it knows about is the IP of the relay, making it impossible to map queries to clients
 
 ## Anonymized DNSCrypt
 
