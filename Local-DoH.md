@@ -13,7 +13,7 @@ openssl req -x509 -nodes -newkey rsa:2048 -days 5000 -sha256 -keyout \
 
 During generating RSA private key, you will be aksed to answer some questions (e.g. `Country Name`, `Organization Name`, `Email Address` and so on). However, answers fields can be empty or left to the default values.
 
-Next, edit `dnscrypt-proxy.toml` configuration file, look for the `local_doh` section and uncomment the relevant lines:
+Next, edit `dnscrypt-proxy.toml` configuration file, look for the `local_doh` section and uncomment the following lines:
 
 ```toml
 [local_doh]
