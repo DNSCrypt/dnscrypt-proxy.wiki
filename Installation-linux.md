@@ -246,17 +246,15 @@ It is still possible, that setting `immutable` flag will be not possible, due to
 nameserver 127.0.0.1
 options edns0
 ```
-Save and close file. Please note, that IP address used in Debian (and hence in Ubuntu) package is `127.0.2.1`, but it can be easily changed (vide `Listen{Stream,Datagram}` options [in:] `dnscrypt-proxy.socket` file). To find out what **ENDS0** is, please read "_RFC 2671 - Extension Mechanisms for DNS (EDNS0)_"; https://tools.ietf.org/html/rfc2671 (see 1).
+Save and close file. Please note, that IP address used in Debian (and hence in Ubuntu) package is `127.0.2.1`, but it can be easily changed (vide `Listen{Stream,Datagram}` options [in:] `dnscrypt-proxy.socket` file). To find out what **ENDS0** is, please read [RFC 2671 - Extension Mechanisms for DNS (EDNS0)](https://tools.ietf.org/html/rfc2671) (see 1).
 
-Finally, reboot computer - it seems to be the best method or restart networking/resolvconf (by using `service(8)` or `systemctl(1)` commands) and then check `/etc/resolv.conf` file again.
+Finally, reboot computer - it seems to be the best method or restart networking/resolvconf (by using `service(8)` or `systemctl(1)` commands) and then check `/etc/resolv.conf` file again. 
 
-There is one more method: edit `/etc/dhcp/dhclient.conf` (in Debian-based distributions) file and remove `domain-name, domain-name-servers, domain-search` from the `request` line. However please remember, that according to Debian Wiki: _"(...) this only works on some networks, and not on others. If the DHCP server sends unsolicited domain-name-servers (et al.) responses, dhclient will still heed them, and will still overwrite the resolv.conf file."_ (see 2). 
+There is one more method - read _"Modifying /etc/dhcp/dhclient.conf"_ section [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf). This method is about removing `domain-name`, `domain-name-servers` and `domain-search` from the `request` line etc.
 
-Because the problems with the `/etc/resolv.conf` file can be different, it is worth read, among other things, man pages for `dhclient.conf(5)` (see especially `prepend domain-name-servers` option) and `resolvconf(8)` with _"libc"_ section [in:] **"CONSUMERS OF NAMESERVER INFORMATION"**.
-
+Because problems with overwriting/replacing the `/etc/resolv.conf` file may have various sources, it is worth read, among other things, man pages for `dhclient.conf(5)` (see especially `prepend domain-name-servers` option) and `resolvconf(8)` with _"libc"_ section [in:] **"CONSUMERS OF NAMESERVER INFORMATION"**.
 
 * 1.: In short: **ENDS0** allows DNS clients to expand UDP packets size up to 4096 bytes for certain DNS parameters, while the original restricted size is 512 bytes.
-* 2.: Read _"Modifying /etc/dhcp/dhclient.conf"_ [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf).
 
 ### If you can only reach DNS-over-HTTPS server
 
