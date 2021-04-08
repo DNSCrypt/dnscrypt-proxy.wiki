@@ -250,9 +250,7 @@ Save and close file. Please note, that IP address used in Debian (and hence in U
 
 Finally, reboot computer - it seems to be the best method or restart networking/resolvconf (by using `service(8)` or `systemctl(1)` commands) and then check `/etc/resolv.conf` file again. 
 
-There is one more method - read _"Modifying /etc/dhcp/dhclient.conf"_ section [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf). This method is about removing `domain-name`, `domain-name-servers` and `domain-search` from the `request` line etc.
-
-Because problems with overwriting/replacing the `/etc/resolv.conf` file may have various sources, it is worth read, among other things, man pages for `dhclient.conf(5)` (see especially `prepend domain-name-servers` option) and `resolvconf(8)` with _"libc"_ section [in:] **"CONSUMERS OF NAMESERVER INFORMATION"**.
+There is one more method - read _"Modifying /etc/dhcp/dhclient.conf"_ section [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf). This method is about removing `domain-name`, `domain-name-servers` and `domain-search` from the `request` line etc. Because problems with overwriting/replacing the `/etc/resolv.conf` file may have various sources, it is worth read, among other things, man pages for `dhclient.conf(5)` (see especially `prepend domain-name-servers` option) and `resolvconf(8)` with _"libc"_ section [in:] **"CONSUMERS OF NAMESERVER INFORMATION"**.
 
 * 1.: In short: **ENDS0** allows DNS clients to expand UDP packets size up to 4096 bytes for certain DNS parameters, while the original restricted size is 512 bytes.
 
