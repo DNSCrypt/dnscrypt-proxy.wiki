@@ -190,11 +190,10 @@ sudo mousepad /lib/systemd/system/dnscrypt-proxy-resolvconf.service
 # -----------------------------------------------------
 sudo systemctl daemon-reload
 
-# Edit configuration file, add an IP address and port
+# Edit configuration file, add the IP address and port
 # number ('IP:port' format) to the `listen_address`
-# option, e.g. '127.0.0.1:53' (however, it depends on
-# User configuration).
-# ---------------------------------------------------
+# option, e.g. '127.0.0.1:53'.
+# ----------------------------------------------------
 sudo mousepad /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 
 # Restart DNSCrypt-Proxy service.
