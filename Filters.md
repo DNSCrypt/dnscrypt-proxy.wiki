@@ -23,14 +23,14 @@ Unlike cloud-based content filters, when a query is blocked, it will be blocked 
 
 The configuration for each of these lists can be found in the main configuration files, in the `[blacklist]`, `[ip_blacklist]` and `[whitelist]` sections.
 
-As an illustration, here is the `[blacklist]` section from the example configuration file:
+As an illustration, here is the `[blocked_names]` section from the example configuration file:
 
 ```toml
-  ## Path to the file of blocking rules (absolute, or relative to the same directory as the executable file)
-  # blacklist_file = 'blacklist.txt'
+  ## Path to the file of blocking rules (absolute, or relative to the same directory as the config file)
+  # blocked_names_file = 'blocked-names.txt'
 
   ## Optional path to a file logging blocked queries
-  # log_file = 'blocked.log'
+  # log_file = 'blocked-names.log'
 
   ## Optional log format: tsv or ltsv (default: tsv)
   # log_format = 'tsv'
