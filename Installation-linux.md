@@ -246,7 +246,7 @@ It is still possible, that setting `immutable` flag will be not possible, due to
 nameserver 127.0.0.1
 options edns0
 ```
-Save and close file. (Please note, that - for example - in Debian distribution (and hence in Ubuntu), IP address is `127.0.2.1`. However, it can be easily changed. To find out what **ENDS0** is, please read [RFC 6891 - Extension Mechanisms for DNS (EDNS(0))](https://tools.ietf.org/html/rfc6891). In short: **ENDS0** allows DNS clients to expand UDP packets size up to 4096 bytes for certain DNS parameters, while the original restricted size is 512 bytes).
+Save and close file. (Please note, that - for example - in Debian distribution (and hence in Ubuntu), IP address is `127.0.2.1`. However, it can be easily changed. To find out what **ENDS0** is, please read ["RFC 6891 - Extension Mechanisms for DNS (EDNS(0))"](https://tools.ietf.org/html/rfc6891). In short: **ENDS0** allows DNS clients to expand UDP packets size up to 4096 bytes for certain DNS parameters, while the original restricted size is 512 bytes).
 
 Finally, reboot computer - it seems to be the best way to check if, earlier described method, works (or just restart networking/resolvconf, using e.g. `service(8)` or `systemctl(1)` commands) and then check `/etc/resolv.conf` file again. Now, there always should be: IP address and EDNS0 option.
 
