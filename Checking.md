@@ -51,9 +51,9 @@ sudo tcpdump -n dst port 53 and \
 
 ## Verify DNS provider via DNS Leak test
 
-Another thing that User can do, to verify if DNSCrypt-Proxy works correctly, is to perform simple DNS Leak test, which can be done - for example - on [dnsleaktest.com](https://www.dnsleaktest.com/) website. Differences between **Standard** and **Extended** tests are related with the number of rounds and queries etc. Additional informations, that should help User to decide, which test is better, can be found here: [Standard vs Extended](https://www.dnsleaktest.com/what-is-the-difference.html).
+Another way to verify and check if DNSCrypt-Proxy works correctly, is to perform simple DNS Leak test, which can be done - for example - on [dnsleaktest.com](https://www.dnsleaktest.com/) website. Differences between **Standard** and **Extended** tests are - in short - related with the number of rounds and queries etc. Additional informations, that should help User to decide, which test is better, can be found here: [Standard vs Extended](https://www.dnsleaktest.com/what-is-the-difference.html).
 
-Below, there is an example of an Extended test, with three servers configured via `server_names` option found in `dnscrypt-proxy.toml` file. Used servers: **meganerd** (DNSCrypt server by MegaNerd.nl, hosted in Amsterdam, Netherlands), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com; hosted in Paris, France) and **dnscrypt.one** (DNSCrypt resolver hosted in Nuremberg, Germany).
+Below, there is an example of the **Extended** test, with three servers configured via `server_names` option found in `dnscrypt-proxy.toml` file. Used servers: **meganerd** (DNSCrypt server by MegaNerd.nl, hosted in Amsterdam, Netherlands), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com; hosted in Paris, France) and **dnscrypt.one** (DNSCrypt resolver hosted in Nuremberg, Germany).
 
 ```sh
 ,-------------------------------------------------------------------------------------------------.
@@ -65,8 +65,8 @@ Below, there is an example of an Extended test, with three servers configured vi
 `-------------------------------------------------------------------------------------------------'
 ```
 
-The result should contain informations about server or servers configured by User (as in above example) or choosed by DNSCrypt-Proxy itself (e.g. based on configuration with available filters in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}` and `{doh,dnscrypt}_servers` options etc.) As we can see above, everything is okay - the result is compliant with User configuration.
+The result should contain informations about server or servers configured by the User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration using e.g. `require_{dnssec,nolog,nofilter}` filters and/or `{doh,dnscrypt}_servers` options found in `dnscrypt-proxy.toml` file etc.) As we can see above, everything is okay - the result is compliant with User configuration.
 
-If, one of two available tests shows a proper results and other methods are working as described (see above: "_Block a domain_" or "_Enable query logging_" sections), then DNSCrypt-Proxy probably works correctly. However, if DNS Leak tests shows a different IP address (e.g. your **ISP**) there is a high probability of leaking the DNS data to your Internet Service Provider. In short: DNS Leak is a privacy/security vulnerability.
+If, one or two available DNS Leak tests and other methods - mentioned above (vide "_Block a domain_", "_Enable query logging_" sections etc.) are working as described and shows a proper results, then DNSCrypt-Proxy probably works correctly. However, if DNS Leak tests shows a different IP address (e.g. your **ISP**) there is a high probability of leaking the DNS data to your Internet Service Provider. In short: DNS Leak is a privacy/security vulnerability.
 
-**NOTE:** It seems to be a good idea, to redo DNS Leak test, especially after software (e.g. related with networking etc.), system or web browser updates. We cannot be one hundred percent sure, that if today there isn't a DNS Leak, there won't be one tomorrow.
+**NOTE:** It seems to be a good idea to redo DNS Leak test, especially after software (e.g. related with networking etc.), system or web browser updates. We cannot be one hundred percent sure, that if today there isn't a DNS Leak, there won't be one tomorrow.
