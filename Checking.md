@@ -65,7 +65,7 @@ Below, there is an example of the **Extended** test, with three servers configur
 `-------------------------------------------------------------------------------------------------'
 ```
 
-The result should contain informations about server or servers configured by the User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration using various filters and/or options found in `dnscrypt-proxy.toml` file, such as `require_{dnssec,nolog,nofilter}`, `{doh,dnscrypt}_servers` etc.) As we can see above, everything is okay - the result is compliant with User configuration.
+The result should contain informations about server or servers configured by the User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration using various filters and/or options found in `dnscrypt-proxy.toml` file etc.) As we can see above, everything is okay - the result is compliant with User configuration.
 
 If, one or two available DNS Leak tests and other methods - mentioned above (vide "_Block a domain_", "_Enable query logging_" sections etc.) are working as described and shows a proper results, then DNSCrypt-Proxy probably works correctly. However, if DNS Leak tests shows a different IP address (e.g. your **ISP**) there is a high probability of leaking the DNS data to your Internet Service Provider. In short: DNS Leak is a privacy/security vulnerability.
 
