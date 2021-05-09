@@ -12,7 +12,7 @@ Type the following command to get a root shell:
 sudo -s
 ```
 
-_Type your system password, Terminal shows `bash-3.2#` as the new prompt. Just if you need to do so, you can go back to the previous prompt by typing `exit` then hit return._
+_Type your system password, Terminal shows a new prompt. Just if you need to do so, you can go back to the previous prompt by typing `exit` then hit return._
 
 ### Step 2 - Download and run dnscrypt-proxy in Terminal
 
@@ -21,8 +21,11 @@ Download the macOS version, `dnscrypt-proxy-macos-#.##.tar.gz`, from [dnscrypt-p
 Extract it wherever you want, it can be in your home folder, in `/Applications` folder, or wherever you want, really.
 
 _It is totally possible to have the executable file in one place, the configuration files in another place, the cache files elsewhere and the log files yet somewhere else.
+
 But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory.
+
 At least to start with, and to ensure that everything works as expected.
+
 Then, go crazy if you like. But please, don't change everything before even starting the proxy once, and then complain that it does not work!
 Start with something boring, and gradually tweak it, if you really need to._
 
@@ -266,8 +269,6 @@ to
 <false/>
 ```
 
-
-
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
 
 ### Installing on macOS Catalina
@@ -286,7 +287,7 @@ After this, you will need to `enable` the service:
 - In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it will be unchecked.
 - Just click on the `tick` to enable it and press ok and close
 
-![OSX Security ](https://user-images.githubusercontent.com/554607/84306442-61394580-ab53-11ea-998b-9eaf7ddc89d2.png)
+![OSX Security](https://user-images.githubusercontent.com/554607/84306442-61394580-ab53-11ea-998b-9eaf7ddc89d2.png)
 
 Now start the service:
 
