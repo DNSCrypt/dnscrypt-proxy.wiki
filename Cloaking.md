@@ -70,4 +70,6 @@ ads.*                 192.168.100.2
 ads.*                 ::1
 ```
 
+**PS. `cloaking-rules` was overwrite by `blocked-names` for some reason.**
+
 # [Forwarding](Forwarding)
