@@ -11,7 +11,7 @@ openssl req -x509 -nodes -newkey rsa:2048 -days 5000 -sha256 -keyout \
   localhost.pem -out localhost.pem
 ```
 
-During generating RSA private key, you will be aksed to answer some questions (e.g. `Country Name`, `Organization Name`, `Email Address` and so on). However, answers fields can be empty or left to the default values.
+Generating the TLS key requires answering a couple questions (e.g. `Country Name`, `Organization Name`, `Email Address` and so on). However, answers fields can be empty or left to the default values.
 
 Next, edit `dnscrypt-proxy.toml` configuration file, search for the `local_doh` section and uncomment the following lines:
 
@@ -23,7 +23,7 @@ cert_file = "localhost.pem"
 cert_key_file = "localhost.pem"
 ```
 
-The path to the `localhost.pem` file, should be set in the `cert_file` and `cert_key_file` options. You should also protect `localhost.pem` file - make sure it's readable only by the `dnscrypt-proxy` user (e.g. change file owner, using `chown(1)` command). Please note that - for example - in Ubuntu distribution, username has such a form: `_dnscrypt-proxy`. As we can see, there is an underscore sign used.
+The path to the `localhost.pem` file, should be set in the `cert_file` and `cert_key_file` options. Make sure that the file can be read by the user the `dnscrypt-proxy` service will be running as.
 
 Now, `dnscrypt-proxy` should be restarted. With the above settings, the URL of the local DoH server would be `https://127.0.0.1:3000/dns-query`. Here is a small exception of the system logs/status:
 
@@ -70,7 +70,9 @@ However, `dnscrypt-proxy`'s local DoH server can be configured in Firefox, so th
 After having set up the `local DoH` feature as documented above, open the DoH server full URL (ex: `https://127.0.0.1:3000/dns-query`) as a regular website with Firefox.
 
 The first time, the web browser will notice that the certificate is self-signed and complain about it.
-This is expected. Click "Advanced" and "I accept the risks". This is okay, you are only going to connect to your own machine. Please note, that without above step - without "accept the risk", using a DNS server to resolve the IP address of any website will be not working and there will be many TLS handshake error messages in system log files, such as - for example:
+This is expected. Click "Advanced" and "I accept the risks". This is okay, you are only going to connect to your own machine.
+
+Without the above step, TLS hanshakes will fail and `dnscrypt-proxy` will record entries such as:
 
 ```text
 dnscrypt-proxy[13628]: http: TLS handshake error from 127.0.0.1:38984: remote error: tls: bad certificate
