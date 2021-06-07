@@ -19,7 +19,7 @@
   - [Load-balancing options](Load-Balancing-Options)
   - [Logging](Logging)
   - [Anonymized DNS](Anonymized-DNS)
-  - [ODoH (Oblivious DoH)](Oblivious-DoH)
+  - [ODoH (Oblivious DNS-over-HTTPS)](Oblivious-DoH)
   - [Built-in DoH server / Firefox ESNI](Local-DoH)
 - [Checking that your DNS traffic is encrypted](Checking)
 - [Automatic Updates](Updates)
