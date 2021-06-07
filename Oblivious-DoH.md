@@ -1,4 +1,4 @@
-# ODoH (Oblivious DoH)
+# ODoH (Oblivious DNS-over-HTTPS)
 
 [[List of public ODoH servers and relays](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh.md)]
 
