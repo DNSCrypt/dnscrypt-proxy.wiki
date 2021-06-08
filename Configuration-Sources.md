@@ -148,7 +148,7 @@ Really, you can include whatever you want here. But one thing the description mu
 
 If you use the [dnscrypt server Docker image](https://github.com/jedisct1/dnscrypt-server-docker), the stamp will be displayed after installation.
 
-If you use some other server software, you can use the [DNS stamp calculator](https://stamps.dnscrypt.info) to compute it. This works both for DNSCrypt and DNS-over-HTTP/2.
+If you use some other server software, you can use the [DNS stamp calculator](https://stamps.dnscrypt.info) to compute it. This works both for DNSCrypt and DNS-over-HTTPS.
 
 Finally, the resulting list need to be signed with [Minisign](https://jedisct1.github.io/minisign/), which is way easier to use than PGP, and produces very short keys and signatures.
 
