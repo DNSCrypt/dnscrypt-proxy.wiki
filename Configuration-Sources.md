@@ -81,8 +81,10 @@ ipv6_servers = false
 # Use servers implementing the DNSCrypt protocol
 dnscrypt_servers = true
 
-# Use servers implementing the DNS-over-HTTP/2 protocol
+# Use servers implementing the DNS-over-HTTPS protocol
 doh_servers = true
+
+# Use servers implementing the Oblivious DNS-over-HTTPS protocol
 
 # Server must support DNS security extensions (DNSSEC)
 require_dnssec = false
