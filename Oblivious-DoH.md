@@ -2,7 +2,7 @@
 
 [[List of public ODoH servers and relays](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh.md)]
 
-[Oblivious DoH](https://datatracker.ietf.org/doc/html/draft-pauly-dprive-oblivious-doh-06) is similar to [[Anonymized DNS]], but for a variant of the DoH protocol.
+[Oblivious DoH](https://tfpauly.github.io/draft-pauly-adaptive-dns-privacy/draft-pauly-dprive-oblivious-doh.html) is similar to [[Anonymized DNS]], but for a variant of the DoH protocol.
 
 Instead of directly sending a queriy to a target DoH server, the client encrypts it for that server, but sends it to a relay.
 
