@@ -73,7 +73,7 @@ https://firebog.net
 
 A list of lists.
 
-## oisd | domain blacklist
+## oisd | domain blocklist
 
 https://oisd.nl
 
