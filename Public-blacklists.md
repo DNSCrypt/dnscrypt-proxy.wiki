@@ -72,3 +72,9 @@ sources.
 https://firebog.net
 
 A list of lists.
+
+## oisd | domain blacklist
+
+https://oisd.nl
+
+Designed to be set-it-and-forget-it. You should not find any false positives.
