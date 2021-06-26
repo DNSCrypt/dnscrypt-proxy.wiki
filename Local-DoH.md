@@ -1,4 +1,4 @@
-# Built-in DoH server / Firefox ESNI (Encrypted ClientHello)
+# Built-in DoH server / Firefox ECH (Encrypted ClientHello)
 
 In addition to responding to standard DNS queries, `dnscrypt-proxy` can also act as a DoH server, and respond to local queries sent over that protocol.
 
@@ -53,7 +53,7 @@ cert_key_file = "privkey.pem"
 
 Firefox and Cloudflare used to be running an experiment called ESNI. ESNI was the name of an obsolete version of ECH (Encrypted ClientHello), a TLS extension to hide the server name in TLS (including HTTPS) connections.
 
-They are both experimenting with ECH, the new revision of the protocol. However, stable versions of Firefox don't support ECH yet, and Cloudflare doesn't support ESNI any longer. Long story short: the SNI encryption experiment currently requires Firefox Nightly.
+They are both experimenting with ECH, the new revision of the protocol. Firefox ECH [support](https://blog.mozilla.org/security/2021/01/07/encrypted-client-hello-the-future-of-esni-in-firefox/) was implemented in Firefox 85 in exchange for ESNI, which is no longer supported.
 
 While this may eventually be a significant privacy improvement, ECH currently has some caveats to be aware of:
 
@@ -63,7 +63,7 @@ While this may eventually be a significant privacy improvement, ECH currently ha
 - Enabling ECH in Firefox breaks some websites ("Secure connection failed - `SSL_ERROR_NO_CYPHER_OVERLAP`" or "[SSL_ERROR_MISSING_ESNI_EXTENSION](https://www.google.com/search?q=%22SSL_ERROR_MISSING_ESNI_EXTENSION%22)").
 - Keep in mind that ECH is still unfinished. What is available is only a technology preview.
 
-Firefox has a setting to enable ECH (still called ESNI), but for some unexplained reasons, the web browser ignores it unless it was also configured to bypass your DNS settings.
+Firefox has a setting to enable ECH, but for some unexplained reasons, the web browser ignores it unless it was also configured to bypass your DNS settings.
 
 However, `dnscrypt-proxy`'s local DoH server can be configured in Firefox, so that the ECH/ESNI setting will not be ignored.
 
@@ -81,11 +81,13 @@ dnscrypt-proxy[13628]: http: TLS handshake error from 127.0.0.1:38984: remote er
 Next, type `about:config` in the URL bar, search for `trr` and make the following changes:
 
 - Set `network.trr.custom_uri` and `network.trr.uri` to `https://127.0.0.1:3000/dns-query`
-- Set `network.trr.mode` to `2`
-- Set `network.security.esni.enabled` to `true`
+- Set `network.trr.mode` to `2` or `3` [info](https://wiki.mozilla.org/Trusted_Recursive_Resolver]
+- Set `network.dns.echconfig.enabled` to `true`
+- Set `network.dns.use_https_rr_as_altsvc` to `true`
+- Set `network.security.esni.enabled` to `true` (deprecated)
 - Restart Firefox
 
-You can finally check if the Firefox+Cloudflare ESNI experiment is enabled [here](https://www.cloudflare.com/ssl/encrypted-sni/) (don't pay attention to the "Secure DNS" column, the green mark will only be shown when using Cloudflare).
+You can finally check if the Firefox+Cloudflare ESNI experiment is enabled [here](https://www.cloudflare.com/ssl/encrypted-sni/) (don't pay attention to the "Secure DNS" column, the green mark will only be shown when using Cloudflare). But this test doesn't yet work for ECH.
 
 Note that the actual resolvers don't have to be Cloudflare's, and don't have to use the DoH protocol either. ESNI is perfectly compatible with DNSCrypt and Anonymized DNSCrypt.
 
