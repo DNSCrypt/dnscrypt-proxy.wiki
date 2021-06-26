@@ -1,7 +1,7 @@
 * [Introduction](#introduction)
 * [Filter patterns](#filter-patterns)
-* [A note on whitelists](#a-note-on-whitelists)
-* [Public blacklists](#public-blacklists)
+* [A note on allow lists](#a-note-on-allow lists)
+* [Public blocklists](#public-blocklists)
 * [Time-based filters](#time-based-filters)
 * [DNS rebinding protection](#dns-rebinding-protection)
 
@@ -13,15 +13,15 @@ This can be used to block ads, trackers, malware, or anything you don't want you
 
 `dnscrypt-proxy` supports several types of filters:
 
-* **blacklists**: names, or patterns that will cause a query to immediately receive a `REFUSED` response.
+* **blocklists**: names, or patterns that will cause a query to immediately receive a `REFUSED` response.
 
-* **IP blacklists**: block responses containing specific IP addresses. This is especially useful to block trackers, that can use many different domain names, but share a small subset of IP addresses.
+* **IP blocklists**: block responses containing specific IP addresses. This is especially useful to block trackers, that can use many different domain names, but share a small subset of IP addresses.
 
-* **whitelists**: names, or patterns that will cause a query to bypass blacklists. It will never be blocked.
+* **allow lists**: names, or patterns that will cause a query to bypass blocklists. It will never be blocked.
 
 Unlike cloud-based content filters, when a query is blocked, it will be blocked by `dnscrypt-proxy` itself. The DNS server will never see that query, and cannot log anything about the attempt.
 
-The configuration for each of these lists can be found in the main configuration files, in the `[blacklist]`, `[ip_blacklist]` and `[whitelist]` sections.
+The configuration for each of these lists can be found in the main configuration files, in the `[blocked_names]`, `[blocked_ips]` and `[allowed_names]` sections.
 
 As an illustration, here is the `[blocked_names]` section from the example configuration file:
 
@@ -65,7 +65,7 @@ Filters are extremely fast at matching prefixes (`ads.*`), suffixes (`*.example.
 
 Other pattern types are slower and should be used with moderation.
 
-Only prefix matching and exact matching make sense for IP addresses. Therefore, rules for the IP blacklists must be
+Only prefix matching and exact matching make sense for IP addresses. Therefore, rules for the IP blocklists must be
 
 * Either complete IP addresses: `[fe80::53:b2f8:d3a4:1e48]` (IPv6) or `192.168.2.44` (IPv4)
 * Or prefixes: `192.168.*`, `[fe80:53:*]`
@@ -74,23 +74,23 @@ Note that starting with version 2.0.34, name-based filters are applied both to t
 
 For example `www.nytimes.com` doesn't have an IP address. This is actually an alias for `nytimes.map.fastly.net`. Blocking `fastly.net` would block `*.fastly.net`, as well as all aliases pointing to it (in that case example, `www.nytimes.com`).
 
-## A note on whitelists
+## A note on allow lists
 
-A name can be whitelisted even if it wouldn't have been blocked by a blacklist. Since whitelists have their own log file, this can be used to log only names matching specific patterns, without blocking them.
+A name can be allowed even if it wouldn't have been blocked by a blocklist. Since allow lists have their own log file, this can be used to log only names matching specific patterns, without blocking them.
 
-Whitelists can be useful when you use a 3rd party blacklist and you want to make sure that some domains are always accessible.
+allow lists can be useful when you use a 3rd party blocklist and you want to make sure that some domains are always accessible.
 
-They can also be useful if you want to blacklist `*.example.com` but still allow `api.example.com`.
+They can also be useful if you want to blocklist `*.example.com` but still allow `api.example.com`.
 
-To avoid foot-shooting, whitelists are only applied to the query name, not to all the aliases it may resolve to.
+To avoid foot-shooting, allow lists are only applied to the query name, not to all the aliases it may resolve to.
 
-## Public blacklists
+## Public blocklists
 
-Instead of building blacklists from scratch, you can use some of the available ones, listed here:
+Instead of building blocklists from scratch, you can use some of the available ones, listed here:
 
-### [Public blacklists](Public-blacklists)
+### [Public blocklists](Public-blocklists)
 
-Anybody can maintain a blacklist and share it online. Don't hesitate to do so, and to add links to that wiki page!
+Anybody can maintain a blocklist and share it online. Don't hesitate to do so, and to add links to that wiki page!
 
 ## Time-based filters
 
@@ -144,7 +144,7 @@ And a schedule doesn't have to be defined for every day of the week. In the abov
 
 In order to apply a rule only when a schedule is active, the rule must be followed with `@` and the schedule name.
 
-For example, the following rule in a blacklist config file (i.e. `dnscrypt-blacklist-domains.txt`):
+For example, the following rule in a blocklist config file (i.e. `dnscrypt-blocklist-domains.txt`):
 
 ```text
 *.youtube.* @time-to-sleep
@@ -152,7 +152,7 @@ For example, the following rule in a blacklist config file (i.e. `dnscrypt-black
 
 would block Youtube only between 23:00 and 7:00.
 
-In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blacklisted, and time-based exceptions will be defined in the allowlist.
+In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blocklisted, and time-based exceptions will be defined in the allowlist.
 
 ## Allowlist-only
 
@@ -163,7 +163,7 @@ In order to do so:
 * add domains to allow in the `allowed-names.txt` file.
 
 ## DNS rebinding protection
-`dnscrypt-proxy` can perform [DNS rebinding protection](https://en.wikipedia.org/wiki/DNS_rebinding#Protection) with its IP blacklist feature. Add the following entries to your `ip-blacklist.txt` file:
+`dnscrypt-proxy` can perform [DNS rebinding protection](https://en.wikipedia.org/wiki/DNS_rebinding#Protection) with its IP blocklist feature. Add the following entries to your `blocked-ips.txt` file:
 
 ```sh
 # Localhost rebinding protection
@@ -190,7 +190,7 @@ In order to do so:
 172.31.*
 192.168.*
 ```
-**Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebinding protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can whitelist the relevant domain(s). In the case of Plex, add `plex.direct` to `whitelist.txt`. Captive portal domains which resolve to private addresses can also be whitelisted in the same way.
+**Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebinding protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can allow the relevant domain(s). In the case of Plex, add `plex.direct` to `allowed-names.txt`. Captive portal domains which resolve to private addresses can also be allowed in the same way.
 
 ### Rebinding protection testing
 
