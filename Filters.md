@@ -1,6 +1,6 @@
 * [Introduction](#introduction)
 * [Filter patterns](#filter-patterns)
-* [A note on allow lists](#a-note-on-allow lists)
+* [A note on allow lists](#a-note-on-allow-lists)
 * [Public blocklists](#public-blocklists)
 * [Time-based filters](#time-based-filters)
 * [DNS rebinding protection](#dns-rebinding-protection)
