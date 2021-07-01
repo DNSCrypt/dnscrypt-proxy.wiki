@@ -53,16 +53,15 @@ sudo tcpdump -n dst port 53 and \
 
 Another way to check and verify if DNSCrypt-Proxy works correctly, is to perform simple DNS Leak test, which can be done - for example - on [dnsleaktest.com](https://www.dnsleaktest.com/) website. Differences between **Standard** and **Extended** tests are - in short - related with the number of rounds and queries etc. Additional informations, that should help User to decide, which test is better, can be found here: [Standard vs Extended](https://www.dnsleaktest.com/what-is-the-difference.html).
 
-Below, there is an example of the Extended test, with three servers configured via `server_names` option (cf. `dnscrypt-proxy.toml` file). Choosed servers: **meganerd** (DNSCrypt server by MegaNerd.nl; hosted in Amsterdam, Netherlands), **scaleway-fr** (DNSCrypt servers donated by Scaleway.com; hosted in Paris, France) and **dns.digitale-gesellschaft.ch** (Public DoH resolver; hosted in Zurich, Switzerland).
+Below, there is an example of the Extended test, with two resolvers configured via `server_names` option (cf. `dnscrypt-proxy.toml` file). Choosed resolvers: **scaleway-fr** (DNSCrypt server donated by Scaleway.com; hosted in Paris, France) and **switch** (Public DoH service provided by SWITCH, Switzerland).
 
 ```sh
-,------------------------------------------------------------------------------------------------------.
-| IP 		  | Hostname 		         | ISP 		             | Country                 |
-'------------------------------------------------------------------------------------------------------'
-| 209.250.241.25    jarjar.meganerd.nl. 	   Choopa, LLC 	               Amsterdam, Netherlands  |
-| 212.47.228.136    scaleway-fr.dnscrypt.info.     Scaleway 	               France                  |
-| 185.95.216.116    None	                   CommunityRack.org Verein    Switzerland             |
-`------------------------------------------------------------------------------------------------------'
+,----------------------------------------------------------------------------------------------------------------.
+| IP 		  | Hostname 		         | ISP 		                        | Country                |
+'----------------------------------------------------------------------------------------------------------------'
+| 212.47.228.136    scaleway-fr.dnscrypt.info.     Scaleway 	                          France                 |
+| 130.59.118.147    kirby.switch.ch.	           Swiss Education and Research Network   Zurich, Switzerland    |
+`----------------------------------------------------------------------------------------------------------------'
 ```
 
 The result should contain informations about server or servers configured by the User (as in above example) or choosed by DNSCrypt-Proxy itself (based on configuration using various filters and/or options available in `dnscrypt-proxy.toml` configuration file). As we can see above, everything is okay - the result is compliant with User configuration.
