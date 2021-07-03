@@ -246,11 +246,11 @@ It is still possible, that setting `immutable` flag will be not possible, due to
 nameserver 127.0.0.1
 options edns0
 ```
-Save and close file. (Please note, that - for example - in Debian distribution (and hence in Ubuntu), IP address is `127.0.2.1`. However, it can be easily changed via `/lib/systemd/system/dnscrypt-proxy.socket` file. To find out what **ENDS0** is, please read ["RFC 6891 - Extension Mechanisms for DNS (EDNS(0))"](https://tools.ietf.org/html/rfc6891). In short: **ENDS0** allows DNS clients to expand UDP packets size up to 4096 bytes for certain DNS parameters, while the original restricted size is 512 bytes).
+Save and close file. (Please note, that - for example - Debian distribution use slighty different IP address: `127.0.2.1`. Additionally, **ENDS0** allows DNS clients to expand UDP packets size up to 4096 bytes for certain DNS parameters, while the original restricted size is 512 bytes. It's important, especially due to the implementation of the DNSSEC mechanism).
 
 Finally, reboot computer - it seems to be the best method to check if everything works (or just restart networking/resolvconf, using e.g. `service(8)` or `systemctl(1)` commands) and then check `/etc/resolv.conf` file again. Now, there always should be: IP address and EDNS0 option.
 
-If DHCP is in use and `dhclient` overwrites `/etc/resolv.conf` file, then User should try to remove `domain-name-servers` from the `request` statement in the file `/etc/dhcp/dhclient.conf` (for more - important - informations, please read: _"Modifying /etc/dhcp/dhclient.conf"_ section [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf)).
+Anyway, if DHCP is in use and `dhclient` still overwrites `/etc/resolv.conf` file, User should try to remove `domain-name-servers` from the `request` statement in the file `/etc/dhcp/dhclient.conf` (for more - important - informations, please read: _"Modifying /etc/dhcp/dhclient.conf"_ section [in:] [Debian wiki - resolv.conf](https://wiki.debian.org/resolv.conf)).
 
 Because problems with overwriting/replacing the `/etc/resolv.conf` file may have various sources and causes, it is worth reading, among other things, another man pages for `dhclient.conf(5)` (see especially `prepend domain-name-servers` option) and `resolvconf(8)` with _"libc"_ section [in:] **"CONSUMERS OF NAMESERVER INFORMATION"**.
 
