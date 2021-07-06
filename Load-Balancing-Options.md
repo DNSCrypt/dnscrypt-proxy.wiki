@@ -7,7 +7,7 @@
 When `dnscrypt-proxy`:
 
 * Starts
-* Each time the server certificates (for DNSCrypt servers) are retrieved/validated (every `cert_refresh_delay` minutes)
+* Each time the server certificates (for DNSCrypt servers) are retrieved/validated (every `cert_refresh_delay` minutes, 60 minutes minimum)
 * Each time the list of servers is retrieved (every `refresh_delay` hours)
 
 It calculates an initial RTT (Round-Trip Time) estimation for each resolver (for DoH servers, two initial test queries are made). This list is then sorted from fastest to slowest resolver.
