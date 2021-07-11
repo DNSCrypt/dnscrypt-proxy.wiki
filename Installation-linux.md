@@ -73,7 +73,7 @@ There are quite a few files here, but you only need one, matching your operating
 
 `dnscrypt-proxy-linux_x86_64-*.tar.gz` is the one most people want.
 
-So, download this file and extract it wherever you want. In can be in your home directory, in `/opt/dnscrypt-proxy`, or wherever you want, really.
+So, download this file and extract it wherever you want. It can be in your home directory, in `/opt/dnscrypt-proxy`, or wherever you want, really.
 
 It is totally possible to have the executable file in one place, the configuration file in another place, the cache files elsewhere and the log files yet somewhere else.
 
