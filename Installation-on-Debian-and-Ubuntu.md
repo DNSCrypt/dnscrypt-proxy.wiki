@@ -156,6 +156,14 @@ $ sudo ln -f 20-resolv-conf-override ./pre-up.d/
 - Go to network configuration applet. Click `Wifi Icon` > Edit Connections > `Click on Wired Connection 1` (if you use wired) or the Wifi name that you currently used and click `Edit`.
 - In the `Editing...` window, click IPv4 settings, choose `Automatic (DHCP) address only` on the method. Finally add `127.0.0.1` in the `DNS servers`
 
+### Configure NetworkManager.conf
+If NetworkManager overwrites `resolv.conf`, try configuring `NetworkManager.conf` to not modify `resolv.conf` with:
+
+```
+[main]
+dns=none
+```
+
 ### Start services
 
 If the PPA installer was used, restart the services:
