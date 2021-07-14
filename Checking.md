@@ -66,6 +66,11 @@ Below, there is an example of the Extended test, with two resolvers configured v
 
 The result should contain informations about server or servers configured by the User (as in above example) or chosen by DNSCrypt-Proxy itself (based on configuration using various filters and/or options available in `dnscrypt-proxy.toml` configuration file). As we can see above, everything is okay - the result is compliant with User configuration.
 
-If DNS Leak test and other methods - described above (vide "_Block a domain_", "_Enable query logging_" sections etc.) works and shows a proper results, then DNSCrypt-Proxy probably works correctly. However, if DNS Leak tests shows a different IP address (e.g. your **ISP**) there is a high probability of leaking the DNS data to your **I**nternet **S**ervice **P**rovider. In short: DNS Leak is a privacy/security vulnerability.
+If DNS Leak test and other methods - described above (vide "_Block a domain_", "_Enable query logging_" sections etc.) works and shows a proper results, then DNSCrypt-Proxy probably works correctly. However, if DNS Leak tests shows a different IP address (e.g. your **ISP**) there is a high probability of leaking the DNS data to your **I**nternet **S**ervice **P**rovider. In short: DNS Leak is a privacy/security vulnerability, because your IP address, location, and browsing data, are an easy target and DNS requests are - let say - wide open for network observation/observers.
+
+Here are some additional websites on which DNS Leak tests can be carried out.
+- [DNS Leak Test, browserleaks.com](https://browserleaks.com/dns)
+- [DNS Leak Test, Tenta VPN Browser](https://tenta.com/test/)
+- [DNS Leak Test: Find and Fix DNS Leaks | ExpressVPN](https://www.expressvpn.com/dns-leak-test)
 
 **NOTE:** It seems to be a good idea to redo DNS Leak test, especially after software (e.g. related with networking), system or web browser updates. We cannot be one hundred percent sure, that if today there isn't a DNS Leak, there won't be one tomorrow.
