@@ -3,7 +3,7 @@
 ### Limitations
 
 - Minimum requirement is go 1.13+
-- Building on a non-Android OS: You cannot build the android version without following this [guide](https://github.com/jedisct1/dnscrypt-proxy/wiki/Building-the-Android-version-on-non-Android-OS) first.
+- Building on a non-Android OS: You cannot build the android version without following this [guide](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Building-the-Android-version-on-non-Android-OS) first.
 - Building on Android: You cannot build for an android/arch different to your device's, nor can you build for Linux/any arch. Windows with any arch seems to work however.
 - Building for AMD Geode: compiling Go code on CPUs without the SSE instruction set requires a specific build of the Go compiler itself. See [here](https://github.com/rhy-ama/Geode-linux-go) for more information.
 
@@ -41,7 +41,7 @@ cd dnscrypt-proxy-src
 Must be cloned into a folder called `src`.
 
 ```sh
-git clone https://github.com/jedisct1/dnscrypt-proxy src
+git clone https://github.com/DNSCrypt/dnscrypt-proxy src
 ```
 
 ### 4. Set environment variables
