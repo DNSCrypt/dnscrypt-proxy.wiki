@@ -81,7 +81,7 @@ dnscrypt-proxy[13628]: http: TLS handshake error from 127.0.0.1:38984: remote er
 Next, type `about:config` in the URL bar, search for `trr` and make the following changes:
 
 - Set `network.trr.custom_uri` and `network.trr.uri` to `https://127.0.0.1:3000/dns-query`
-- Set `network.trr.mode` to `2` or `3` [info](https://wiki.mozilla.org/Trusted_Recursive_Resolver]
+- Set `network.trr.mode` to `2` or `3` [info](https://wiki.mozilla.org/Trusted_Recursive_Resolver)
 - Set `network.dns.echconfig.enabled` to `true`
 - Set `network.dns.use_https_rr_as_altsvc` to `true`
 - Set `network.security.esni.enabled` to `true` (deprecated)
