@@ -13,7 +13,7 @@ The advanced manual installation offers more flexibility, and is the preferred m
 
 Whichever you choose, the additional [tweaks](#recommended-tweaks) are highly recommended.
 
-## Package installation (Basic)
+## Package installation
 
 ### Using the LuCI web interface
 
@@ -55,63 +55,6 @@ In a package installation, the configuration files are located in `/etc/dnscrypt
 ```
 Then click `Save`. Alternatively, you can add the line to `/etc/sysupgrade.conf` directly.
 
-## Manual installation (Advanced)
-
-### Download and install
-
-Use SSH to connect to your router and proceed with these two commands: 
-
-```sh
-opkg update
-opkg install dnscrypt-proxy2
-```
-
-### Check that the proxy is properly installed
-
-```sh
-dnscrypt-proxy -config /etc/config/dnscrypt-proxy.toml -check
-```
-
-And watch for possible errors. Looks good? Start it for real:
-
-```sh
-/etc/init.d/dnscrypt-proxy enable
-/etc/init.d/dnscrypt-proxy start
-```
-
-### Configure `dnsmasq`
-
-Edit `/etc/config/dhcp` to direct dns queries to `dnscrypt-proxy`
-
-```text
-config dnsmasq
-    # Upstream dnscrypt-proxy resolver to use for queries:
-    list server '127.0.0.53'
-```
-
-Restart `dnsmasq` to switch to the new configuration and check for any errors reported:
-```sh
-/etc/init.d/dnsmasq restart
-logread -l 100 | grep dnsmasq
-```
-It should report this: `daemon.info dnsmasq[PID]: using nameserver 127.0.0.53#53`
-
-### Make sure that the files you added are backed up
-
-#### Using LuCI
-
-In the `System` > `Backup / Flash Firmware` page, click the `Configuration` tab and add the list of files you uploaded and the automatically generated rc.d symlink to restore its enabled status after a sysupgrade:
-
-```text
-/etc/init.d/dnscrypt-proxy
-/usr/sbin/dnscrypt-proxy
-/etc/rc.d/S18dnscrypt-proxy
-```
-Configuration files in `/etc/config` are automatically saved already.
-
-#### Using the command line
-
-Edit `/etc/sysupgrade.conf` to add files to be included in backups.
 
 ## Recommended tweaks
 
