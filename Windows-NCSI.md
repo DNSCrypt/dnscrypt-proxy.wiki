@@ -20,6 +20,7 @@ For Windows, here's an example of what such a file can contain, even though the 
 www.msftncsi.com                2.16.106.89, 2.16.106.91, 23.0.175.137, 23.0.175.146
 dns.msftncsi.com                131.107.255.255, fd3e:4f5a:5b81::1
 www.msftconnecttest.com         13.107.4.52
+ipv6.msftconnecttest.com        2a01:111:2003::52
 ```
 
 Queries for these names will instantaneously get a response, even before the operating system marks the network interface as available.
