@@ -2,7 +2,7 @@
 - [Installation](Installation)
   - [Windows](Installation-Windows)
   - [macOS](Installation-macOS)
-  - [Linux]stallation-linux)
+  - [Linux](Installation-linux)
   - [pfsense](Installation-pfsense)
   - [pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
   - [OpenWrt / LEDE](Installation-on-OpenWrt)
