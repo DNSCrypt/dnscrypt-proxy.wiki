@@ -7,7 +7,7 @@
   - [pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
   - [OpenWrt / LEDE](Installation-on-OpenWrt)
   - [Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
-  - [OPNsense](httpsb.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
+  - [OPNsense](https://github.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
   - [EdgeOS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-on-EdgeOS)
 - [Configuration](Configuration)
   - [Getting started](Configuration)
