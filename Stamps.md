@@ -33,12 +33,12 @@ An example list of [public secure DNS resolvers](https://github.com/DNSCrypt/dns
 Format:
 
 ```text
-"sdns://" || base64url(0x01 || props || LP(addr) || LP(pk) || LP(providerName))
+"sdns://" || base64url(0x01 || props || LP(addr [:port]) || LP(pk) || LP(providerName))
 ```
 
 `0x01` is the protocol identifier for DNSCrypt.
 
-`props` is a small-endian 64 bit value that represents informal properties about the resolver. It is a logical `OR` combination of the following values:
+`props` is a little-endian 64 bit value that represents informal properties about the resolver. It is a logical `OR` combination of the following values:
 
 - `1`: the server supports DNSSEC
 - `2`: the server doesn't keep logs
@@ -59,22 +59,23 @@ Format:
 
 ```text
 "sdns://" || base64url(0x02 || props || LP(addr) || VLP(hash1, hash2, ...hashn) ||
-                       LP(hostname) || LP(path)
+                       LP(hostname [:port]) || LP(path)
                        [ || VLP(bootstrap_ip1, bootstrap_ip2, ...bootstrap_ipn) ])
 ```
 
-`addr` is the IP address of the server. It can be an empty string, or just a port number, represented with a preceding colon (`:443`).
-In that case, the host name will be resolved to an IP address using another resolver.
+`addr` is the IP address of the server.
+It can be an empty string. In that case, the host name will be resolved to an IP address using another resolver.
 
 `hashi` is the SHA256 digest of one of the TBS certificate found in the validation chain,
 typically the certificate used to sign the resolver's certificate. Multiple hashes can
 be provided for seamless rotations.
 
 `hostname` is the server host name which will also be used as a SNI name. If the host name contains characters outside the URL-permitted range, these characters should be sent as-is, without any extra encoding (neither URL-encoded nor punycode).
+The port number is optional, and is assumed to be `443` if missing.
 
 `path` is the absolute URI path, such as `/dns-query`.
 
-`bootstrap_ipi` is the IP address of a recommended resolver accessible over standard DNS
+`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS
 in order to resolve `hostname`. This is optional, and clients can ignore this information.
 
 ## DNS-over-TLS stamps
@@ -83,12 +84,13 @@ Format:
 
 ```text
 "sdns://" || base64url(0x03 || props || LP(addr) || VLP(hash1, hash2, ...hashn) ||
-                       LP(hostname) ||
-                       [ || vlen(bootstrap_ip) || bootstrap_ip ])
+                       LP(hostname [:port]) ||
+                       [ || VLP(bootstrap_ip1, bootstrap_ip2, ...bootstrap_ipn) ])
 ```
 
-`addr` is the IP address of the server. It can be an empty string, or just a port number.
-In that case, the host name will be resolved to an IP address using another resolver.
+`addr` is the IP address of the server.
+It can be an empty string. In that case, the host name will be resolved to an IP address using another resolver.
+
 IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]`. Scopes are permitted.
 
 `hashi` is the SHA256 digest of one of the TBS certificate found in the validation chain,
@@ -96,20 +98,48 @@ typically the certificate used to sign the resolver's certificate.  Multiple has
 be provided for seamless rotations.
 
 `hostname` is the server host name which will also be used as a SNI name.
+The port number is optional, and is assumed to be `443` if missing.
 
-`bootstrap_ipi` is the IP address of a recommended resolver accessible over standard DNS
+`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS
 in order to resolve `hostname`. This is optional, and clients can ignore this information.
 
-## Plain DNS stamps
+## DNS-over-QUIC stamps
 
 Format:
 
 ```text
-"sdns://" || base64url(0x00 || props || LP(addr))
+"sdns://" || base64url(0x04 || props || LP(addr) || VLP(hash1, hash2, ...hashn) ||
+                       LP(hostname [:port]) ||
+                       [ || VLP(bootstrap_ip1, bootstrap_ip2, ...bootstrap_ipn) ])
 ```
 
-`addr` is the IP address of the server. IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]`.
-Scopes are permitted.
+`addr` is the IP address of the server.
+It can be an empty string. In that case, the host name will be resolved to an IP address using another resolver.
+
+IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]`. Scopes are permitted.
+
+`hashi` is the SHA256 digest of one of the TBS certificate found in the validation chain,
+typically the certificate used to sign the resolver's certificate.  Multiple hashes can
+be provided for seamless rotations.
+
+`hostname` is the server host name which will also be used as a SNI name.
+The port number is optional, and is assumed to be `443` if missing.
+
+`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS
+in order to resolve `hostname`. This is optional, and clients can ignore this information.
+
+## Oblivious DoH target stamps
+
+Format:
+
+```text
+"sdns://" || base64url(0x05 || props || LP(hostname [:port]) || LP(path))
+```
+
+`hostname` is the server host name which, for relays, will also be used as a SNI name. If the host name contains characters outside the URL-permitted range, these characters should be sent as-is, without any extra encoding (neither URL-encoded nor punycode).
+The port number is optional, and is assumed to be `443` if missing.
+
+`path` is the absolute URI path, such as `/dns-query`.
 
 ## Anonymized DNSCrypt relay stamps
 
@@ -119,9 +149,46 @@ Format:
 "sdns://" || base64url(0x81 || LP(addr))
 ```
 
-0x81 is the protocol identifier for a DNSCrypt relay.
+`0x81` is the protocol identifier for a DNSCrypt relay.
 
 addr is the IP address and port, as a string. IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]:443`.
+
+## Oblivious DoH relay stamps
+
+Format:
+
+```text
+"sdns://" || base64url(0x85 || props || LP(addr) || VLP(hash1, hash2, ...hashn) ||
+                       LP(hostname [:port]) || LP(path)
+                       [ || VLP(bootstrap_ip1, bootstrap_ip2, ...bootstrap_ipn) ])
+```
+
+`0x85` is the protocol identifier for an oDoH relay.
+
+`addr` is the IP address of the server.
+It can be an empty string. In that case, the host name will be resolved to an IP address using another resolver.
+
+`hashi` is the SHA256 digest of one of the TBS certificate found in the validation chain,
+typically the certificate used to sign the resolver's certificate.  Multiple hashes can
+be provided for seamless rotations.
+
+`hostname` is the server host name which, for relays, will also be used as a SNI name. If the host name contains characters outside the URL-permitted range, these characters should be sent as-is, without any extra encoding (neither URL-encoded nor punycode).
+The port number is optional, and is assumed to be `443` if missing.
+
+`path` is the absolute URI path, such as `/dns-query`.
+
+`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS in order to resolve `hostname` and get the oDoH target public key. This is optional, and clients can ignore this information.
+
+## Plain DNS stamps
+
+Format:
+
+```text
+"sdns://" || base64url(0x00 || props || LP(addr [:port]))
+```
+
+`addr` is the IP address of the server. IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]`.
+Scopes are permitted.
 
 ## Implementations
 
@@ -130,9 +197,11 @@ addr is the IP address and port, as a string. IPv6 strings must be included in s
 - A [Go implementation of DNS stamps](https://github.com/jedisct1/go-dnsstamps)
 - Another [Go implementation of DNS stamps](https://github.com/ameshkov/dnsstamps)
 - A [.NET implementation of DNS stamps](https://github.com/bitbeans/DnsCrypt.Toolbox/tree/master/DnsCrypt.Stamps) by @bitbeans
-- A [Rust implemenetation of DNS stamps](https://github.com/jedisct1/rust-dnsstamps/)
+- A [Rust implementation of DNS stamps](https://github.com/jedisct1/rust-dnsstamps/)
+- [Another Rust implementation](https://github.com/LinkTed/dns-stamp-parser)
 - A [Python implementation of DNS stamps](https://github.com/chrisss404/python-dnsstamps)
 - A [Javascript implementation of DNS stamps](https://github.com/rs/node-dnsstamp)
+- A [Swift implementation of DNS stamps](https://github.com/x13a/dnsstamp-swift)
 
 ### Applications
 
@@ -147,7 +216,7 @@ DNS stamps are known to be used in the following applications:
 - [adguard](https://adguard.com)
 - [nextdns](https://www.nextdns.io)
 - [yogadns](https://yogadns.com)
-= [Texnomic SecureDNS](https://github.com/Texnomic/SecureDNS)
+- [Texnomic SecureDNS](https://github.com/Texnomic/SecureDNS)
 
 ### Servers lists as DNS stamps
 
@@ -157,3 +226,5 @@ DNS stamps are known to be used in the following applications:
 - [OpenNIC resolvers list](https://download.dnscrypt.info/resolvers-list/v3/opennic.md)
 - [Parental control resolvers list](https://download.dnscrypt.info/resolvers-list/v3/parental-control.md)
 - [Anonymized DNS relays list](https://download.dnscrypt.info/resolvers-list/v3/relays.md)
+- [Oblivious DoH target servers list](https://download.dnscrypt.info/resolvers-list/v3/odoh-servers.md)
+- [Oblivious DoH proxies list](https://download.dnscrypt.info/resolvers-list/v3/odoh-relays.md)
