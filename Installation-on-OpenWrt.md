@@ -123,7 +123,7 @@ config rule
     option name 'Reject-DoT, port 853'
     option src 'lan'
     option dest 'wan'
-    list proto 'tcp udp'
+    option proto 'tcp udp'
     option dest_port '853'
     option target 'REJECT'
 
