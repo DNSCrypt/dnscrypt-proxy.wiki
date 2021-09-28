@@ -4,11 +4,11 @@
 
 [Oblivious DoH](https://tfpauly.github.io/draft-pauly-adaptive-dns-privacy/draft-pauly-dprive-oblivious-doh.html) is similar to [[Anonymized DNS]], but for a variant of the DoH protocol.
 
-Instead of directly sending a queriy to a target DoH server, the client encrypts it for that server, but sends it to a relay.
+Instead of directly sending a query to a target DoH server, the client encrypts it for that server, but sends it to a relay.
 
 The relay then forwards that encrypted query to the actual DoH server, and then forwards the response back.
 
-This intermediate hop helps decorelating clients IP addresses with the queries they sent.
+This intermediate hop helps decorrelating clients IP addresses with the queries they sent.
 
 An ODoH relay can only communicate with an ODoH server and an ODoH client. Relays can't get responses from a generic DoH server that doesn't support ODoH.
 
