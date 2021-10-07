@@ -194,3 +194,5 @@ If you see the ISP presence in the test results, something is wrong with the con
 [DNSSEC resolver test](http://dnssec.vs.uni-due.de/) determines whether your DNS resolver validates DNSSEC signatures.
 
 You can also use this site to test both your IPV4 & IPV6 & DNSSEC settings: https://en.internet.nl/connection/
+
+Cloudflare also has a great site for checking your configuration:  (https://www.cloudflare.com/ssl/encrypted-sni/)
