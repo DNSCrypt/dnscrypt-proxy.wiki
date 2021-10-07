@@ -195,4 +195,4 @@ If you see the ISP presence in the test results, something is wrong with the con
 
 You can also use this site to test both your IPV4 & IPV6 & DNSSEC settings: https://en.internet.nl/connection/
 
-Cloudflare also has a great site for checking your configuration:  (https://www.cloudflare.com/ssl/encrypted-sni/)
+Cloudflare also has a great site for checking your configuration:  https://www.cloudflare.com/ssl/encrypted-sni/
