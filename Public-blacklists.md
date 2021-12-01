@@ -26,20 +26,6 @@ An extensive and constantly updated set of blacklists, forwarding and cloaking r
 
 Maintained by [CNMan](https://github.com/CNMan).
 
-## dnscrypt-lists
-
-https://github.com/zeffy/dnscrypt-lists
-
-A selection of lists plus a PowerShell script to combine them together
-
-- Script can be configured to generate any kind of list (host names, ip, time restricted), from any kind of source (via regular expressions).
-- By default it is configured to:
-    - Make blacklist by aggregating various sources from around the web, in addition to some custom lists.
-    - Make whitelist which contains Windows Update hosts from crazy-max's WindowsSpyBlocker project, in addition to some custom lists.
-- Automatically removes redundant rules to reduce list file size.
-
-Updated weekly and maintained by [zeffy](https://github.com/zeffy)
-
 ## WindowsSpyBlocker
 
 https://github.com/crazy-max/WindowsSpyBlocker/tree/master/data/dnscrypt
