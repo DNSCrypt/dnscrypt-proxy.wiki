@@ -11,22 +11,21 @@
 This is the official wiki for dnscrypt-proxy. Anybody can update its content and add new pages to make it great and useful.
 
 Here is the list of people who contributed to this documentation so far:
-
-- [Christian Hermann](https://github.com/bitbeans) (@bitbeans)
-- [Frank Denis](https://github.com/jedisct1) (@jedisct1)
-- [Sporif](https://github.com/Sporif)
-- [CHEF-KOCH](https://github.com/CHEF-KOCH)
-- [evilvibes](http//github.com/evilvibes)
-- [Fahad Usman](http://fahadusman.com/computer-network-security/recon/dns-tips-and-tricks/encrypting-dns-traffic/)(@fahadshery)
-- [Joss Brown](https://github.com/JayBrown) (@buckymsj)
-- [Chee Wee Chua//github.com/chuacw) (@chuacw)
-- [Sylvain](https://github.com/B00ze64) (@B00ze64)
-- [Sebastian Schmidt](https://github.com/publicarray) (@publicarray)
-- [Faheem Pervez](https://github.com/qwerty12)
-- [aceJacek](https://github.com/acejacek) (@acejacek)
-- [Alexandr Fons://github.com/afonari) (@afonari)
-- [DaCoolX](https://github.com/DaCoolX)
-- [AmirHossein Karimi](https://github.com/AmirHosseinKarimi)
-- [Madilyn](https://github.com/L8X) (@L8X)
+- [@acejacek](https://github.com/acejacek) — Jacek
+- [@afonari](https://github.com/afonari) — [Alexandr Fons](http://afonari.com/)
+- [@AmirHosseinKarimi](https://github.com/AmirHosseinKarimi) — [Amir Hossein Karimi](https://www.vira.studio/)
+- [@B00ze64](https://github.com/B00ze64) — Sylvain
+- [@balupton](https://balupton) — [Benjamin Lupton](https://balupton.com)
+- [@bitbeans](https://github.com/bitbeans) — Christian Hermann
+- [@chuacw](https://github.com/chuacw) — [Chee Wee Chua](https://chuacw.ath.cx/blogs/chuacw/default.aspx?r=1221)
+- [@DaCoolX](https://github.com/DaCoolX)
+- [@evilvibes](https://github.com/evilvibes) — [Andrew](https://evilvibes.com/)
+- [@fahadshery](https://github.com/fahadshery) — [Fahad Usman](http://fahadusman.com/computer-network-security/recon/dns-tips-and-tricks/encrypting-dns-traffic/)
+- [@JayBrown](https://github.com/JayBrown) — [Joss Brown](https://zbd.gg/lcars)
+- [@jedisct1](https://github.com/jedisct1) — [Frank Denis](https://prettysimpleimages.com/)
+- [@L8X](https://github.com/L8X) — Madilyn
+- [@publicarray](https://github.com/publicarray) — [Sebastian Schmidt](https://sebastian-schmidt.me/)
+- [@qwerty12](https://github.com/qwerty12) — Faheem Pervez
+- [@Sporif](https://github.com/Sporif) — Amine Hassane
 
 Did you contribute? Feel free to add your name to the list above!
