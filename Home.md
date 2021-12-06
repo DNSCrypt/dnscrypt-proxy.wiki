@@ -10,7 +10,8 @@
 
 This is the official wiki for dnscrypt-proxy. Anybody can update its content and add new pages to make it great and useful.
 
-Here is the list of people who contributed to this documentation so far:
+If you have contributed, feel free to add your details below:
+
 - [@acejacek](https://github.com/acejacek) — Jacek
 - [@afonari](https://github.com/afonari) — [Alexandr Fons](http://afonari.com/)
 - [@AmirHosseinKarimi](https://github.com/AmirHosseinKarimi) — [Amir Hossein Karimi](https://www.vira.studio/)
@@ -27,5 +28,4 @@ Here is the list of people who contributed to this documentation so far:
 - [@publicarray](https://github.com/publicarray) — [Sebastian Schmidt](https://sebastian-schmidt.me/)
 - [@qwerty12](https://github.com/qwerty12) — Faheem Pervez
 - [@Sporif](https://github.com/Sporif) — Amine Hassane
-
-Did you contribute? Feel free to add your name to the list above!
+- out of 150+ contributors!
