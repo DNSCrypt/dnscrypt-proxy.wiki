@@ -88,7 +88,7 @@ To avoid foot-shooting, allow lists are only applied to the query name, not to a
 
 Instead of building blocklists from scratch, you can use some of the available ones, listed here:
 
-### [Public blocklists](Public-blocklists)
+### [Public blocklists](Public-blocklist)
 
 Anybody can maintain a blocklist and share it online. Don't hesitate to do so, and to add links to that wiki page!
 
