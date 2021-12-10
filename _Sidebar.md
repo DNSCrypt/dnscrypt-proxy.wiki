@@ -25,7 +25,7 @@
 - [Automatic Updates](Updates)
 - [Server sources](DNS-server-sources)
 - [Combining blocklists](Combining-Blocklists)
-- [Public Blocklist and other configuration files](Public-blocklists)
+- [Public Blocklist and other configuration files](Public-blocklist)
 - [Building from source](building-from-source)
   - [Building the Android version on non Android OS](Building-the-Android-version-on-non-Android-OS)
   - [Building dnscrypt proxy for jailbroken iOS](Building-dnscrypt-proxy-for-jailbroken-iOS)
