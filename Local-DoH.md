@@ -35,6 +35,17 @@ Now, `dnscrypt-proxy` should be restarted. With the above settings, the URL of t
 [NOTICE] dnscrypt-proxy is ready - live servers: 1
 ```
 
+### Validate your self-signed certificate and use local DoH in other browsers
+
+Firefox allows you to bypass complain on self-signed certificates using the method described above. However, other browsers (Chrome/Chromium, Edge, Safari, etc…) prevent you from using DoH with invalid certificate. 
+
+Generally, you can make yourself a local certificate authority (CA) and validate your self-signed certificate, but this job maybe tedious and varied from systems to systems. Thanks to `mkcert`, you can facilitate this process and generate a valid certificate for usage with other browser.
+
+- Install `mkcert` from [here](https://github.com/FiloSottile/mkcert)
+- Make yourself a local CA by running: `mkcert -install`
+- Make validated certificate for "localhost", "127.0.0.1, and "::1" by running: `mkcert localhost 127.0.0.1 ::1`
+- Edit you `dnscrypt-proxy.toml` to use the generated certificate and key
+
 ### Serving external queries
 
 It is possible, but not recommended, to configure `local_doh` to listen to outside queries, for example:
