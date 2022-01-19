@@ -46,7 +46,7 @@ Generally, you can make yourself a local certificate authority (CA) and validate
 - Make validated certificate for "localhost", "127.0.0.1, and "::1" by running: `mkcert localhost 127.0.0.1 ::1`
 - Edit your `dnscrypt-proxy.toml` to use the generated certificate and key
 
-Restart dnscrypt-proxy. Now your certificate is locally valid and you can use your local DoH with Chrome and other browsers.
+Restart `dnscrypt-proxy`. Now your certificate is locally valid and you can use your local DoH with Chrome and other browsers.
 
 ### Serving external queries
 
