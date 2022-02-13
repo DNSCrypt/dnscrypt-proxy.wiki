@@ -27,6 +27,10 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 * [AdGuard Pro](https://adguard.com/) for iOS, Android, macOS and Windows embeds dnscrypt-proxy in a slick user interface.
 * [dnscrypt-proxy switcher](https://github.com/jedisct1/bitbar-dnscrypt-proxy-switcher/) is a plugin for Bitbar on macOS, to control dnscrypt-proxy usage from the menu bar.
 
+### Not-graphical front-ends
+
+* [dnscrypt-proxy-android](https://github.com/quindecim/dnscrypt-proxy-android) is a Magisk module for Android. Root required.
+
 ### Setting up dnscrypt-proxy (general guidelines)
 
 1.  Extract and adjust the configuration file [dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml) to your needs. In case you started fresh, ensure you backup your modified `dnscrypt-proxy.toml` file.
