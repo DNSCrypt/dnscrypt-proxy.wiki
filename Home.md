@@ -26,6 +26,7 @@ If you have contributed, feel free to add your details below:
 - [@jedisct1](https://github.com/jedisct1) — [Frank Denis](https://prettysimpleimages.com/)
 - [@L8X](https://github.com/L8X) — Madilyn
 - [@publicarray](https://github.com/publicarray) — [Sebastian Schmidt](https://sebastian-schmidt.me/)
+- [@quindecim](https://github.com/quindecim)
 - [@qwerty12](https://github.com/qwerty12) — Faheem Pervez
 - [@Sporif](https://github.com/Sporif) — Amine Hassane
 - out of 150+ contributors!
