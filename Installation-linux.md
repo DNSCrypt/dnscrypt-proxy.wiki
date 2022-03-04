@@ -250,7 +250,7 @@ Save and close the file.
 
 Notes:
 * Debian distributions use `127.0.2.1` instead.
-* `options edn0` is an optional micro-optimization.
+* `options edns0` is an optional micro-optimization.
 
 Then, a surefire way to get the new configuration taken into account by all applications is to restart the system.
 
