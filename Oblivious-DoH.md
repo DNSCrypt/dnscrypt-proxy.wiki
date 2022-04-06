@@ -1,6 +1,7 @@
 # ODoH (Oblivious DNS-over-HTTPS)
 
-[[List of public ODoH servers and relays](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh.md)]
+[[List of public ODoH relays](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh-relays.md)]
+[[List of public ODoH servers](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh-servers.md)]
 
 [Oblivious DoH](https://tfpauly.github.io/draft-pauly-adaptive-dns-privacy/draft-pauly-dprive-oblivious-doh.html) is similar to [[Anonymized DNS]], but for a variant of the DoH protocol.
 
