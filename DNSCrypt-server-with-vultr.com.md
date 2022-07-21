@@ -1,5 +1,3 @@
-
-![FB_IMG_1653635129695](https://user-images.githubusercontent.com/101737493/175962343-86dd6174-86f1-44c3-9a77-35e67f386d27.jpg)
 After you have registered at vultr.com and successfully logged in.
 Click on **Deploy New Server**.
 
