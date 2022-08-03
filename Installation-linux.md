@@ -260,7 +260,7 @@ Additional recommended reading: the `resolvconf` man page.
 
 ### If you can only reach servers over TCP
 
-Some systems may be able to reach out to DNS-over-HTTPS (DoH) servers over HTTP/2 and DNSCrypt over TCP, but not DNSCrypt servers over UDP nor DoH servers over HTTP/3.
+Some systems may be able to reach out to DNS-over-HTTPS (DoH) servers over HTTP and DNSCrypt over TCP, but not DNSCrypt servers over UDP nor DoH servers over HTTP/3.
 
 An illustration is timeouts for DNSCrypt servers in the default configuration:
 
@@ -271,7 +271,7 @@ An illustration is timeouts for DNSCrypt servers in the default configuration:
 ...
 ```
 
-In that case, make sure that `dnscrypt-proxy` can connect to remote servers on TCP port 443 (HTTPS, and hence DoH over HTTP/2), but also on UDP 443 (DNSCrypt and QUIC). Linux systems still using the `iptables` mechanism can do it as follows:
+In that case, make sure that `dnscrypt-proxy` can connect to remote servers on TCP port 443 (HTTPS, and hence DoH over HTTP/2 or HTTP/3), but also on UDP 443 (DNSCrypt and QUIC). Linux systems still using the `iptables` mechanism can do it as follows:
 
 ```sh
 iptables -A OUTPUT -p udp --sport 443 -j ACCEPT
