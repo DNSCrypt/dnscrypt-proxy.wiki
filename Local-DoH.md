@@ -35,7 +35,7 @@ Now, `dnscrypt-proxy` should be restarted. With the above settings, the URL of t
 [NOTICE] dnscrypt-proxy is ready - live servers: 1
 ```
 
-### Validate your self-signed certificate and use local DoH in other browsers
+## Creating your own certification
 
 Firefox allows you to bypass complain on self-signed certificates using the method described above. However, other browsers (Chrome/Chromium, Edge, Safari, etc…) prevent you from using DoH with invalid certificate.
 
@@ -48,7 +48,7 @@ Generally, you can make yourself a local certificate authority (CA) and validate
 
 Restart `dnscrypt-proxy`. Now your certificate is locally valid and you can use your local DoH with Chrome and other browsers.
 
-### Serving external queries
+## Serving external queries
 
 It is possible, but not recommended, to configure `local_doh` to listen to outside queries, for example:
 
@@ -106,7 +106,15 @@ Note that the actual resolvers don't have to be Cloudflare's, and don't have to 
 
 In order to revert the changes, set `network.trr.mode` to `0`. Other parameters will then be ignored, so they can be left as-is.
 
-### Caution! 
+## Using ECH in Chrome
+
+The Local DoH hack is not required with Chrome. `dnscrypt-proxy`` works with Chrome and ECH out of the box.
+
+However, this still requires using Cloudflare as a resolver.
+
+Some versions of Chrome enable ECH by default, others don't. This is something you can manually set by typing `chrome://flags` in the URL bar, and then changeing the `Encrypted ClientHello` property.
+
+## Caution!
 
 Enabling `ECH` doesn't actually do anything unless the website you are connecting to was explicitly configured to support it. This requires TLS 1.3.
 
