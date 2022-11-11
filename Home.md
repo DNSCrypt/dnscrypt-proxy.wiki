@@ -29,4 +29,4 @@ If you have contributed, feel free to add your details below:
 - [@quindecim](https://github.com/quindecim)
 - [@qwerty12](https://github.com/qwerty12) — Faheem Pervez
 - [@Sporif](https://github.com/Sporif) — Amine Hassane
-- out of 150+ contributors!
+- out of 150+ [contributors!](https://github.com/DNSCrypt/dnscrypt-proxy/graphs/contributors)
