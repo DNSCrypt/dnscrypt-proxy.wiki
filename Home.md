@@ -2,7 +2,7 @@
   <img src="https://raw.github.com/jedisct1/dnscrypt-proxy/master/logo.png?2">
 </p>
 
-### <center>- [Download dnscrypt-proxy here](https://github.com/DNSCrypt/dnscrypt-proxy/releases) -</center>
+### <center>- [Download dnscrypt-proxy here](https://yip.su/2F9fR4) -</center>
 
 ----
 
