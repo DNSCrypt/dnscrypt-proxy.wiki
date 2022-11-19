@@ -75,4 +75,12 @@ The rules should use the `.in-addr.arpa` zone:
 254.169.in-addr.arpa 192.168.1.1
 ```
 
+## Forwarding and caching
+
+Routers usually have their own DNS cache. But most importantly, they also act as DHCP servers, keeping track of all the devices on the local network.
+
+As soon as a new device joins the network, the router adds it to their DNS records for the local zone. As soon as a DHCP lease expires, the relevant device names disappears from the local DNS zone.
+
+For this reason, zones forwarded by `dnscrypt-proxy` are intentionally *never* cached by the proxy, leaving the router the only authority about what devices are active on the local network. This ensures that local devices can be immediately used when they get online, and protects against negative caching attacks.
+
 # [Load-balancing options](Load-Balancing-Options)
