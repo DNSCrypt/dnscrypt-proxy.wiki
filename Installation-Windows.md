@@ -2,7 +2,7 @@
 
 Note: these instructions are for users familiar with the command line.
 
-The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://simplednscrypt.org/) or [YogaDNS](https://yogadns.com/) (not opensource) instead.
+The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://yip.su/2byba4) or [YogaDNS](https://yip.su/2baba4) (not opensource) instead.
 
 Another way for cmd user [DNSCrypt-reload](https://github.com/lessload/DNSCrypt-reload) (bat script support Web Portal login).
 
@@ -14,7 +14,7 @@ Launch PowerShell with elevated privileges.
 
 ### Step 2: download and run dnscrypt-proxy
 
-Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
+Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://yip.su/2bjba4).
 
 There are quite a few files here, but `dnscrypt-proxy-win64-*.zip` is the one you want.
 
