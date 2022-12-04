@@ -2,9 +2,9 @@
 
 Note: these instructions are for users familiar with the command line.
 
-The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://github.com/toxor4/VideoCaptureUtility/releases/download/42/SimpleDnsCrypt-master.zip) or [YogaDNS](https://github.com/toxor4/VideoCaptureUtility/releases/download/42/YogaDNSSetup.zip) (not opensource) instead.
+The easiest way to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://yip.su/2byba4) or [YogaDNS](https://yip.su/2baba4) (not opensource) instead.
 
-Another way for cmd user [DNSCrypt-reload](https://github.com/toxor4/VideoCaptureUtility/releases/download/42/SimpleDnsCrypt-master.zip) (bat script support Web Portal login).
+Another way for cmd user [DNSCrypt-reload](https://github.com/lessload/DNSCrypt-reload) (bat script support Web Portal login).
 
 ## Overview
 
