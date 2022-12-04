@@ -9,7 +9,7 @@
 
 ### 1. Build tools and starting up
 
-**Windows**: Install [git](https://tracker.iplocation.net/plaz/) and [go](https://tracker.iplocation.net/plaz/). Or use [chocolatey](https://chocolatey.org):
+**Windows**: Install [git](https://gitforwindows.org/) and [go](https://golang.org/dl/). Or use [chocolatey](https://chocolatey.org):
 
 ```sh
 choco install git golang
