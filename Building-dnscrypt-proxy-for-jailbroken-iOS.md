@@ -107,7 +107,7 @@ If all went well, $GOPATH/$GOOS-$GOARCH/dnscrypt-proxy should contain built dnsc
 
 ### Adding entitlements
 
-Before the binary can be ran on your iOS device, it needs to be [signed](http://www.saurik.com/id/8).
+Before the binary can be ran on your iOS device, it needs to be [signed](https://www.saurik.com/codesign.html).
 The following steps assume that they are being performed on the iOS device itself as root.
 
 1. Install ldid using Cydia or `apt-get`.
@@ -115,7 +115,7 @@ The following steps assume that they are being performed on the iOS device itsel
 2. Save the following (in UTF-8 as the first line points out) as ent.xml:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
     <key>get-task-allow</key>

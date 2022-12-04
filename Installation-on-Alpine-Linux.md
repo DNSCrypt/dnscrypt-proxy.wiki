@@ -2,22 +2,22 @@
 
 ## Enabling the Community Repository
 
-dnscrypt-proxy is in the 'community' repository which needs to be enabled in `/etc/apk/respositories` by removing the comment `#` on the appropriate line e.g. 
+dnscrypt-proxy is in the 'community' repository which needs to be enabled in `/etc/apk/respositories` by removing the comment `#` on the appropriate line e.g.
 
 ```text
 # main and community enabled, testing disabled on the 'edge' branch
-http://alpine.mirror.wearetriple.com/edge/main
-http://alpine.mirror.wearetriple.com/edge/community
-#http://alpine.mirror.wearetriple.com/edge/testing
+https://alpine.mirror.wearetriple.com/edge/main
+https://alpine.mirror.wearetriple.com/edge/community
+#https://alpine.mirror.wearetriple.com/edge/testing
 ```
 
 If you're not running on 'edge' then you might see the version numbers instead
 
 ```text
 # main and community enabled, testing disabled on the 'V3.9' branch
-http://alpine.mirror.wearetriple.com/V3.9/main
-http://alpine.mirror.wearetriple.com/V3.9/community
-#http://alpine.mirror.wearetriple.com/V3.9/testing
+https://alpine.mirror.wearetriple.com/V3.9/main
+https://alpine.mirror.wearetriple.com/V3.9/community
+#https://alpine.mirror.wearetriple.com/V3.9/testing
 ```
 
 ## Installation

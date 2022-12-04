@@ -232,7 +232,7 @@ It just informs you that the `dnscrypt-proxy.plist` file has been added to macOS
 
 **— DNSMasq**
 
-See chapter 'Making things go fast - IPv6 blocking' for [DNSmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html).
+See chapter 'Making things go fast - IPv6 blocking' for [DNSmasq](https://www.thekelleys.org.uk/dnsmasq/doc.html).
 
 ### Control dnscrypt-proxy from the menu bar
 
@@ -253,7 +253,7 @@ It is quite annoying, because at the same time macOS doesn't allow to set a spec
 Fortunately, `mDNSResponder`'s DNS proxy can be disabled in its configuration file:
 `/System/Library/LaunchDaemons/com.apple.mDNSResponder.plist`
 
-As this file is in `/System`, changing it first requires to [disable SIP](http://apple.stackexchange.com/questions/208478/how-do-i-disable-system-integrity-protection-sip-aka-rootless-on-os-x-10-11).
+As this file is in `/System`, changing it first requires to [disable SIP](https://apple.stackexchange.com/questions/208478/how-do-i-disable-system-integrity-protection-sip-aka-rootless-on-os-x-10-11).
 
 Change
 

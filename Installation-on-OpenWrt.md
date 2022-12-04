@@ -172,6 +172,8 @@ openwrt > dnscrypt-proxy -resolve google.com
 ```
 `Resolver IP` should not belong to your ISP. You can verify whose network an IP address is on [IPtoASN](https://iptoasn.com).
 
+This will also detect if the server supports DNSSEC, print its real IP address, and check if it returns fake responses for nonexistent domains.
+
 #### Check that processes on the router use `dnsmasq`:
 
 ```sh
@@ -191,8 +193,6 @@ You should make sure that any reported name or IP is **NOT** associated with the
 
 If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your `dnscrypt-proxy` provider.
 
-[DNSSEC resolver test](http://dnssec.vs.uni-due.de/) determines whether your DNS resolver validates DNSSEC signatures.
+The following site can check if the resolver can connect to upstream servers using IPv6 IPv6 and does DNSSEC validation: https://en.internet.nl/connection/
 
-You can also use this site to test both your IPV4 & IPV6 & DNSSEC settings: https://en.internet.nl/connection/
-
-Cloudflare also has a great site for checking your configuration:  https://www.cloudflare.com/ssl/encrypted-sni/
+Cloudflare also has a web page to check that you're using their resolvers: https://www.cloudflare.com/ssl/encrypted-sni/
