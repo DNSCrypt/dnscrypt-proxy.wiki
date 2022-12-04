@@ -79,6 +79,12 @@ minisign -Vm dnscrypt-proxy-*.tar.gz -P RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb
 
 On Windows, archives are ZIP files, not `.tar.gz` files, so use `dnscrypt-proxy-*.zip` in the command above.
 
+The public key can also be obtained using a (DNSSEC-signed) DNS query:
+
+```sh
+dig txt dnscrypt-proxy.key.dnscrypt.info.
+```
+
 ### Upgrading
 
 Assuming that the official package from this repository was installed, here's how to upgrade to a new version:
