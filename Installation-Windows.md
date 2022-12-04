@@ -14,7 +14,7 @@ Launch PowerShell with elevated privileges.
 
 ### Step 2: download and run dnscrypt-proxy
 
-Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://yip.su/2bjba4).
+Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/DNSCrypt/dnscrypt-proxy/releases).
 
 There are quite a few files here, but `dnscrypt-proxy-win64-*.zip` is the one you want.
 
