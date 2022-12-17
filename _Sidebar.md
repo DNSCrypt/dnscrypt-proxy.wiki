@@ -4,7 +4,7 @@
   - [macOS](Installation-macOS)
   - [Linux](Installation-linux)
   - [pfsense](Installation-pfsense)
-  - [pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
+  - [Pi-hole](Installation-on-Pi-hole)
   - [OpenWrt / LEDE](Installation-on-OpenWrt)
   - [Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
   - [OPNsense](https://github.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
