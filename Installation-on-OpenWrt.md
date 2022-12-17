@@ -4,7 +4,7 @@
 * [Verifying the configuration](#verifying-the-configuration)
 
 ## Package installation
-This is available on the official OpenWrt repository but note that updates are at the discretion of the [package maintainer](https://github.com/openwrt/packages/tree/master/net/dnscrypt-proxy2).
+The following instructions are for installing from the official OpenWrt repository but note that updates are at the discretion of the [package maintainer](https://github.com/openwrt/packages/tree/master/net/dnscrypt-proxy2) so the version may not always be up to date.
 
 ### Using the LuCI web interface
 
