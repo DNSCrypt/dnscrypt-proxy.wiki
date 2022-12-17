@@ -89,7 +89,7 @@ block_undelegated = true
 
 ### Force LAN clients to send DNS queries to `dnscrypt-proxy`
 
-By default most clients will use the DNS server assigned by DHCP which is the device running `dnscrypt-proxy`. However there are many ways a client can bypass this with an alternative DNS server. The following firewall rules outlines some common workarounds but it is not possible to thwart every approach, like local DoH on port 443 or servers running on non-standard ports.
+By default most clients will use the DNS server assigned by DHCP which is the device running `dnscrypt-proxy`. However there are many ways a client can bypass this with an alternative DNS server. The following firewall rules addresses some common methods.
 
 Add the following rules into `/etc/config/firewall`:
 
@@ -99,7 +99,7 @@ Add the following rules into `/etc/config/firewall`:
 config redirect
     option name 'Divert-DNS, port 53'
     option src 'lan'
-    option proto 'tcp udp'
+    option dest 'lan'
     option src_dport '53'
     option dest_port '53'
     option target 'DNAT'
@@ -110,7 +110,6 @@ config rule
     option name 'Reject-DoT, port 853'
     option src 'lan'
     option dest 'wan'
-    option proto 'tcp udp'
     option dest_port '853'
     option target 'REJECT'
 
@@ -119,13 +118,15 @@ config rule
 config redirect
     option name 'Divert-DNS, port 5353'
     option src 'lan'
-    option proto 'tcp udp'
+    option dest 'lan'
     option src_dport '5353'
     option dest_port '53'
     option target 'DNAT'
 ```
-
 And reload Firewall: `/etc/init.d/firewall reload`
+
+### Optional: Block LAN clients from using DoH servers directly
+For advanced users, you can block access to IP addresses of known DoH servers with the package [banIP](https://github.com/openwrt/packages/blob/master/net/banip/files/README.md). It has a built-in DoH blocklist or you can use the larger list by [jpgpi250](https://github.com/jpgpi250/piholemanual). Note that you must specify the DoH server(s) that you actually use in its allowlist otherwise dnscrypt-proxy will not be able to use DoH itself.
 
 ### Optional: Use `dnscrypt-proxy` for DNS rebinding protection
 `dnsmasq` can do [DNS rebinding protection](https://openwrt.org/docs/guide-user/base-system/dhcp), but it can be useful to perform this in `dnscrypt-proxy` instead. For example, if you use a filtered DNS service like Cloudflare Security or AdGuard, responses from blocked domains are `0.0.0.0` which causes `dnsmasq` to fill the system log with `possible DNS-rebind attack detected` messages. Using `dnscrypt-proxy` keeps the system log clean and can still optionally log to a separate file (e.g. `ip-blocked.log`). Steps as follows:
