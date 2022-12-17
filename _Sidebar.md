@@ -5,7 +5,7 @@
   - [Linux](Installation-linux)
   - [pfsense](Installation-pfsense)
   - [Pi-hole](Installation-on-Pi-hole)
-  - [OpenWrt / LEDE](Installation-on-OpenWrt)
+  - [OpenWrt](Installation-on-OpenWrt)
   - [Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
   - [OPNsense](https://github.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
   - [EdgeOS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-on-EdgeOS)
