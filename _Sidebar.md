@@ -12,7 +12,7 @@
 - [Configuration](Configuration)
   - [Getting started](Configuration)
   - [Configuring sources](Configuration-Sources)
-  - [Making things go fast](Caching)
+  - [Making things go fast](Performance)
   - [Filtering](Filters)
   - [Cloaking](Cloaking)
   - [Forwarding](Forwarding)
