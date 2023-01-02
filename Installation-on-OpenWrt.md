@@ -111,6 +111,7 @@ config rule
     option src 'lan'
     option dest 'wan'
     option dest_port '853'
+    option proto 'tcp'
     option target 'REJECT'
 
 # Optional: Redirect queries for DNS servers running on non-standard ports. Can repeat for 9953, 1512, 54. Check https://github.com/parrotgeek1/ProxyDNS for examples.
