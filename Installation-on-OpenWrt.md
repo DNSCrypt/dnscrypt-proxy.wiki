@@ -61,8 +61,6 @@ config dnsmasq
     option noresolv '1'
     # Ensures that /etc/resolv.conf directs local system processes to use dnsmasq and hence dnscrypt-proxy
     option localuse '1'
-    # Disable because dnscrypt-proxy's block_undelegated already blocks RFC 1918 private addresses and RFC 6761 top level domains
-    option boguspriv '0'
     # Disable dnsmasq cache because we don't want to cache twice and the dnscrypt-proxy cache is superior
     option cachesize '0'
 ```
@@ -79,14 +77,6 @@ For the perfectionists, add this option to `/etc/config/network` to prevent the 
 config interface 'wan'    # or 'wan6'
     option peerdns '0'
 ```
-
-### Prevent DNS queries to other local zones
-In order to prevent leakage of queries from [these local zones](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/plugin_block_undelegated.go) (such as `168.192.in-addr.arpa`) to upstream resolvers, this setting should already be enabled by default in `dnscrypt-proxy.toml`:
-
-```toml
-block_undelegated = true
-```
-
 ### Force LAN clients to send DNS queries to `dnscrypt-proxy`
 
 By default most clients will use the DNS server assigned by DHCP which is the device running `dnscrypt-proxy`. However there are many ways a client can bypass this with an alternative DNS server. The following firewall rules addresses some common methods.
