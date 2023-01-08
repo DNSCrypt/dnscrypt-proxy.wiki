@@ -74,7 +74,7 @@ logread -l 100 | grep dnsmasq
 Accurate date/time is required for certificate validation, this is especially important for devices without a battery-backed RTC (Real Time Clock). An incorrect date/time may cause the server handshake to fail. This produces a "chicken and egg" situation where DNS queries cannot be resolved until an NTP server is accessed, but it can't because the NTP server hostname cannot be resolved through DNS. One simple solution is to add some IP addresses of well-established NTP servers so that DNS is not required at all.
 
 In `/etc/config/system` > `config timeserver 'ntp'`, add these entries:
-```
+```sh
 list server '216.239.35.0'    # Google
 list server '216.239.35.4'    # Google
 list server '216.239.35.8'    # Google
@@ -100,7 +100,7 @@ By default most clients will use the DNS server assigned by DHCP which is the de
 
 Add the following rules into `/etc/config/firewall`:
 
-```text
+```sh
 # Redirect unencrypted DNS queries to dnscrypt-proxy
 # This will thwart manual DNS client settings and hardcoded DNS servers like in Google devices
 config redirect
