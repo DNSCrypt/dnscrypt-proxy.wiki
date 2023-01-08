@@ -70,6 +70,23 @@ Restart `dnsmasq` to switch to the new configuration and check for any errors re
 logread -l 100 | grep dnsmasq
 ```
 
+### Ensure NTP (Network Time Protocol) can work without DNS
+Accurate date/time is required for certificate validation, this is especially important for devices without a battery-backed RTC (Real Time Clock). An incorrect date/time may cause the DNS handshake to fail. This produces a "chicken and egg" situation where DNS queries cannot be resolved until an NTP server is accessed, but it can't because the NTP server hostname cannot be resolved through DNS. One simple solution is to add some IP addresses of well-established NTP servers so that DNS is not required at all.
+
+In `/etc/config/system` > `config timeserver 'ntp'`, add these entries:
+```
+list server '216.239.35.0'    # Google
+list server '216.239.35.4'    # Google
+list server '216.239.35.8'    # Google
+list server '216.239.35.12'   # Google
+list server '162.159.200.123' # Cloudflare
+list server '162.159.200.1'   # Cloudflare
+```
+
+And restart the service `/etc/init.d/sysntpd restart`
+
+Alternatively, if you only use DNSCrypt servers, consider the option `cert_ignore_timestamp = true` in `dnscrypt-proxy.toml`
+
 ### Optional: Completely disable ISP's DNS servers
 For the perfectionists, add this option to `/etc/config/network` to prevent the ISP's DNS servers from being used anywhere:
 
