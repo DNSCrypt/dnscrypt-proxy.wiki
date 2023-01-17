@@ -2,6 +2,8 @@
 
 Once everything has been setup, in order to to verify that your DNS traffic is actually encrypted and authenticated, here are a couple options
 
+For these tests to be relevant, `dnscrypt-proxy` (usually `127.0.0.1`) should be the only resolver configured on your system.
+
 ## Stop or pause the proxy
 
 On Unix systems the following commands will pause the proxy:
