@@ -71,8 +71,6 @@ It's time to change your system DNS settings.
 
 Open the network settings, and in the TCP/IP panel, if it's automatically, change it to manually, if it's manually, remove all existing DNS IP addresses (backup first), and then set it to `127.0.0.1`.
 
-Furthermore, you will prefer to add a secondary DNS to allow `dnscrypt-proxy` to use it at startting up to retrieve the initial resolvers. For example the one chosen as DNS fallback inside the `dnscrypt-proxy.toml` configuration file, '9.9.9.9', or the one you prefer. It's also useful when `dnscrypt-proxy` is out of service.
-
 Try a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
 
 If anything ever goes wrong, you can revert the settings (with the backup).
@@ -137,10 +135,19 @@ Want to completely delete that thing?
 
 `.\dnscrypt-proxy -service uninstall` & Delete the directory. Done.
 
+## Optional: configure a backup server
+
+In the system preferences, the system can be configured with a secondary resolver (such as your ISP's or a public one like `9.9.9.9`) in addition to the primary one (`127.0.0.1`, aka `dnscrypt-proxy`).
+
+Windows applications will generally always try the primary server (thus, `dnscrypt-proxy`) first, and only retry with the secondary when the primary is not responsive.
+
+Configuring a backup server can be useful to keep the DNS service up and running during temporary outages of servers configured in the proxy. The obvious downside is that queries sent to the backup server will not be encrypted/authenticated.
+
 ## Upgrading
 
-In order to install a new version, just stop the service, replace the executable file (`dnscrypt-proxy`) with the new version, and start the service again.
-A few versions may need you upgrade the settings. It's rare.
+In order to install a new version, stop the service, replace the executable file (`dnscrypt-proxy`) with the new version, and start the service again.
+
+Prior to this, taking a look at the release notes for possible breaking changes is a good idea. However, breaking changes are exceptional.
 
 ## Troubleshooting
 
@@ -154,6 +161,6 @@ If you do not have the group policy editor available on your Windows version, yo
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\POLICIES\MICROSOFT\Windows\NetworkConnectivityStatusIndicator" /v UseGlobalDNS /t REG_DWORD /d 1 /f
 ```
 
-A reboot will be required for the setting to take effect.
+A reboot is required for the setting to take effect.
 
 There are several other more detailed settings available to disable or modify the NCSI check. These can further increase your privacy and improve startup speed. Please read the [Network Connectivity Status Indicator (NCSI)](Windows-NCSI) page for more information.
