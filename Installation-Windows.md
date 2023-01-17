@@ -8,7 +8,7 @@ An alternative to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https
 
 ### Step 1: Get a PowerShell prompt
 
-Launch PowerShell with elevated privileges.
+Launch `PowerShell` with elevated privileges. `cmd` is similar.
 
 ### Step 2: download and run dnscrypt-proxy
 
@@ -25,22 +25,23 @@ Also, do not change your DNS settings at this point.
 
 In the terminal, go to the directory you just extracted using the `cd` command, i.e. something like:
 
-```bat
+```PowerShell
 cd D:\dnscrypt-proxy
 ```
+`cd /d D:\dnscrypt-proxy` for cmd.
 
 The `dir` command should print a bunch of files, among which `dnscrypt-proxy.exe` and `example-dnscrypt-proxy.toml`.
 
 Create a configuration file based on the example one:
 
-```bat
+```PowerShell
 copy example-dnscrypt-proxy.toml dnscrypt-proxy.toml
 ```
 
 And now, for something intense, run:
 
-```bat
-dnscrypt-proxy
+```PowerShell
+.\dnscrypt-proxy
 ```
 
 Does it look like it started properly? If not, try to find out why. Here are some hints:
@@ -54,14 +55,14 @@ No errors? Amazing!
 ### Step 3: change the system DNS settings
 
 If dnscrypt-proxy is running, hit `Control` and `C` in the terminal window to stop it. And then to launch the server in an extra window, run:
-```bat
+```PowerShell
 start dnscrypt-proxy
 ```
 
 Switch to your previous terminal window. Let's check that everything works by sending a first query using `dnscrypt-proxy`:
 
-```bat
-dnscrypt-proxy -resolve example.com
+```PowerShell
+.\dnscrypt-proxy -resolve example.com
 ```
 
 Looks like it was successfully able to resolve `example.com`? Sweet!
@@ -92,16 +93,16 @@ Hit `Control` and `C` in the `dnscrypt-proxy` terminal window to stop the proxy.
 
 Now, register this as a system service (still with elevated privileges):
 
-```bat
-dnscrypt-proxy -service install
+```PowerShell
+.\dnscrypt-proxy -service install
 ```
 
 If it doesn't spit out any errors, this is great! Your edition of Windows is compatible with the built-in installer.
 
 Now that it's installed, it can be started:
 
-```bat
-dnscrypt-proxy -service start
+```PowerShell
+.\dnscrypt-proxy -service start
 ```
 
 Done!
@@ -110,31 +111,31 @@ If it does spit out errors, additional steps for your edition of Windows are req
 
 Want to stop the service?
 
-```bat
-dnscrypt-proxy -service stop
+```PowerShell
+.\dnscrypt-proxy -service stop
 ```
 
 Want to restart the currently running service after a configuration file change?
 
-```bat
-dnscrypt-proxy -service restart
+```PowerShell
+.\dnscrypt-proxy -service restart
 ```
 
 Want to uninstall the service?
 
-```bat
-dnscrypt-proxy -service uninstall
+```PowerShell
+.\dnscrypt-proxy -service uninstall
 ```
 
 Want to check that DNS resolution works?
 
-```bat
-dnscrypt-proxy -resolve example.com
+```PowerShell
+.\dnscrypt-proxy -resolve example.com
 ```
 
 Want to completely delete that thing?
 
-`dnscrypt-proxy -service uninstall` & Delete the directory. Done.
+`.\dnscrypt-proxy -service uninstall` & Delete the directory. Done.
 
 ## Upgrading
 
@@ -149,7 +150,7 @@ On Windows 10 build 1709 or later, you can configure the check to do its DNS loo
 
 If you do not have the group policy editor available on your Windows version, you can also enable the policy in the registry by running the following command as administrator:
 
-```bat
+```PowerShell
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\POLICIES\MICROSOFT\Windows\NetworkConnectivityStatusIndicator" /v UseGlobalDNS /t REG_DWORD /d 1 /f
 ```
 
