@@ -50,11 +50,7 @@ A HTTP proxy can also cause this test to return incorrect results.
 
 Below, there is an example of the Extended test, with two configured resolvers:
 
-```sh
-,----------------------------------------------------------------------------------------------------------------.
-| IP 		  | Hostname 		         | ISP 		                        | Country                |
-'----------------------------------------------------------------------------------------------------------------'
-| 212.47.228.136    scaleway-fr.dnscrypt.info.     Scaleway 	                          France                 |
-| 130.59.118.147    kirby.switch.ch.	           Swiss Education and Research Network   Zurich, Switzerland    |
-`----------------------------------------------------------------------------------------------------------------'
-```
+| IP             | Hostname                   | ISP                                  | Country             |
+| -------------- | -------------------------- | ------------------------------------ | ------------------- |
+| 212.47.228.136 | scaleway-fr.dnscrypt.info. | Scaleway                             | France              |
+| 130.59.118.147 | kirby.switch.ch.           | Swiss Education and Research Network | Zurich, Switzerland |
