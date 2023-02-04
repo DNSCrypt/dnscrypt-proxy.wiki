@@ -91,6 +91,6 @@ Assuming that the official package from this repository was installed, here's ho
 
 1. Check the change log for configuration files that need to be updated. When in doubt, start over from the example configuration files.
 2. Check that the new version can properly load the old configuration files:
-   `/path/to/new/dnscrypt-proxy -config /path/to/old/dnscrypt-proxy.toml -check`
+   `/path/to/new/dnscrypt-proxy -config /path/to/old/dnscrypt-proxy.toml -check` (it shouldn't print any error)
 3. Replace the old `dnscrypt-proxy` file with the new one.
 4. Restart the service.
