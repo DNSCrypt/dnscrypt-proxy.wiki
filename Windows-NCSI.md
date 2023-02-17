@@ -21,5 +21,7 @@ www.msftconnecttest.com         13.107.4.52
 ipv6.msftconnecttest.com        2a01:111:2003::52
 ```
 
+Also, [change the system setting for NCSI to use global DNS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-Windows#troubleshooting), rather than MS's proprietary.
+
 Queries for these names will instantaneously get a response, even before the operating system marks the network interface as available.
 
