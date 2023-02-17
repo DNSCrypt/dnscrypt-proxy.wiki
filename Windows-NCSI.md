@@ -2,9 +2,7 @@
 
 Before marking a network interface as available for applications, Windows tries to resolve hard-coded domain names, as well as retrieve the content of `http://www.msftncsi.com/ncsi.txt`.
 
-If these names resolve or if the HTTP connection fails, the interface becomes visible to applications, and NCSI reports it as up and running.
-
-If they don't resolve, Windows interprets this event either as a captive portal (hijacking DNS responses) or as an invalid DNS configuration, and the network status indicator doesn't become green.
+If these names resolve or if the HTTP downloading succeeds, NCSI reports the network interface as "Internet access". Or, the network alert appears in the Task Bar saying "No connectivity" or "Limited Internet access" (depending on which requests failed). More details: [NCSI active probes and the network status](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/internet-explorer-edge-open-connect-corporate-public-network#ncsi-active-probes-and-the-network-status-alert).
 
 This can be fixed by uncommenting the following line from the `[captive_portals]` section of the main configuration file:
 
