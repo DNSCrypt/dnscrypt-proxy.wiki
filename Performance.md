@@ -63,13 +63,13 @@ You can check that the cache works by using a tool such as `dig` to send a DNS q
 ## Cipher suites (DoH)
 In most cases the TLS connection to the DoH server will use the most appropriate cipher suite automatically, according to your hardware capabilities. In simple terms, devices with hardware AES support should use an **AES** suite, and those that don't should use a **ChaCha20-Poly1305** suite. Also TLS version 1.3 is preferred if the server supports it.
 
-You can view the cipher suite (e.g. `4867 = TLS_CHACHA20_POLY1305_SHA256`) and the TLS version (303 = TLS 1.2, 304 = TLS 1.3) by setting `log_level = 1` in `dnscrypt-proxy.toml`. See the reference link below for the full list.
+You can view the cipher suite (e.g. `TLS_CHACHA20_POLY1305_SHA256 [4867]`) and the TLS version (`TLS 1.2 [303]`, `TLS 1.3 [304]`) by setting `log_level = 1` in `dnscrypt-proxy.toml`. See the reference link below for the full list.
 
-For example - many MIPS, ARM and older Intel 32-bit based devices do not have hardware accelerated AES so should ideally use `4867 = TLS_CHACHA20_POLY1305_SHA256` with TLS 1.3 (304) for the best performance and this can avoid issues like high CPU load, freezing or crashing. Alternatively, if the server only supports TLS 1.2 (303) then a supported ChaCha20 suite (e.g `52392 = TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305`) would be the next best choice.
+For example - many MIPS, ARM and older Intel 32-bit based devices do not have hardware accelerated AES so should ideally use `TLS_CHACHA20_POLY1305_SHA256 [4867]` with `TLS 1.3 [304]` for the best performance and this can avoid issues like high CPU load, freezing or crashing on weak devices. Alternatively, if the server only supports `TLS 1.2 [303]` then a supported ChaCha20 suite (e.g `TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305 [52392]`) would be the next best choice.
 
-If a suboptimal cipher suite is automatically chosen, you can attempt to force a specific suite with the `tls_cipher_suite` option in `dnscrypt-proxy.toml`, but the server must support it.
+If a suboptimal cipher suite is automatically chosen, you can attempt to force a specific suite with the `tls_cipher_suite` option in `dnscrypt-proxy.toml`, but the server must support it and it [cannot be changed for TLS 1.3 connections](https://github.com/DNSCrypt/dnscrypt-proxy/issues/2359#issuecomment-1488501839).
 
-In some cases, a suboptimal suite is automatically selected but cannot be improved. For example - `mullvad-doh` on MIPS (where ChaCha20 performs best) connects with `4866 = TLS_AES_256_GCM_SHA384`, but forcing `4867 = TLS_CHACHA20_POLY1305_SHA256` does not have any effect and it remains at `4866`. In this case you should choose a different server if you're experiencing performance issues.
+In some cases, a suboptimal suite is automatically selected but cannot be improved. For example - `mullvad-doh` on MIPS (where ChaCha20 performs best) connects with `TLS_AES_256_GCM_SHA384 [4866]`, but forcing `TLS_CHACHA20_POLY1305_SHA256 [4867]` does not have any effect because it uses TLS 1.3 so it remains at `[4866]`. In this case you should choose a different server if you're experiencing performance issues.
 
 Reference - [cipher_suites.go](https://github.com/golang/go/blob/master/src/crypto/tls/cipher_suites.go)
 
