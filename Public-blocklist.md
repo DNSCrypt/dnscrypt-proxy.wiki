@@ -18,6 +18,12 @@ Made using the above `generate-domains-blacklist.py` script with the default con
 
 Updated daily and maintained by [Frank Denis](https://github.com/jedisct1).
 
+## pup-filter
+
+A blocklist of domains that host potentially unwanted programs (PUP), based on the [malware-discoverer](https://github.com/zhouhanc/malware-discoverer). Blocklist is updated twice a day.
+
+https://gitlab.com/malware-filter/pup-filter#dnscrypt-proxy
+
 ## dnscrypt-proxy-config
 
 https://github.com/CNMan/dnscrypt-proxy-config
