@@ -42,7 +42,7 @@ optional arguments:
                         provided file name
 ```
 
-The most common usage pattern is simply:
+The most common usage pattern is simply from the directory where the script locates:
 
 ```sh
 python3 generate-domains-blocklist.py -o blocklist.txt
