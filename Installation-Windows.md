@@ -2,7 +2,7 @@
 
 Note: these instructions are for users familiar with the command line.
 
-An alternative to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://simplednscrypt.org) or [YogaDNS](https://yogadns.com) (not opensource) instead.
+An alternative to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://github.com/instantsc/SimpleDnsCrypt) or [YogaDNS](https://yogadns.com) (not opensource) instead.
 
 ## Overview
 
