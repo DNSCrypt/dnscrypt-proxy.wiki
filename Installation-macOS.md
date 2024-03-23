@@ -242,7 +242,7 @@ This includes [dnscrypt-proxy switcher](https://github.com/matryer/bitbar-plugin
 
 So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
 
-### Error 127.0.0.1:53: bind: address already in use
+### If the "Error 127.0.0.1:53: bind: address already in use" error appears
 
 `mDNSResponder` listens to port 53 when applications using the native hypervisor run. Docker is an example of an application using this.
 
@@ -270,35 +270,3 @@ to
 ```
 
 Another workaround is to listen to a different port, and use a local firewall rule to redirect port 53 to it.
-
-### Installing on macOS Catalina
-
-Please follow the instructions as is up until:
-
-```sh
-./dnscrypt-proxy -service install
-```
-
-After this, you will need to `enable` the service:
-
-- Navigate into System preferences and then Security and Privacy
-- Then on the 'privacy' tab, You will now need to click the 'Lock' icon at the bottom to unlock it in order to make changes.
-- Scroll down to `Full Disk Access` and click it in the left-hand pane.
-- In the Right-hand pane, you'll see a box for 'dnscrypt-proxy' -- it will be unchecked.
-- Just click on the `tick` to enable it and press ok and close
-
-![OSX Security](https://user-images.githubusercontent.com/554607/84306442-61394580-ab53-11ea-998b-9eaf7ddc89d2.png)
-
-Now start the service:
-
-```sh
-./dnscrypt-proxy -service start
-```
-
-And you're good to go...
-
-```sh
-dig google.com
-```
-
-Should show `127.0.0.1#53` as your server address.
