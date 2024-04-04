@@ -85,6 +85,14 @@ The public key can also be obtained using a (DNSSEC-signed) DNS query:
 dig txt dnscrypt-proxy.key.dnscrypt.info.
 ```
 
+### Configuration files apart from the executable
+
+This is possible. The wizards choose keeping them together to be easy.
+
+If so, must specify the configuration file in absolute path with `-config`, when you run any command that needs the configuration file but it is not in the current directory.
+
+The subordinates (allow/block list, source/log files and etc.) in relative path follow [dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml)'s location.
+
 ### Upgrading
 
 Assuming that the official package from this repository was installed, here's how to upgrade to a new version:
