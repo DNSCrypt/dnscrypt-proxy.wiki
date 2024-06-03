@@ -85,13 +85,13 @@ The public key can also be obtained using a (DNSSEC-signed) DNS query:
 dig txt dnscrypt-proxy.key.dnscrypt.info.
 ```
 
-### Configuration files apart from the executable
+### Storing the application and its configuration in different directories
 
-This is possible. The wizards choose keeping them together to be easy.
+This approach is feasible. However, the developers chose to keep them together for simplicity.
 
-If so, must specify the configuration file in absolute path with `-config`, when you run any command that needs the configuration file but it is not in the current directory.
+If you do decide to store them separately, you must specify the configuration file using an absolute path with the `-config` option when running any command that requires the configuration file but is not located in the current directory.
 
-The subordinates (allow/block list, source/log files and etc.) in relative path follow [dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml)'s location.
+The subordinate files (such as allow/block lists, source/log files, and so on) use relative paths based on the location of the `[dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml)` file.
 
 ### Upgrading
 
