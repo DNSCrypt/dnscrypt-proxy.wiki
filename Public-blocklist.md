@@ -2,9 +2,9 @@
 
 These lists can be used as [filters](Filters).
 
-## generate-domains-blacklist.py
+## generate-domains-blocklist.py
 
-The `dnscrypt-proxy` source code includes a tool to fetch lists from remote locations, aggregate and optimized them, to finally build a clean blocklist that can be used with `dnscrypt-proxy`.
+The `dnscrypt-proxy` source code includes a tool to fetch lists from remote locations, aggregate and optimise them, to finally build a clean blocklist that can be used with `dnscrypt-proxy`.
 
 See [[Combining Blocklists]] for more information.
 
@@ -20,7 +20,7 @@ Updated daily and maintained by [Frank Denis](https://github.com/jedisct1).
 
 ## pup-filter
 
-A blocklist of domains that host potentially unwanted programs (PUP), based on the [malware-discoverer](https://github.com/zhouhanc/malware-discoverer). Blocklist is updated twice a day.
+A blocklist of domains that host potentially unwanted programs (PUP) based on the [malware-discoverer](https://github.com/zhouhanc/malware-discoverer). Blocklist is updated twice a day.
 
 https://gitlab.com/malware-filter/pup-filter#dnscrypt-proxy
 
@@ -50,7 +50,7 @@ Default domains-blacklist.conf with enabled RU AdList.
 
 https://github.com/notracking/hosts-blocklists/tree/master/dnscrypt-proxy
 
-Blocklist from actively maintained sources and automatically updated, cleaned, optimized and moderated on a daily basis. 
+Blocklist from actively maintained sources and automatically updated, cleaned, optimised and moderated on a daily basis. 
 
 ## Steven Black lists
 
