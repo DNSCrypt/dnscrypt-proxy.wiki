@@ -108,7 +108,7 @@ And now, for something intense, go to the dnscrypt-proxy directory, and type:
 Does it look like it started properly? If not, try to find out why. Here are some hints:
 
 * `dnscrypt-proxy.toml: no such file or directory`: copy the example configuration file as `dnscrypt-proxy.toml` as documented above.
-* `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't downlaod the correct file for your operating system and CPU.
+* `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't download the correct file for your operating system and CPU.
 * `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
 * `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the DNS port. Maybe something else, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one. Go back to step 2 and try again.
 * `dnscrypt-proxy.socket: TCP_NODELAY failed: Protocol not available`: Those warnings are expected when using systemd socket activation and can be safely ignored. They happen because systemd tries to apply TCP only options for UDP socket. This shouldn't affect functionality.
