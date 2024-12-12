@@ -135,6 +135,30 @@ Want to completely delete that thing?
 
 `.\dnscrypt-proxy -service uninstall` & Delete the directory. Done.
 
+## Optional: run the proxy as a command line program instead of a system service
+
+It's totally fine.
+
+For advanced users, CLI interface will give you mamy real time information. Combined with other utils, you can minimize the CMD window to system tray. Recommendations:
+* https://github.com/plastovicka/HotkeyP
+* https://github.com/fcFn/traymond
+
+Ref: [A software that puts any application to the system tray](https://www.reddit.com/r/software/comments/mskgvn/a_software_that_puts_any_application_to_the/)
+
+For normal users, you can run the proxy in totally hidden mode, using 3rd party launchers or scripts. For example, save the following code as `dnscrypt-proxy.bat` beside `dnscrypt-proxy.exe`, and then run it.
+
+```bat
+@echo off
+setlocal EnableDelayedExpansion
+set argv=%*
+if "%~1"=="" (
+    set argv=%~dpn0
+)
+set argv=!argv:\=\\\\!
+set argv=!argv: =%%20!
+mshta javascript:new%%20ActiveXObject('Wscript\.Shell').Run('!argv!',0);close()
+```
+
 ## Optional: configure a backup server
 
 In the system preferences, the system can be configured with a secondary resolver (such as your ISP's or a public one like `9.9.9.9`) in addition to the primary one (`127.0.0.1`, aka `dnscrypt-proxy`).
