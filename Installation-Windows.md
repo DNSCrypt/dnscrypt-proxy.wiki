@@ -152,7 +152,7 @@ For normal users, you can run the proxy in totally hidden mode, using 3rd party 
 setlocal EnableDelayedExpansion
 set argv=%*
 if "%~1"=="" (
-    set argv=%~dpn0
+    set argv=%~dpn0.exe
 )
 set argv=!argv:\=\\\\!
 set argv=!argv: =%%20!
