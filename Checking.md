@@ -54,3 +54,19 @@ Below, there is an example of the Extended test, with two configured resolvers:
 | -------------- | -------------------------- | ------------------------------------ | ------------------- |
 | 212.47.228.136 | scaleway-fr.dnscrypt.info. | Scaleway                             | France              |
 | 130.59.118.147 | kirby.switch.ch.           | Swiss Education and Research Network | Zurich, Switzerland |
+
+## DNS leak traps
+
+"DNS leak" is a a misleading phrase, making people nervous, especially for those who are using proxy/VPN. Read https://en.wikipedia.org/wiki/DNS_leak first.
+
+For proxy/VPN users, the first thing is you are using a proxy/VPN to visit websites, obviously.
+
+In this process:
+
+1. there always will be a DNS resolver knows who (IP) is querying what (server name),
+2. you would expect it provide you a quick/nearby IP,
+3. the website always knows who (IP) is querying what (target IP, host name and resources), and they can check if the IP you connect to is the expected one based on your (proxy) IP.
+
+So, what's important is who this DNS resolver is. **Keeping DNS queries at the same exit node as the proxy which directly connects to the target website**, will make it most likely that you are the exit node. It is critical when you are using a proxy/VPN!
+
+Do not use side-loaded DNS for proxies, only if you know what you are  doing!
