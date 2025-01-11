@@ -84,7 +84,7 @@ example.com  $BOOTSTRAP
 example2.com 192.168.1.0,192.168.1.1,$BOOTSTRAP
 ```
 
-## Forwarding to the default DNS server
+## Forwarding to the default local DNS server
 
 As an alternative to an IP address, the special keyword `$DHCP` can be used in order to forward to the DNS resolvers provided by the DHCP server:
 
