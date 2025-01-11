@@ -75,6 +75,24 @@ The rules should use the `.in-addr.arpa` zone:
 254.169.in-addr.arpa 192.168.1.1
 ```
 
+## Forwarding to the bootstrap resolvers
+
+As an alternative to an IP address, the special keyword `$BOOTSTRAP` can be used in order to forward to the bootstrap resolvers:
+
+```text
+example.com  $BOOTSTRAP
+example2.com 192.168.1.0,192.168.1.1,$BOOTSTRAP
+```
+
+## Forwarding to the default DNS server
+
+As an alternative to an IP address, the special keyword `$DHCP` can be used in order to forward to the DNS resolvers provided by the DHCP server:
+
+```text
+example.com  $DHCP
+example2.com 192.168.1.0,$DHCP,$BOOTSTRAP
+```
+
 ## Forwarding and caching
 
 Routers usually have their own DNS cache. But most importantly, they also act as DHCP servers, keeping track of all the devices on the local network.
