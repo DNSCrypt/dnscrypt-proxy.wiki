@@ -53,7 +53,7 @@ Here are examples of valid name patterns:
 | `ads.*`         | matches anything with an "ads." prefix                                     |
 | `*.example.com` | matches example.com and all names within that zone such as www.example.com |
 | `example.com`   | identical to the above                                                     |
-| `=example.com`  | block example.com but not *.example.com                                    |
+| `=example.com`  | exactly matches example.com but not *.example.com                          |
 | `*sex*`         | matches any name containing that substring                                 |
 | `ads[0-9]*`     | matches any name with the prefix "ads" followed by one or more digits      |
 | `ads[a-z]*`     | matches any name with the prefix "ads" followed by one or more letters     |
