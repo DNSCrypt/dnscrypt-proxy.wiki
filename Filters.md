@@ -163,6 +163,7 @@ In order to do so:
 * add domains to allow in the `allowed-names.txt` file.
 
 ## DNS rebinding protection
+
 `dnscrypt-proxy` can perform [DNS rebinding protection](https://en.wikipedia.org/wiki/DNS_rebinding#Protection) with its IP blocklist feature. Add the following entries to your `blocked-ips.txt` file:
 
 ```sh
