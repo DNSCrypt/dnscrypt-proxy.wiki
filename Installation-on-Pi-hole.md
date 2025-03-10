@@ -1,5 +1,5 @@
-The official Pi-hole wiki page for these instructions have been removed, so anyone is welcome to edit this Wiki and write a new guide here please.
+The official Pi-hole documentation now includes a guide for setting up DNSCrypt Proxy. You can find the latest instructions here: [Pi-hole DNSCrypt Proxy Guide](https://docs.pi-hole.net/guides/dns/dnscrypt-proxy/)
 
-In the meantime, check out this guide:
+If you're looking for an alternative guide, you may also find this blog post helpful: [DNS with Pi-hole & DNSCrypt](https://blog.sean-wright.com/dns-with-pi-hole-dnscrypt/)
 
-https://blog.sean-wright.com/dns-with-pi-hole-dnscrypt/
+Feel free to update this wiki with any additional insights or troubleshooting tips.
