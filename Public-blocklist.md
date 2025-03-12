@@ -18,12 +18,6 @@ Made using the above `generate-domains-blacklist.py` script with the default con
 
 Updated daily and maintained by [Frank Denis](https://github.com/jedisct1).
 
-## pup-filter
-
-A blocklist of domains that host potentially unwanted programs (PUP) based on the [malware-discoverer](https://github.com/zhouhanc/malware-discoverer). Blocklist is updated twice a day.
-
-https://gitlab.com/malware-filter/pup-filter#dnscrypt-proxy
-
 ## dnscrypt-proxy-config
 
 https://github.com/CNMan/dnscrypt-proxy-config
@@ -39,18 +33,6 @@ https://github.com/crazy-max/WindowsSpyBlocker/tree/master/data/dnscrypt
 A set of blacklist rules to block Windows telemetry.
 
 Updated monthly and maintained by [crazy-max](https://github.com/crazy-max).
-
-## jfoboss dnscrypt-domain-blacklists
-
-https://github.com/jfoboss/dnscrypt-domain-blacklists
-
-Default domains-blacklist.conf with enabled RU AdList.
-
-## notracking/hosts-blocklists
-
-https://github.com/notracking/hosts-blocklists/tree/master/dnscrypt-proxy
-
-Blocklist from actively maintained sources and automatically updated, cleaned, optimised and moderated on a daily basis. 
 
 ## Steven Black lists
 
