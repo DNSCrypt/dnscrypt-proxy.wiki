@@ -52,3 +52,15 @@ A list of lists.
 https://oisd.nl
 
 Designed to be set-it-and-forget-it. You should not find any false positives.
+
+## hagezi/dns-blocklists
+
+https://github.com/hagezi/dns-blocklists/wiki/FAQ#sources
+
+Based on various sources and custom denylists/extensions that have been optimized and extended to efficiently "clean the Internet" in all areas. Use **Wildcard Domains** format.
+
+## Energized Protection
+
+https://github.com/EnergizedProtection/block#%EF%B8%8E-packs
+
+Consolidates several reputable filters, and merges them into couple of protection packs with duplicates and dead/inactive domains removed. Use **Domains** format.
