@@ -1,12 +1,5 @@
 ## How to build dnscrypt-proxy
 
-### Limitations
-
-- Minimum requirement is go 1.13+
-- Building on a non-Android OS: You cannot build the android version without following this [guide](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Building-the-Android-version-on-non-Android-OS) first.
-- Building on Android: You cannot build for an android/arch different to your device's, nor can you build for Linux/any arch. Windows with any arch seems to work however.
-- Building for AMD Geode: compiling Go code on CPUs without the SSE instruction set requires a specific build of the Go compiler itself. See [here](https://github.com/rhy-ama/Geode-linux-go) for more information.
-
 ### 1. Build tools and starting up
 
 **Windows**: Install [git](https://gitforwindows.org/) and [go](https://golang.org/dl/). Or use [chocolatey](https://chocolatey.org):
@@ -41,7 +34,7 @@ cd dnscrypt-proxy-src
 Must be cloned into a folder called `src`.
 
 ```sh
-git clone https://github.com/DNSCrypt/dnscrypt-proxy src
+git clone --depth=1 https://github.com/DNSCrypt/dnscrypt-proxy src
 ```
 
 ### 4. Set environment variables
@@ -59,13 +52,7 @@ export GOARCH=amd64
 
 # Android
 export GOOS=android
-export GOARCH=arm64 (or: export GOARCH=arm; export GOARM=7)
-
-# AMD Geode (for linux, but can be changed as per GOOS parameter) - More information here: https://github.com/rhy-ama/Geode-linux-go
-export GOOS=linux
-export GOARCH=386
-export GO386=387
-```
+export GOARCH=arm64
 
 ### 5. Build dnscrypt-proxy
 
@@ -79,4 +66,19 @@ go build -ldflags="-s -w" -mod vendor
 
 The binary should be inside in the current directory.
 
-You will need root to access it directly (or even use dnscrypt-proxy). Otherwise, you can try copying it to [internal storage](https://termux.com/storage.html).
+### go: ../go.mod requires go >= ...
+
+If the build command returns an error similar to `go: ../go.mod requires go >= ...`, it means your Go toolchain is older than the version `dnscrypt-proxy` was developed and tested with.
+
+`dnscrypt-proxy` generally uses the latest stable Go version as it is released.
+
+You can download a more recent version of Go from the official [Go website](https://golang.org/dl/). The downloaded files can be installed anywhere and can be removed afterwards.
+
+Alternatively, you can use [goenv](https://github.com/go-nv/goenv), a convenient tool for installing (even temporarily) multiple versions of Go.
+
+### Building for Android
+
+- Building on a non-Android OS: You cannot build the Android version without following this [guide](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Building-the-Android-version-on-non-Android-OS) first.
+- Building on Android: You cannot build for an android/arch different to your device's, nor can you build for Linux/any arch. Windows with any arch seems to work however.
+
+You will need root to use dnscrypt-proxy. Otherwise, you can try copying it to internal storage.
