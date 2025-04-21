@@ -169,7 +169,7 @@ In order to do so:
 ```sh
 # Localhost rebinding protection
 0.0.0.0
-127.0.0.*
+127.*
 
 # RFC1918 rebinding protection
 10.*
