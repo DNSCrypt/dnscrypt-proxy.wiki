@@ -10,7 +10,7 @@ example.com 192.168.2.37
 
 The above rule means that `dnscrypt-proxy` will return `192.168.2.37` as a response to a query for `example.com` or even `www.example.com`.
 
-Maybe the actual IP address of this name is totally different. But the proxy will override it, and not even send the query to the DNS resolver. It will directly send an response with this IP to all clients.
+Maybe the actual IP address of this name is totally different. But the proxy will override it, and not even send the query to the DNS resolver. It will directly send a response with this IP to all clients.
 
 The domain doesn't even have to exist: the IP will be returned as if it did.
 
@@ -42,7 +42,7 @@ www.google.*    forcesafesearch.google.com
 
 This returns the IP address of `forcesafesearch.google.com` for queries to `www.google.*`, which is a way to force Google to return only "family-safe" results.
 
-Target names are resolved and `CNAME` records are flattened. If the IP address for a target changes, the new IP will be automatically be picked up.
+Target names are resolved and `CNAME` records are flattened. If the IP address for a target changes, the new IP will be automatically picked up.
 
 Unlike `HOSTS` files, `dnscrypt-proxy`'s cloaking module can scale to large number of rules with no significant speed penalty.
 
@@ -55,7 +55,7 @@ localhost                127.0.0.1
 localhost                ::1
 ```
 
-For load-balancing, multiple IP addresses of the same class can also be provided using the same format, one `<pattern> <ip`> pair per line:
+For load-balancing, multiple IP addresses of the same class can also be provided using the same format, one `<pattern> <ip>` pair per line:
 
 ```text
 server                192.168.100.55

@@ -10,7 +10,7 @@ The following procedure was made on a [Scaleway](https://www.scaleway.com/) serv
 
 You don't need an expensive, beefy server. A common belief is that a public DNS resolver needs a lot of memory. But the cache hit ratio doesn't increase linearly with the cache size. There are little practical benefits in having more than 1 GB RAM in a caching resolver.
 
-I chose a Scaleway VC1S. For Eur 2.99 (~ $3.67) a month, this gets you unlimited bandwidth, 2 GB RAM, and way more CPU power that you will ever need run a typical public DNS cache. Since I'm not gonna store any logs, disk space is not important.
+I chose a Scaleway VC1S. For Eur 2.99 (~ $3.67) a month, this gets you unlimited bandwidth, 2 GB RAM, and way more CPU power than you will ever need to run a typical public DNS cache. Since I'm not going to store any logs, disk space is not important.
 
 ![1](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/1.jpg)
 

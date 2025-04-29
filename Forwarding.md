@@ -35,7 +35,7 @@ example.com 192.168.2.1,192.168.2.2
 
 They will be tried in random order.
 
-Forwarding can make encrypted DNS and services incompatible with encrypted DNS play well with each other.
+Forwarding can help encrypted DNS and services that are incompatible with encrypted DNS play well with each other.
 
 But most people may want to only redirect their local domain (for example `.localdomain` or `.lan`) to their router IP address.
 
