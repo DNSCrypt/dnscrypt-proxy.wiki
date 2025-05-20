@@ -53,6 +53,7 @@ export GOARCH=amd64
 # Android
 export GOOS=android
 export GOARCH=arm64
+```
 
 ### 5. Build dnscrypt-proxy
 
