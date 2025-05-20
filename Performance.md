@@ -4,6 +4,7 @@ Independently from the protocol, dnscrypt-proxy implements features to reduce DN
 
 * [IPv6 blocking](#ipv6-blocking)
 * [DNS cache](#dns-cache)
+* [Hot Reload Configuration](#hot-reload-configuration)
 * [Cipher suites (DoH)](#cipher-suites-doh)
 
 ## IPv6 blocking
@@ -72,5 +73,25 @@ If a suboptimal cipher suite is automatically chosen, you can attempt to force a
 In some cases, a suboptimal suite is automatically selected but cannot be improved. For example - `mullvad-doh` on MIPS (where ChaCha20 performs best) connects with `TLS_AES_256_GCM_SHA384 [4866]`, but forcing `TLS_CHACHA20_POLY1305_SHA256 [4867]` does not have any effect because it uses TLS 1.3 so it remains at `[4866]`. In this case you should choose a different server if you're experiencing performance issues.
 
 Reference - [cipher_suites.go](https://github.com/golang/go/blob/master/src/crypto/tls/cipher_suites.go)
+
+## Hot Reload Configuration
+
+Starting with version 2.1.10, hot-reloading of configuration files is disabled by default to reduce CPU and memory usage. Hot-reloading allows you to modify filtering rules, cloaking rules, and other configuration files without restarting the proxy.
+
+To enable hot-reloading, add the following to your configuration file:
+
+```toml
+enable_hot_reload = true
+```
+
+When hot-reloading is enabled, the proxy will monitor the following files for changes:
+- `allowed-names.txt`: Rules for allowed domain names
+- `allowed-ips.txt`: Rules for allowed IP addresses
+- `blocked-names.txt`: Rules for blocked domain names
+- `blocked-ips.txt`: Rules for blocked IP addresses
+- `cloaking-rules.txt`: Domain cloaking rules
+- `forwarding-rules.txt`: Domain forwarding rules
+
+For most users, keeping hot-reloading disabled (the default) is recommended for optimal performance. Only enable it if you frequently modify your configuration files and want changes to take effect immediately without restarting the proxy.
 
 # [Filtering](Filters)

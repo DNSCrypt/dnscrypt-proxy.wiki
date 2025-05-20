@@ -18,6 +18,13 @@ It responds to standard DNS queries, and can be thus configured in network setti
 
 But when it receives a query, it will encrypt and authenticate it before sending it to upstream servers able to understand the encrypted protocol.
 
+`dnscrypt-proxy` supports multiple encrypted DNS protocols:
+- DNSCrypt v2
+- DNS-over-HTTPS (DoH) with TLS 1.3
+- HTTP/3 (QUIC) for DoH connections
+- Anonymized DNSCrypt
+- Oblivious DoH (ODoH)
+
 `dnscrypt-proxy` can accept connections on multiple IP addresses and ports (so it can expose an IPv6 address, even if the upstream servers are only accessible over IPv4). But it can also manage multiple upstream servers simultaneously.
 
 ## An example, static server entry
@@ -82,6 +89,24 @@ server_names = ['exampledns', 'exampledns2']
 If you are running your own DNS resolver, the `static` section can be used to quickly let `dnscrypt-proxy` know how to connect to your server. The server software will either display the DNS stamp you can just copy and paste, or you can compute it using a tool such as the [Online DNS Stamp calculator](https://stamps.dnscrypt.info).
 
 Manually adding static definitions doesn't scale. So, for resolvers that are not meant to be private and used by a single system, we need a better system.
+
+## HTTP/3 Support Configuration
+
+dnscrypt-proxy supports HTTP/3 (HTTP over QUIC) for DoH connections. This protocol uses UDP instead of TCP and can provide better performance, especially on networks with packet loss.
+
+To enable HTTP/3 support, add the following to your configuration:
+
+```toml
+http3 = true
+```
+
+By default, HTTP/3 is only used for servers that advertise support through the Alt-Svc header. If you want to try HTTP/3 first for all DoH servers (falling back to HTTP/2 if the connection fails), you can enable:
+
+```toml
+http3_probe = true
+```
+
+Note that the `http3_probe` setting is disabled by default since it can make connections significantly slower for servers that don't support HTTP/3.
 
 This is what we are going to see next.
 

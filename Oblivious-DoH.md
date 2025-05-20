@@ -4,13 +4,13 @@
 
 - [List of public ODoH servers](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh-servers.md)
 
-[Oblivious DoH](https://tfpauly.github.io/draft-pauly-adaptive-dns-privacy/draft-pauly-dprive-oblivious-doh.html) is similar to [[Anonymized DNS]], but for a variant of the DoH protocol.
+[Oblivious DoH](https://datatracker.ietf.org/doc/html/rfc9230) is similar to [[Anonymized DNS]], but for a variant of the DoH protocol. It is now a formalized standard in RFC 9230.
 
 Instead of directly sending a query to a target DoH server, the client encrypts it for that server, but sends it to a relay.
 
 The relay then forwards that encrypted query to the actual DoH server, and then forwards the response back.
 
-This intermediate hop helps decorrelating clients IP addresses with the queries they sent.
+This intermediate hop helps decorrelate clients' IP addresses from the queries they send, enhancing privacy.
 
 An ODoH relay can only communicate with an ODoH server and an ODoH client. Relays can't get responses from a generic DoH server that doesn't support ODoH.
 
@@ -18,7 +18,35 @@ An ODoH relay can only communicate with an ODoH server and an ODoH client. Relay
 
 `dnscrypt-proxy` supports ODoH since version 2.0.46.
 
-The [ODoH servers list](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh.md) contains both ODoH-compatible servers, and ODoH relays.
+## Enabling ODoH Support
+
+To enable ODoH support in dnscrypt-proxy, you need to:
+
+1. Enable ODoH servers in your configuration:
+
+```toml
+odoh_servers = true
+```
+
+2. Add the ODoH servers and relays sources to your configuration:
+
+```toml
+[sources.odoh-servers]
+  urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-servers.md', 'https://download.dnscrypt.info/resolvers-list/v3/odoh-servers.md']
+  cache_file = 'odoh-servers.md'
+  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  refresh_delay = 73
+  prefix = ''
+
+[sources.odoh-relays]
+  urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-relays.md', 'https://download.dnscrypt.info/resolvers-list/v3/odoh-relays.md']
+  cache_file = 'odoh-relays.md'
+  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  refresh_delay = 73
+  prefix = ''
+```
+
+The [ODoH servers list](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh-servers.md) contains ODoH-compatible servers, while the [ODoH relays list](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh-relays.md) contains the relays needed to connect to them.
 
 Once one or more of the servers (whose name starts with `odoh-`) have been configured in the `servers_list` setting, the intermediate relays to reach them have to be configured.
 

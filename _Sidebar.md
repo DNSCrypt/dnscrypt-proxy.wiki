@@ -20,6 +20,8 @@
   - [Logging](Logging)
   - [Anonymized DNS](Anonymized-DNS)
   - [ODoH (Oblivious DNS-over-HTTPS)](Oblivious-DoH)
+  - [DNS64](DNS64)
+  - [Monitoring UI](Monitoring-UI)
   - [Built-in DoH server / Firefox ESNI](Local-DoH)
 - [Checking that your DNS traffic is encrypted](Checking)
 - [Automatic Updates](Updates)
