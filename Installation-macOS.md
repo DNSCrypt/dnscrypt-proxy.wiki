@@ -236,11 +236,11 @@ See chapter 'Making things go fast - IPv6 blocking' for [DNSmasq](https://www.th
 
 ### Control dnscrypt-proxy from the menu bar
 
-[BitBar](https://github.com/matryer/bitbar) is a really nice tool to add very useful features to your macOS menu bar.
+[PingBar](https://github.com/jedisct1/pingbar) is now the recommended GUI for macOS users to control dnscrypt-proxy and their DNS settings. It provides an easy way to manage dnscrypt-proxy from your menu bar.
 
-This includes [dnscrypt-proxy switcher](https://github.com/matryer/bitbar-plugins/blob/master/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
+Alternatively, [BitBar](https://github.com/matryer/bitbar) is another tool that can add features to your macOS menu bar. This includes [dnscrypt-proxy switcher](https://github.com/matryer/bitbar-plugins/blob/master/Network/dnscrypt-proxy-switcher.10s.sh) to control `dnscrypt-proxy` from the menu bar.
 
-So you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using this menu bar tool.
+With either tool, you can keep dnscrypt-proxy always running as a background service, and just toggle it on and off using the menu bar.
 
 ### If the "Error 127.0.0.1:53: bind: address already in use" error appears
 
