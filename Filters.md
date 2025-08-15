@@ -44,7 +44,7 @@ The [`LTSV`](http://ltsv.org/) format is a structured format which is more suita
 
 ## Filter patterns
 
-Filters are loaded from files sharing a common format: a text file, with one line per pattern.
+Filters are loaded from files sharing a common format: a text file, with one line per [pattern](https://pkg.go.dev/path/filepath#Match).
 
 Here are examples of valid name patterns:
 
