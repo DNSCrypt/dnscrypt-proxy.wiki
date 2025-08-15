@@ -48,16 +48,17 @@ Filters are loaded from files sharing a common format: a text file, with one lin
 
 Here are examples of valid name patterns:
 
-| Pattern         | Result                                                                     |
-| --------------- | -------------------------------------------------------------------------- |
-| `ads.*`         | matches anything with an "ads." prefix                                     |
-| `*.example.com` | matches example.com and all names within that zone such as www.example.com |
-| `example.com`   | identical to the above                                                     |
-| `=example.com`  | exactly matches example.com but not *.example.com                          |
-| `*sex*`         | matches any name containing that substring                                 |
-| `ads[0-9]*`     | matches any name with the prefix "ads" followed by one or more digits      |
-| `ads[a-z]*`     | matches any name with the prefix "ads" followed by one or more letters     |
-| `ads*.example*` | *, ? and [] can be used anywhere, but prefixes/suffixes are faster         |
+| Pattern                   | Result                                                                     |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `ads.*`                   | matches anything with an "ads." prefix                                     |
+| `*.example.com`           | matches example.com and all names within that zone such as www.example.com |
+| `example.com`             | identical to the above                                                     |
+| `=example.com`            | exactly matches example.com but not *.example.com                          |
+| `[a-z0-9\-_]*.example.com`| matches *.example.com but not example.com                                  |
+| `*sex*`                   | matches any name containing that substring                                 |
+| `ads[0-9]*`               | matches any name with the prefix "ads" followed by one or more digits      |
+| `ads[a-z]*`               | matches any name with the prefix "ads" followed by one or more letters     |
+| `ads*.example*`           | *, ? and [] can be used anywhere, but prefixes/suffixes are faster         |
 
 The `example.com` (shorthand for `*.example.com`) pattern is the most common, as it will block the domain itself, but also all names within that domain.
 
