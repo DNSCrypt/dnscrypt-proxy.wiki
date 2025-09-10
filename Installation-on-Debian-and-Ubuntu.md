@@ -149,7 +149,7 @@ sudo dnscrypt-proxy -service stop
 sudo dnscrypt-proxy -service uninstall
 ```
 
-### Configure the systemd DNS to use dnscryt-proxy
+### Configure the systemd DNS to use dnscrypt-proxy
 
 Type:
 
