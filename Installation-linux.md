@@ -39,7 +39,7 @@ Type the following command:
 ss -lp 'sport = :domain'
 ```
 
-This may ouptut something similar to:
+This may output something similar to:
 
 ```text
 tcp    LISTEN     0      128    127.0.0.1:domain                *:*                     users:(("unbound",pid=28146,fd=6))
@@ -108,7 +108,7 @@ And now, for something intense, go to the dnscrypt-proxy directory, and type:
 Does it look like it started properly? If not, try to find out why. Here are some hints:
 
 * `dnscrypt-proxy.toml: no such file or directory`: copy the example configuration file as `dnscrypt-proxy.toml` as documented above.
-* `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't download the correct file for your operating system and CPU.
+* `not found ELF - not found - Syntax error: ")" unexpected` or something similar: you didn't download the correct file for your operating system and CPU.
 * `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
 * `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the DNS port. Maybe something else, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one. Go back to step 2 and try again.
 * `dnscrypt-proxy.socket: TCP_NODELAY failed: Protocol not available`: Those warnings are expected when using systemd socket activation and can be safely ignored. They happen because systemd tries to apply TCP only options for UDP socket. This shouldn't affect functionality.
@@ -187,7 +187,7 @@ Now, register this as a system service (still with `root` privileges, and while 
 
 If it doesn't spit out any errors, this is great! Your Linux distribution is compatible with the built-in installer.
 
-This assumes that the executable and the configuration file are in the same directory. If you didn't follow these recommendations, you're on your own modifiying the unit files.
+This assumes that the executable and the configuration file are in the same directory. If you didn't follow these recommendations, you're on your own modifying the unit files.
 
 Now that it's installed, it can be started:
 

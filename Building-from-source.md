@@ -65,7 +65,7 @@ cd src/dnscrypt-proxy
 go build -ldflags="-s -w" -mod vendor
 ```
 
-The binary should be inside in the current directory.
+The binary should be in the current directory.
 
 ### go: ../go.mod requires go >= ...
 

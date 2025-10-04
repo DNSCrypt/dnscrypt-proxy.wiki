@@ -46,7 +46,7 @@ Such queries can be due to obsolete software, misconfigured software, or even by
 
 ```toml
 [blocked_names]
-log_file = 'blocked-names.log`
+log_file = 'blocked-names.log'
 ```
 
 This section can be used to log names that have been blocked using block lists.

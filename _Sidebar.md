@@ -28,7 +28,7 @@
 - [Server sources](DNS-server-sources)
 - [Combining blocklists](Combining-Blocklists)
 - [Public Blocklist and other configuration files](Public-blocklist)
-- [Building from source](building-from-source)
+- [Building from source](Building-from-source)
   - [Building the Android version on non Android OS](Building-the-Android-version-on-non-Android-OS)
   - [Building dnscrypt proxy for jailbroken iOS](Building-dnscrypt-proxy-for-jailbroken-iOS)
 - [Run your own DNSCrypt server in under 10 minutes](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)

@@ -62,8 +62,8 @@ Does it look like it started properly?
 If not, try to find out why. Here are some hints:
 
 - `dnscrypt-proxy.toml: no such file or directory`: make a copy of `example-dnscrypt-proxy.toml` as `dnscrypt-proxy.toml`, the required config file, as explained above.
-- `not found ELF - not found - Syntax error: ")" unexpected` or something similiar: you didn't download the correct archive for macOS.
-- `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell as explain in Step 1. Use `sudo -s` to get one.
+- `not found ELF - not found - Syntax error: ")" unexpected` or something similar: you didn't download the correct archive for macOS.
+- `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell as explained in Step 1. Use `sudo -s` to get one.
 - `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the default DNS port. Maybe something else, a VPN, an ad-blocker, a firewall, maybe another instance of dnscrypt-proxy that you didn't stop before starting the new one.
 
 No errors? Amazing!
@@ -105,7 +105,7 @@ Check that everything works by sending a first query using dnscrypt-proxy:
 ./dnscrypt-proxy -resolve example.com
 ```
 
-Does it looks like it has successfully resolve example.com?
+Does it look like it has successfully resolved example.com?
 
 Sweet! Test a few more things: web browsing, file downloads, use your system normally and see if you can still connect without any DNS-related issues.
 
@@ -125,7 +125,7 @@ But tweak them one by one, so that if you ever screw up, you will know what exac
 Type `./dnscrypt-proxy` to start the server, and `ctrl-C` to stop it.
 Test, tweak, stop, test, tweak, stop until you are satisfied.
 
-The message `bare keys cannot contain '\n'` typically means that there is a syntax error in `dnscrypt-proxy.toml` configuration file.
+The message `bare keys cannot contain '\n'` typically means that there is a syntax error in the `dnscrypt-proxy.toml` configuration file.
 
 Are you satisfied? Good, let's install it permanently.
 
@@ -246,7 +246,7 @@ With either tool, you can keep dnscrypt-proxy always running as a background ser
 
 `mDNSResponder` listens to port 53 when applications using the native hypervisor run. Docker is an example of an application using this.
 
-`mDNSResponser` also listens to port 53 when Internet sharing has been enabled.
+`mDNSResponder` also listens to port 53 when Internet sharing has been enabled.
 
 It is quite annoying, because at the same time macOS doesn't allow to set a specific port for DNS queries. And `mDNSResponder`'s DNS proxy listens to all IPs, effectively preventing another local DNS resolver or proxy from running.
 
