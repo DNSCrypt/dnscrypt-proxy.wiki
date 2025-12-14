@@ -27,11 +27,17 @@ privacy_level = 1
   - If both `username` and `password` are empty, no authentication is required
 - `tls_certificate` and `tls_key`: Paths to TLS certificate and key files for HTTPS
   - If both are empty, HTTP will be used
-- `enable_query_log`: Set to `true` to show recent queries in the UI
+- `enable_query_log`: Set to `true` to show recent queries in the UI (works for `privacy_level < 2`)
 - `privacy_level`: Controls the level of detail shown in the UI
   - `0`: Show all details including client IPs
   - `1`: Anonymize client IPs (default)
   - `2`: Aggregate data only (no individual queries or domains shown)
+- `max_query_log_entries`: Maximum number of recent query log entries to keep in memory.
+  Helps control memory usage on high-traffic servers (default: `100`)
+- `max_memory_mb`: Maximum memory usage in MB for recent query logs.
+  Automatic cleanup when limit is exceeded (default: `1`)
+- `prometheus_enabled`: Enable Prometheus metrics endpoint (default: `false`)
+- `prometheus_path`: Path for Prometheus metrics endpoint (default: `/metrics`)
 
 ## Accessing the UI
 
