@@ -24,16 +24,18 @@ Over time, every server gets compared to all other servers and the list is progr
 
 ## Load-balancing options
 
-So, the servers are sorted from quickest to slowest. The load balancing is done using that list. You have a choice of 4 different ranges/sets from which to choose the server that will next be queried. The server is chosen randomly inside that set. The 4 possible values of the `lb_strategy` parameter are:
+So, the servers are sorted from quickest to slowest. The load balancing is done using that list. You have a choice of 6 different ranges/sets from which to choose the server that will next be queried. The server is chosen randomly inside that set. The 6 possible values of the `lb_strategy` parameter are:
 
 * `first` (always pick the fastest server in the list)
 * `p2` (randomly choose between the top 2 fastest servers)
 * `ph` (randomly choose between the top fastest half of all servers)
-* `random` (just pick any random server from the list)
+* `p<n>`: Randomly choose from fastest n servers (e.g., 'p3' for fastest 3).
+* `wp2` (weighted Power of Two - selects the better performing server from two random candidates based on real-time RTT and success rates)
+* `random` (randomly choose from all servers)
 
-This setting is a string, so you use `lb_strategy = 'p2'` in the configuration file.
+This setting is a string, so you use `lb_strategy = 'wp2'` in the configuration file.
 
-The default strategy is `p2` so `dnscrypt-proxy` will pick one of the two fastest servers. It will compare how fast that server was with a randomly chosen server and if that random server is faster, the random server will move up. The same is true for all strategies - random servers will move up in the list when they are faster than the server that was just queried.
+The default strategy is `wp2`, so `dnscrypt-proxy` will select one of two randomly chosen servers and compare their performance. The server with the better real-time round trip time (RTT) and success rates will be selected. Additionally, if any randomly chosen server performs faster than the server that was just queried, it will move up in the list. This mechanism applies to all strategies.
 
 ## Notes
 
