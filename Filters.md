@@ -192,7 +192,7 @@ In order to do so:
 172.31.*
 192.168.*
 ```
-**Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebinding protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can allow the relevant domain(s). In the case of Plex, add `plex.direct` to `allowed-names.txt`. Captive portal domains which resolve to private addresses can also be allowed in the same way.
+**Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebinding protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can allow the relevant domain(s). In the case of Plex, add `plex.direct` to `allowed-names.txt`. For captive portal domains, consider using the [captive portals feature](Captive-Portals) instead, which provides instant responses and works during proxy startup.
 
 ### Rebinding protection testing
 
