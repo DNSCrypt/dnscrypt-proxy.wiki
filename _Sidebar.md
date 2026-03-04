@@ -3,7 +3,7 @@
   - [Windows](Installation-Windows)
   - [macOS](Installation-macOS)
   - [Linux](Installation-linux)
-  - [pfsense](Installation-pfsense)
+  - [pfSense](Installation-pfsense)
   - [Pi-hole](Installation-on-Pi-hole)
   - [OpenWrt](Installation-on-OpenWrt)
   - [Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)

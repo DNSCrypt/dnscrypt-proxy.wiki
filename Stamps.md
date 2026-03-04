@@ -207,7 +207,7 @@ Scopes are permitted.
 
 DNS stamps are known to be used in the following applications:
 
-- [dnscrypt-proxy](https://github.com/jedisct1/dnscrypt-proxy)
+- [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy)
 - [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
 - [encrypted-dns-server](https://github.com/jedisct1/encrypted-dns-server)
 - [simple dnscrypt](https://github.com/instantsc/SimpleDnsCrypt)

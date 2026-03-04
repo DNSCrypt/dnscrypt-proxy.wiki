@@ -65,7 +65,7 @@ Looks fine? Let's move to the next step.
 
 ### Step 3: download and run dnscrypt-proxy
 
-Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/jedisct1/dnscrypt-proxy/releases/latest).
+Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/DNSCrypt/dnscrypt-proxy/releases/latest).
 
 There are quite a few files here, but you only need one, matching your operating system and architecture.
 

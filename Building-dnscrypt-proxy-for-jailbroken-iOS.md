@@ -153,7 +153,7 @@ DNSCloak's dnscrypt-proxy has no entitlements.
 
 1. Move the binary into /usr/bin: `mv dnscrypt-proxy /usr/bin/dnscrypt-proxy && chown root:wheel /usr/bin/dnscrypt-proxy && chmod 755 /usr/bin/dnscrypt-proxy`
 
-2. Using a computer (or something like Safari and a file manager on the device if you prefer), [download](https://github.com/jedisct1/dnscrypt-proxy/releases/latest) an archive containing the configuration files (like dnscrypt-proxy-macos-2.0.19.tar.gz). (Depending on how far `master` has deviated from the last release, you might need to get them from Git instead.)
+2. Using a computer (or something like Safari and a file manager on the device if you prefer), [download](https://github.com/DNSCrypt/dnscrypt-proxy/releases/latest) an archive containing the configuration files (like dnscrypt-proxy-macos-2.0.19.tar.gz). (Depending on how far `master` has deviated from the last release, you might need to get them from Git instead.)
 
 3. Save for the `dnscrypt-proxy` binary, extract the archive's contents to a folder somewhere. Copy example-dnscrypt-proxy.toml to dnscrypt-proxy.toml, and make the following changes:
 * perhaps uncomment `tls_cipher_suite`

@@ -8,7 +8,7 @@
 choco install git golang
 ```
 
-Now open a Powershell window (Win+X > Windows Powershell).
+Now open a PowerShell window (Win+X > Windows PowerShell).
 
 **Linux**: Open a terminal window, install git and go:
 
@@ -80,6 +80,6 @@ Alternatively, you can use [goenv](https://github.com/go-nv/goenv), a convenient
 ### Building for Android
 
 - Building on a non-Android OS: You cannot build the Android version without following this [guide](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Building-the-Android-version-on-non-Android-OS) first.
-- Building on Android: You cannot build for an android/arch different to your device's, nor can you build for Linux/any arch. Windows with any arch seems to work however.
+- Building on Android: You cannot build for an Android architecture different from your device's, nor can you build for Linux/any architecture. Windows with any architecture seems to work, however.
 
 You will need root to use dnscrypt-proxy. Otherwise, you can try copying it to internal storage.

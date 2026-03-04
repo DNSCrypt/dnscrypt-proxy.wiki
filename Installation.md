@@ -4,7 +4,7 @@
 
 You can't. Because [DNSCrypt](https://github.com/DNSCrypt/dnscrypt-protocol/blob/master/DNSCRYPT-V2-PROTOCOL.txt) is just a specification.
 
-However, that specification has been implemented in software such as [unbound](https://www.unbound.net/), [dnsdist](https://dnsdist.org/), [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper), [Simple DNSCrypt](https://github.com/instantsc/SimpleDnsCrypt) and [dnscrypt-proxy](https://github.com/jedisct1/dnscrypt-proxy).
+However, that specification has been implemented in software such as [unbound](https://www.unbound.net/), [dnsdist](https://dnsdist.org/), [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper), [Simple DNSCrypt](https://github.com/instantsc/SimpleDnsCrypt) and [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy).
 
 dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and can locally block unwanted content, reveal where your devices are silently sending data to, make applications feel faster by caching DNS responses, and improve security and confidentiality by communicating to upstream DNS servers over secure channels.
 
@@ -13,16 +13,16 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 * [Installation on Windows](Installation-Windows)
 * [Installation on macOS](Installation-macOS)
 * [Installation on Linux](Installation-linux)
-* [Installation on pfsense](Installation-pfsense)
-* [Installation on Pi-Hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
-* [Installation on OpenWRT / LEDE](Installation-on-OpenWRT)
+* [Installation on pfSense](Installation-pfsense)
+* [Installation on Pi-hole](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
+* [Installation on OpenWrt / LEDE](Installation-on-OpenWrt)
 * [Installation on Synology](https://github.com/SynoCommunity/spksrc/wiki/FAQ-dnscrypt-proxy)
 * [Installation on OPNsense](https://github.com/opnsense/docs/blob/master/source/manual/how-tos/dnscrypt-proxy.rst)
 * [Installation on EdgeOS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-on-EdgeOS)
 
 ### Graphical front-ends
 
-* [Simple DNSCrypt](https://simplednscrypt.org/) is a simple management tool to configure dnscrypt-proxy on windows based systems.
+* [Simple DNSCrypt](https://simplednscrypt.org/) is a simple management tool to configure dnscrypt-proxy on Windows-based systems.
 * [DNSCloak](https://itunes.apple.com/us/app/dnscloak-dnscrypt-client/id1330471557?mt=8) is a full-featured DNSCrypt client for iOS, with filtering, logging, caching, password protection and more. No jailbreak required.
 * [AdGuard Pro](https://adguard.com/) for iOS, Android, macOS and Windows embeds dnscrypt-proxy in a slick user interface.
 * [dnscrypt-proxy switcher](https://github.com/jedisct1/bitbar-dnscrypt-proxy-switcher/) is a plugin for Bitbar on macOS, to control dnscrypt-proxy usage from the menu bar.
@@ -33,7 +33,7 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 
 ### Setting up dnscrypt-proxy (general guidelines)
 
-1.  Extract and adjust the configuration file [dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml) to your needs. In case you started fresh, ensure you backup your modified `dnscrypt-proxy.toml` file.
+1.  Extract and adjust the configuration file [dnscrypt-proxy.toml](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml) to your needs. In case you started fresh, ensure you back up your modified `dnscrypt-proxy.toml` file.
 
 Note: You can choose a set of preferred servers in the `dnscrypt-proxy.toml` file.
 
@@ -51,7 +51,7 @@ Example:
 server_names = ['google', 'cloudflare']
 ```
 
-When doing this filters are ignored if you explicitly name the set of resolvers to use `['google', 'cloudflare']`
+When doing this, filters are ignored if you explicitly name the set of resolvers to use `['google', 'cloudflare']`.
 
 Filters are used when the list is empty, which means `all resolvers from configured sources, matching the filters`.
 
@@ -91,7 +91,7 @@ This approach is feasible. However, the developers chose to keep them together f
 
 If you do decide to store them separately, you must specify the configuration file using an absolute path with the `-config` option when running any command that requires the configuration file but is not located in the current directory.
 
-The subordinate files (such as allow/block lists, source/log files, and so on) use relative paths based on the location of the `[dnscrypt-proxy.toml](https://github.com/jedisct1/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml)` file.
+The subordinate files (such as allow/block lists, source/log files, and so on) use relative paths based on the location of the [dnscrypt-proxy.toml](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml) file.
 
 ### Upgrading
 

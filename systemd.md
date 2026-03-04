@@ -33,7 +33,7 @@ Here are sample systemd units for a standalone installation:
 ```
 [Unit]
 Description=DNSCrypt-proxy client
-Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Documentation=https://github.com/DNSCrypt/dnscrypt-proxy/wiki
 Requires=dnscrypt-proxy.socket
 After=network.target
 Before=nss-lookup.target
@@ -63,7 +63,7 @@ WantedBy=multi-user.target
 ```
 [Unit]
 Description=DNSCrypt-proxy socket
-Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Documentation=https://github.com/DNSCrypt/dnscrypt-proxy/wiki
 Before=nss-lookup.target
 Wants=nss-lookup.target
 Wants=dnscrypt-proxy-resolvconf.service
@@ -108,7 +108,7 @@ If you would like to use use multiple interfaces, you can use multiple socket fi
 ```
 [Unit]
 Description=DNSCrypt-proxy loopback socket
-Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Documentation=https://github.com/DNSCrypt/dnscrypt-proxy/wiki
 Before=nss-lookup.target
 Wants=nss-lookup.target
 Wants=dnscrypt-proxy-resolvconf.service
@@ -128,7 +128,7 @@ WantedBy=sockets.target
 ```
 [Unit]
 Description=DNSCrypt-proxy ethernet socket
-Documentation=https://github.com/jedisct1/dnscrypt-proxy/wiki
+Documentation=https://github.com/DNSCrypt/dnscrypt-proxy/wiki
 Before=nss-lookup.target
 Wants=nss-lookup.target
 Wants=dnscrypt-proxy-resolvconf.service

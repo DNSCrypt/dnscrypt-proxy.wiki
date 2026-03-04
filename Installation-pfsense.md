@@ -1,4 +1,4 @@
-# Installation on pfsense
+# Installation on pfSense
 
 ## Installation
 
@@ -17,7 +17,7 @@ cp dnscrypt-proxy/freebsd-amd64/example-dnscrypt-proxy.toml /usr/local/etc/dnscr
 ```
 
 Edit the configuration `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml` to suit your needs.  
-(I would suggest `listen_addresses = ['127.0.0.1:5300']` to avoid conflicts with the regular Pfsense DNS services, in addition to your own preferences regarding which servers to use, etc.)
+(I would suggest `listen_addresses = ['127.0.0.1:5300']` to avoid conflicts with the regular pfSense DNS services, in addition to your own preferences regarding which servers to use, etc.)
 
 
 ## Launching dnscrypt-proxy at boot
@@ -50,9 +50,9 @@ Log output shows in *Status* -> *System Logs* (System/General section).
 
 ## Configuration of Unbound
 
-To make proper use of dnscrypt-proxy, you'll likely want to configure the regular Pfsense resolver to forward all queries there.
+To make proper use of dnscrypt-proxy, you'll likely want to configure the regular pfSense resolver to forward all queries there.
 
-Assuming that Unbound is in use (referred to as *DNS Resolver* in the Pfsense UI), this can be done by putting something like this in *Services* -> *DNS Resolver* -> *Custom options* (make sure that the IP and port numbers correspond to what you configured in `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml`):
+Assuming that Unbound is in use (referred to as *DNS Resolver* in the pfSense UI), this can be done by putting something like this in *Services* -> *DNS Resolver* -> *Custom options* (make sure that the IP and port numbers correspond to what you configured in `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml`):
 
 ```
 do-not-query-localhost: no

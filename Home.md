@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.github.com/jedisct1/dnscrypt-proxy/master/logo.png?2">
+  <img src="https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/logo.png?2">
 </p>
 
 ### <center>- [Download dnscrypt-proxy here](https://github.com/DNSCrypt/dnscrypt-proxy/releases) -</center>
@@ -16,7 +16,7 @@ If you have contributed, feel free to add your details below:
 - [@afonari](https://github.com/afonari) — [Alexandr Fons](https://afonari.com/)
 - [@AmirHosseinKarimi](https://github.com/AmirHosseinKarimi) — [Amir Hossein Karimi](https://www.vira.studio/)
 - [@B00ze64](https://github.com/B00ze64) — Sylvain
-- [@balupton](https://balupton) — [Benjamin Lupton](https://balupton.com)
+- [@balupton](https://balupton.com) — [Benjamin Lupton](https://balupton.com)
 - [@bitbeans](https://github.com/bitbeans) — Christian Hermann
 - [@chuacw](https://github.com/chuacw) — [Chee Wee Chua](https://chuacw.ath.cx/blogs/chuacw/default.aspx?r=1221)
 - [@DaCoolX](https://github.com/DaCoolX)
