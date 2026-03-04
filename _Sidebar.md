@@ -23,7 +23,7 @@
   - [DNS64](DNS64)
   - [Captive portals](Captive-Portals)
   - [Monitoring UI](Monitoring-UI)
-  - [Built-in DoH server / Firefox ESNI](Local-DoH)
+  - [Built-in DoH server / Firefox ECH](Local-DoH)
 - [Checking that your DNS traffic is encrypted](Checking)
 - [Automatic Updates](Updates)
 - [Server sources](DNS-server-sources)

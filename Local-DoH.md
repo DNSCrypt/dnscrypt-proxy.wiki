@@ -62,23 +62,23 @@ cert_key_file = "privkey.pem"
 
 `cert_file` and `cert_key_file` can be generated using [Let's Encrypt](https://letsencrypt.org/).
 
-## How to enable ESNI in Firefox
+## How to enable ECH in Firefox
 
-Firefox and Cloudflare used to be running an experiment called ESNI. ESNI was the name of an obsolete version of ECH (Encrypted ClientHello), a TLS extension to hide the server name in TLS (including HTTPS) connections.
+Firefox and Cloudflare used to be running an experiment called ESNI. ESNI was an obsolete predecessor of ECH (Encrypted ClientHello), a TLS extension to hide the server name in TLS (including HTTPS) connections.
 
-They are both experimenting with ECH, the new revision of the protocol. Firefox ECH [support](https://blog.mozilla.org/security/2021/01/07/encrypted-client-hello-the-future-of-esni-in-firefox/) was implemented in Firefox 85 in exchange for ESNI, which is no longer supported.
+ECH is now standardized as [RFC 9849](https://www.rfc-editor.org/rfc/rfc9849.html), but deployment is still limited. Firefox ECH [support](https://blog.mozilla.org/security/2021/01/07/encrypted-client-hello-the-future-of-esni-in-firefox/) was implemented in Firefox 85 in exchange for ESNI, which is no longer supported.
 
 While this may eventually be a significant privacy improvement, ECH currently has some caveats to be aware of:
 
-- It is a work-in-progress design and has not yet seen significant (or really any) security analysis.
-- It hasn't been deployed anywhere, besides experiments in Firefox and on Cloudflare servers. Even when using Firefox, ECH will never be used except when connecting to some websites from Cloudflare customers.
+- ECH is standardized (RFC 9849), but client/server support and deployment are still limited.
+- In practice, ECH is mostly available on Cloudflare-enabled sites. Even when using Firefox, ECH will not be used except when connecting to some websites from Cloudflare customers.
 - Enabling ECH will trigger an extra DNS query for every single new hostname, even for hosts that don't support ECH. Every time a query for a host that doesn't support is made, an error will be returned (`NXDOMAIN`).
 - Enabling ECH in Firefox breaks some websites ("Secure connection failed - `SSL_ERROR_NO_CYPHER_OVERLAP`" or "[SSL_ERROR_MISSING_ESNI_EXTENSION](https://www.google.com/search?q=%22SSL_ERROR_MISSING_ESNI_EXTENSION%22)").
-- Keep in mind that ECH is still unfinished. What is available is only a technology preview.
+- Implementations are still evolving, so expect occasional breakage or fallback to cleartext SNI.
 
 Firefox has a setting to enable ECH, but for some unexplained reasons, the web browser ignores it unless it was also configured to bypass your DNS settings.
 
-However, `dnscrypt-proxy`'s local DoH server can be configured in Firefox, so that the ECH/ESNI setting will not be ignored.
+However, `dnscrypt-proxy`'s local DoH server can be configured in Firefox, so that the ECH setting will not be ignored.
 
 After having set up the `local DoH` feature as documented above, open the DoH server full URL (ex: `https://127.0.0.1:3000/dns-query`) as a regular website with Firefox.
 
@@ -100,22 +100,22 @@ Next, type `about:config` in the URL bar, search for `trr` and make the followin
 - Set `network.security.esni.enabled` to `true` (deprecated)
 - Restart Firefox
 
-You can finally check if the Firefox+Cloudflare ESNI experiment is enabled [here](https://www.cloudflare.com/ssl/encrypted-sni/) (don't pay attention to the "Secure DNS" column, the green mark will only be shown when using Cloudflare). But this test doesn't yet work for ECH.
+You can finally check if the Firefox+Cloudflare ECH experiment is enabled [here](https://www.cloudflare.com/ssl/encrypted-sni/) (don't pay attention to the "Secure DNS" column, the green mark will only be shown when using Cloudflare). Note that this test page was built for ESNI and doesn't yet detect ECH.
 
-Note that the actual resolvers don't have to be Cloudflare's, and don't have to use the DoH protocol either. ESNI is perfectly compatible with DNSCrypt and Anonymized DNSCrypt.
+Note that the actual resolvers don't have to be Cloudflare's, and don't have to use the DoH protocol either. ECH is compatible with DNSCrypt and Anonymized DNSCrypt.
 
 In order to revert the changes, set `network.trr.mode` to `0`. Other parameters will then be ignored, so they can be left as-is.
 
 ## Using ECH in Chrome
 
-The Local DoH hack is not required with Chrome. `dnscrypt-proxy`` works with Chrome and ECH out of the box.
+The Local DoH hack is not required with Chrome. `dnscrypt-proxy` works with Chrome and ECH out of the box.
 
 However, this still requires using Cloudflare as a resolver.
 
-Some versions of Chrome enable ECH by default, others don't. This is something you can manually set by typing `chrome://flags` in the URL bar, and then changeing the `Encrypted ClientHello` property.
+Some versions of Chrome enable ECH by default, others don't. This is something you can manually set by typing `chrome://flags` in the URL bar, and then changing the `Encrypted ClientHello` property.
 
 ## Caution!
 
 Enabling `ECH` doesn't actually do anything unless the website you are connecting to was explicitly configured to support it. This requires TLS 1.3.
 
-As of today, this is not supported anywhere, except on websites cached by Cloudflare and participating to the experiment.
+As of today, support is still limited, mostly on Cloudflare-enabled sites participating in the experiment.
