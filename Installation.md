@@ -23,7 +23,7 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 ### Graphical front-ends
 
 * [Simple DNSCrypt](https://simplednscrypt.org/) is a simple management tool to configure dnscrypt-proxy on Windows-based systems.
-* [DNSCloak](https://itunes.apple.com/us/app/dnscloak-dnscrypt-client/id1330471557?mt=8) is a full-featured DNSCrypt client for iOS, with filtering, logging, caching, password protection and more. No jailbreak required.
+* [DNSCloak](https://apps.apple.com/us/app/dnscloak-dnscrypt-client/id1330471557) is a full-featured DNSCrypt client for iOS, with filtering, logging, caching, password protection and more. No jailbreak required.
 * [AdGuard Pro](https://adguard.com/) for iOS, Android, macOS and Windows embeds dnscrypt-proxy in a slick user interface.
 * [dnscrypt-proxy switcher](https://github.com/jedisct1/bitbar-dnscrypt-proxy-switcher/) is a plugin for Bitbar on macOS, to control dnscrypt-proxy usage from the menu bar.
 

@@ -16,7 +16,7 @@ The 5$ variant is quite sufficient
 
 **Download and copy the following startscript (type Boot):** [dnscrypt_install.sh](https://github.com/DNSCrypt/dnscrypt-server-docker/blob/68649e6e4a336770b05f9ac2fec65a9d932e0cc4/scripts/install-centos.sh)
 
-![](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/docs/docs/img/vultr-dnscrypt-start-script.png)
+![](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/docs/docs/img/vultr-dnscrypt-start-script.png)
 
 ![](https://raw.githubusercontent.com/bitbeans/docs/master/img/vultr.com/step4.PNG)
 

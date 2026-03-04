@@ -1,6 +1,6 @@
-The easiest way to run your own server is probably to use the [jedisct1/dnscrypt-server docker image](https://github.com/jedisct1/dnscrypt-server-docker).
+The easiest way to run your own server is probably to use the [dnscrypt-server Docker image](https://github.com/DNSCrypt/dnscrypt-server-docker).
 
-Alternatively, if you already have a running DNS resolver, you can simply install the [Encrypted DNS Server](https://github.com/jedisct1/encrypted-dns-server) proxy.
+Alternatively, if you already have a running DNS resolver, you can simply install the [Encrypted DNS Server](https://github.com/DNSCrypt/encrypted-dns-server) proxy.
 
 Here is how to get from zero to a full working server in less than 10 minutes.
 
@@ -12,13 +12,13 @@ You don't need an expensive, beefy server. A common belief is that a public DNS 
 
 I chose a Scaleway VC1S. For Eur 2.99 (~ $3.67) a month, this gets you unlimited bandwidth, 2 GB RAM, and way more CPU power than you will ever need to run a typical public DNS cache. Since I'm not going to store any logs, disk space is not important.
 
-![1](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/1.jpg)
+![1](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/1.jpg)
 
 I then chose "Docker" as an image, and made sure that "allocate a public IP" was checked.
 
 1 minute later, the host was up and running, my public IP was allocated, and I could ssh to it right away.
 
-![2](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/2.jpg)
+![2](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/2.jpg)
 
 ## Ensure that the system is up-to-date
 
@@ -26,19 +26,19 @@ After a new instance of a base image has been spawned, it might not be a bad ide
 
 `apt update; apt dist-upgrade` confirmed that it was well worth it.
 
-![3](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/3.jpg)
+![3](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/3.jpg)
 
 Looks like the Scaleway Docker image comes with a change to the default Docker configuration, so `apt` asked whether that change should be kept.
 
-![4](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/4.jpg)
+![4](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/4.jpg)
 
 These changes look pretty legit, so I didn't want to overwrite them, and just chose "No, keep the file as is".
 
-![5](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/5.jpg)
+![5](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/5.jpg)
 
 At that point, you can use `apt autoremove` to remove unneeded packages if you like. Then, reboot the system. Not strictly necessary, but since nothing's running on the server yet, now is a good time to check that it can still boot perfectly.
 
-![6](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/6.jpg)
+![6](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/6.jpg)
 
 ## Install the DNSCrypt server
 
@@ -49,7 +49,7 @@ jedisct1/dnscrypt-server init -N example.com -E 51.15.38.62:443
 
 Note: `unbound-dnscrypt-server` was renamed `dnscrypt-server`. This screenshot needs an update. Use the command above.
 
-![7](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/7.jpg)
+![7](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/7.jpg)
 
 `51.15.38.62` is the external IP address of the server; the one I ssh'd to.
 
@@ -57,7 +57,7 @@ Note: `unbound-dnscrypt-server` was renamed `dnscrypt-server`. This screenshot n
 
 The command quickly downloads and configures the image.
 
-![8](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/8.jpg)
+![8](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/8.jpg)
 
 Boom, the server is configured. Keep a copy of what the command just printed, such as the stamp. This is what you will need to give to clients so they can connect.
 
@@ -67,7 +67,7 @@ Boom, the server is configured. Keep a copy of what the command just printed, su
 docker start dnscrypt-server
 ```
 
-![9](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/9.jpg)
+![9](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/9.jpg)
 
 Done. Your DNSCrypt server is up and running. It's doing caching, DNSSEC validation, it supports the latest version of the DNSCrypt protocol, it monitors itself.
 
@@ -77,7 +77,7 @@ If you want to make it start automatically after the server reboots, just type:
 docker update --restart=unless-stopped dnscrypt-server
 ```
 
-![10](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/10.jpg)
+![10](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/10.jpg)
 
 ## Done
 
@@ -95,7 +95,7 @@ Note that the name can be different from the one used in the certificate (the `-
 
 Enjoy your new server, and share it with the world!
 
-![11](https://raw.githubusercontent.com/jedisct1/dnscrypt-server-docker/doc/assets/11.jpg)
+![11](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/11.jpg)
 
 ## Backing up important data
 

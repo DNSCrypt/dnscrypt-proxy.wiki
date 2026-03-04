@@ -33,7 +33,7 @@
   - [Building the Android version on non Android OS](Building-the-Android-version-on-non-Android-OS)
   - [Building dnscrypt proxy for jailbroken iOS](Building-dnscrypt-proxy-for-jailbroken-iOS)
 - [Run your own DNSCrypt server in under 10 minutes](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
-  - [Using a standalone proxy](https://github.com/jedisct1/encrypted-dns-server)
+  - [Using a standalone proxy](https://github.com/DNSCrypt/encrypted-dns-server)
   - [Using Docker](https://github.com/DNSCrypt/dnscrypt-server-docker)
   - [Installation example on Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [Installation example on Vultr](DNSCrypt-server-with-vultr.com)

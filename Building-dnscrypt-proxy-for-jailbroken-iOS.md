@@ -23,7 +23,7 @@
 
 2. Install the [Xcode Command Line Tools](https://developer.apple.com/downloads/)
 
-3. Install [Go](https://golang.org/dl/)
+3. Install [Go](https://go.dev/dl/)
 
 ### Building a binary
 

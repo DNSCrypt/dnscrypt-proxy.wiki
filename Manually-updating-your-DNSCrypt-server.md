@@ -1,4 +1,4 @@
-This guide assumes you're using the [jedisct1/dnscrypt-server docker image](https://github.com/jedisct1/dnscrypt-server-docker) to run the server.
+This guide assumes you're using the [dnscrypt-server Docker image](https://github.com/DNSCrypt/dnscrypt-server-docker) to run the server.
 
 If you prefer to automate this you can use [v2tec/watchtower](https://github.com/v2tec/watchtower).
 

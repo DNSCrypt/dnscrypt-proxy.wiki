@@ -2,7 +2,7 @@
 
 ### 1. Build tools and starting up
 
-**Windows**: Install [git](https://gitforwindows.org/) and [go](https://golang.org/dl/). Or use [chocolatey](https://chocolatey.org):
+**Windows**: Install [git](https://gitforwindows.org/) and [go](https://go.dev/dl/). Or use [chocolatey](https://chocolatey.org):
 
 ```sh
 choco install git golang
@@ -16,7 +16,7 @@ Now open a PowerShell window (Win+X > Windows PowerShell).
 <pkg-install-command> git golang
 ```
 
-**Android**: Install [Termux](https://termux.com/) and start it. Then install git and go:
+**Android**: Install [Termux](https://termux.dev/) and start it. Then install git and go:
 
 ```sh
 pkg install git golang
@@ -73,7 +73,7 @@ If the build command returns an error similar to `go: ../go.mod requires go >= .
 
 `dnscrypt-proxy` generally uses the latest stable Go version as it is released.
 
-You can download a more recent version of Go from the official [Go website](https://golang.org/dl/). The downloaded files can be installed anywhere and can be removed afterwards.
+You can download a more recent version of Go from the official [Go website](https://go.dev/dl/). The downloaded files can be installed anywhere and can be removed afterwards.
 
 Alternatively, you can use [goenv](https://github.com/go-nv/goenv), a convenient tool for installing (even temporarily) multiple versions of Go.
 

@@ -147,7 +147,7 @@ Then, each resolver starts with a name (a markdown subtitle, starting with two l
 
 Really, you can include whatever you want here. But one thing the description must include is the stamp. It will be automatically parsed by the proxy to associate it to the server name.
 
-If you use the [dnscrypt server Docker image](https://github.com/jedisct1/dnscrypt-server-docker), the stamp will be displayed after installation.
+If you use the [dnscrypt server Docker image](https://github.com/DNSCrypt/dnscrypt-server-docker), the stamp will be displayed after installation.
 
 If you use some other server software, you can use the [DNS stamp calculator](https://stamps.dnscrypt.info) to compute it. This works both for DNSCrypt and DNS-over-HTTPS.
 

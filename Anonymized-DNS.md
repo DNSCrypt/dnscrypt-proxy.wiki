@@ -92,7 +92,7 @@ The Anonymized DNSCrypt extension was designed to only relay encrypted DNS data.
 
 Like DNSCrypt, this is an open specification: [Anonymized DNSCrypt specification](https://github.com/DNSCrypt/dnscrypt-protocol/blob/master/ANONYMIZED-DNSCRYPT.txt)
 
-[Encrypted DNS Server](https://github.com/jedisct1/encrypted-dns-server) can be used to quickly set up a relay on a Linux or BSD machine.
+[Encrypted DNS Server](https://github.com/DNSCrypt/encrypted-dns-server) can be used to quickly set up a relay on a Linux or BSD machine.
 
 ## All combinations seem to be "incompatible with anonymization"
 

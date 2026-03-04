@@ -14,7 +14,7 @@ This intermediate hop helps decorrelate clients' IP addresses from the queries t
 
 An ODoH relay can only communicate with an ODoH server and an ODoH client. Relays can't get responses from a generic DoH server that doesn't support ODoH.
 
-[`doh-server`](https://github.com/jedisct1/doh-server) supports Oblivious DoH since version 0.4.0. Unless `POST` queries have been disabled, this doesn't require any additional configuration.
+[`doh-server`](https://github.com/DNSCrypt/doh-server) supports Oblivious DoH since version 0.4.0. Unless `POST` queries have been disabled, this doesn't require any additional configuration.
 
 `dnscrypt-proxy` supports ODoH since version 2.0.46.
 
