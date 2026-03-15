@@ -12,7 +12,7 @@ The following instructions are for installing from the official OpenWrt reposito
 
 Type `dnscrypt-proxy2` in the `Filter` box then `Install` the desired package
 
-Add `127.0.0.53` to `Network` > `DHCP and DNS` > `General Settings` > `DNS forwardings`
+Add `127.0.0.53` to `Network` > `DHCP and DNS` > `Forwards` > `DNS Forwards`
 
 `Save & Apply`
 
