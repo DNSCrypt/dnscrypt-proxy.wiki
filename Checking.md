@@ -57,11 +57,13 @@ Below, there is an example of the Extended test, with two configured resolvers:
 
 ## DNS leak traps
 
-"DNS leak" is a misleading phrase, making people nervous, especially for those who are using proxy/VPN. Read https://en.wikipedia.org/wiki/DNS_leak first.
+"DNS leak" is a misleading phrase, making people nervous if they didn't correctly understand it.
+
+It only occurs with the context that users are using a VPN or encrypted proxy. Read https://en.wikipedia.org/wiki/DNS_leak first.
 
 For proxy/VPN users, the first thing is you are using a proxy/VPN to visit websites, obviously.
 
-In this process:
+Fundamental factors:
 
 1. there always will be a DNS resolver knows who (IP) is querying what (server name),
 2. you would expect it provide you a quick/nearby IP,
