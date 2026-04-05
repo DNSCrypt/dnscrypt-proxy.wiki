@@ -40,5 +40,6 @@
 - [DNS stamps specifications](https://dnscrypt.info/stamps-specifications/)
 - [Windows Tips](Windows-Tips)
   - [Network Connectivity Status Indicator (NCSI)](Windows-NCSI)
+  - [DNSSEC on Windows](Windows-DNSSEC)
 - [dnscrypt-proxy in the media](dnscrypt-proxy-in-the-media)
 - [Planned Features](planned-features)
