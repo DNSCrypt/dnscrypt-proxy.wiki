@@ -23,7 +23,9 @@ Ref: https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions#Tools.
     require_dnssec = true
     ```
 
-2. Some servers support DNSSEC but don't use it by default. They use it only when you request. So, choose those use DNSSEC by default, or disable those don't.
+2. If you use a [backup server](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-Windows#optional-configure-a-backup-server), ensure it is also using DNSSEC.
+
+3. Some servers support DNSSEC but don't use it by default. They use it only when you request. So, choose those use DNSSEC by default, or disable those don't.
 
     ```
     # Server names chosen to use
