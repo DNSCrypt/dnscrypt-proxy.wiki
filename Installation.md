@@ -30,7 +30,7 @@ dnscrypt-proxy is a flexible DNS proxy. It runs on your computer or router, and 
 ### Not-graphical front-ends
 
 * [dnscrypt-proxy-android](https://github.com/quindecim/dnscrypt-proxy-android) is a Magisk module for Android. Root required.
-* [dnscrypt-proxy-android](https://github.com/Turbolqk/dnscrypt-proxy-android) - updated & maintained fork of the Android Magisk module.
+* [dnscrypt-proxy-android](https://github.com/Turbolqk/dnscrypt-proxy-android) is an updated & maintained fork of the Android Magisk module.
 
 ### Setting up dnscrypt-proxy (general guidelines)
 
