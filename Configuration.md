@@ -88,6 +88,8 @@ server_names = ['exampledns', 'exampledns2']
 
 If you are running your own DNS resolver, the `static` section can be used to quickly let `dnscrypt-proxy` know how to connect to your server. The server software will either display the DNS stamp you can just copy and paste, or you can compute it using a tool such as the [Online DNS Stamp calculator](https://stamps.dnscrypt.info).
 
+When a static server is explicitly named in `server_names`, it is used regardless of the [server-source filters](Configuration-Sources#filters), including `dnscrypt_servers`, `doh_servers`, and `odoh_servers`. These filters apply to automatic selection from configured sources, not to explicitly named servers.
+
 Manually adding static definitions doesn't scale. So, for resolvers that are not meant to be private and used by a single system, we need a better system.
 
 ## HTTP/3 Support Configuration
