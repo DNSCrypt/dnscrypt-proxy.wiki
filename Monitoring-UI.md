@@ -1,8 +1,6 @@
 # Monitoring UI
 
-> Requires v2.1.10+
-
-dnscrypt-proxy includes a web-based monitoring interface that provides real-time statistics and information about your DNS queries. This feature helps you visualize DNS traffic, monitor performance, and troubleshoot issues.
+Since version 2.1.10, dnscrypt-proxy includes a web-based monitoring interface that provides real-time statistics and information about your DNS queries. This feature helps you visualize DNS traffic, monitor performance, and troubleshoot issues.
 
 ## Configuration
 
