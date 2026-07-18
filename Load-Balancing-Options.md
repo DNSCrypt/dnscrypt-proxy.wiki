@@ -2,6 +2,14 @@
 
 `dnscrypt-proxy` comes with a load balancing algorithm. It will send consecutive DNS queries to different DNS servers randomly chosen from a sorted (from fastest to slowest) set of a chosen size. The size of that set is what you can choose in the configuration file with the `lb_strategy` parameter. A server will be chosen randomly among the N fastest servers in your list of servers (or if you are not specifically choosing servers with the `server_names` parameter, among the N fastest servers from all servers that match your requirements.)
 
+## One Resolver Per Query
+
+Load balancing selects one resolver for each outgoing, uncached DNS query. It does not send copies of the same query to two or more resolvers concurrently and return the first response.
+
+If an exchange with the selected resolver fails or times out, the same query is not automatically retried with another resolver. A subsequent client retry is a new query and can be assigned to a different resolver according to the selected `lb_strategy`.
+
+Sending every query to multiple resolvers in parallel would multiply their workload and operating costs while discarding all but one of the responses. The small latency reduction this might provide to an individual client would not make a practical difference in most cases. At scale, the extra traffic would instead increase resolver load, cost, and global latency, degrading the service for everyone.
+
 ## How The List Of Servers Is Populated
 
 When `dnscrypt-proxy`:
