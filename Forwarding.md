@@ -35,6 +35,34 @@ example.com 192.168.2.1,192.168.2.2
 
 They will be tried in random order.
 
+## Forwarding through the configured proxy
+
+Selected forwarding rules can use the SOCKS proxy configured by the top-level
+`proxy` option. Configure the proxy and forwarding rules in
+`dnscrypt-proxy.toml`:
+
+```toml
+proxy = 'socks5://10.0.0.3:1080'
+forwarding_rules = 'forwarding-rules.txt'
+```
+
+Then prefix the complete server list with the case-sensitive `$PROXY:` marker:
+
+```text
+example.com $PROXY:8.8.8.8,9.9.9.9
+```
+
+The marker applies to every server on the line. The selected DNS server is
+reached through the configured proxy using regular DNS-over-TCP. This does not
+turn the forwarded connection into DNSCrypt or DNS-over-HTTPS, and SOCKS does
+not encrypt DNS traffic by itself. Rules without `$PROXY:` retain their normal
+direct-forwarding behavior.
+
+Only explicit DNS server IP addresses can follow `$PROXY:`. It cannot be
+combined with `$BOOTSTRAP`, `$DHCP`, or `$RESOLVCONF:`. A proxied rule is
+rejected when the `proxy` option is missing or when the rule contains no valid
+server address.
+
 Forwarding can help encrypted DNS and services that are incompatible with encrypted DNS play well with each other.
 
 But most people may want to only redirect their local domain (for example `.localdomain` or `.lan`) to their router IP address.
