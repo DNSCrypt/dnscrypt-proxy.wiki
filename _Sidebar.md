@@ -38,7 +38,7 @@
   - [Installation example on Scaleway](How-to-setup-your-own-DNSCrypt-server-in-less-than-10-minutes)
   - [Installation example on Vultr](DNSCrypt-server-with-vultr.com)
 - [DNS stamps specifications](https://dnscrypt.info/stamps-specifications/)
-- [Windows Tips](Windows-Tips)
+- Windows tips
   - [Network Connectivity Status Indicator (NCSI)](Windows-NCSI)
   - [DNSSEC on Windows](Windows-DNSSEC)
 - [dnscrypt-proxy in the media](dnscrypt-proxy-in-the-media)

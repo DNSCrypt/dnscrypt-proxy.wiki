@@ -108,7 +108,7 @@ When using wildcards, `dnscrypt-proxy` tries to choose relays so that they are n
 
 You may also leverage `disabled_server_names` to prevent servers operated by entities used by relays from being used. Here is an illustration of such configuration.
 
-In the following example, we have two servers, `cs-fr` and `bcn-dnscrypt`, that can also act as relays. We disable them as servers, and enable them as relays. 
+In the following example, we have two servers, `cs-fr` and `scaleway-ams`, that can also act as relays. We disable them as servers, and enable them as relays.
 
 The relevant parts of the `dnscrypt-proxy.toml` file would be as follows:
 
@@ -118,7 +118,7 @@ The relevant parts of the `dnscrypt-proxy.toml` file would be as follows:
 #server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
 
 # Server names to disable, because we use them as relays
-disabled_server_names = ['cs-fr', 'bcn-dnscrypt']
+disabled_server_names = ['cs-fr', 'scaleway-ams']
 
 # Filters
 dnscrypt_servers = true
@@ -129,7 +129,7 @@ doh_servers = false
 [anonymized_dns]
 
 routes = [
-   { server_name='*', via=['anon-cs-fr', 'anon-bcn'] }
+   { server_name='*', via=['anon-cs-fr', 'anon-scaleway-ams'] }
 ]
 
 skip_incompatible = true
@@ -140,5 +140,5 @@ With the above configuration, there is no possibility to use a server and a rela
 After applying above changes, restart the `dnscrypt-proxy` service and check the logs and/or status - there should be the following information:
 
 ```
-[NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-bcn]
+[NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-scaleway-ams]
 ```

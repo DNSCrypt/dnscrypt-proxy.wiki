@@ -2,7 +2,7 @@
 
 Even when you are not browsing any websites, devices constantly send a large amount of DNS traffic.
 
-`dnscrypt-proxy` let you watch in real time what DNS queries are being sent, so you can block the ones you don't trust.
+`dnscrypt-proxy` lets you watch in real time what DNS queries are being sent, so you can block the ones you don't trust.
 
 These logs stay on your computer: they are just saved as local files, and are not sent to any servers.
 
@@ -35,7 +35,7 @@ The `[nx_log]` section:
 
 ```toml
 [nx_log]
-file = 'nx.log`
+file = 'nx.log'
 ```
 
 can be used to log queries that were sent by clients to domains that don't exist.
@@ -78,7 +78,7 @@ Logging these is mainly only useful for debugging purposes.
 log_file = 'allowed-ips.log'
 ```
 
-Similarly, a set of IP addresses to never block can be provided. If at least one IP addreses in that list is present in a response, the response wil not be blocked.
+Similarly, a set of IP addresses to never block can be provided. If at least one IP address in that list is present in a response, the response will not be blocked.
 
 This can be logged, even though this is also mainly only useful for debugging purposes.
 
@@ -146,6 +146,7 @@ Encryption can be configured in the `dnscrypt-proxy.toml` file:
 ## - "ipcrypt-deterministic": Deterministic encryption (same IP always encrypts to same value) - requires 16-byte key
 ## - "ipcrypt-nd": Non-deterministic encryption with 8-byte tweak - requires 16-byte key
 ## - "ipcrypt-ndx": Non-deterministic encryption with 16-byte tweak (extended) - requires 32-byte key
+## - "ipcrypt-pfx": Prefix-preserving encryption - requires 32-byte key
 
 algorithm = "none"
 
@@ -154,8 +155,9 @@ algorithm = "none"
 ## - ipcrypt-deterministic: 32 hex chars (16 bytes) - Generate with: openssl rand -hex 16
 ## - ipcrypt-nd: 32 hex chars (16 bytes) - Generate with: openssl rand -hex 16
 ## - ipcrypt-ndx: 64 hex chars (32 bytes) - Generate with: openssl rand -hex 32
+## - ipcrypt-pfx: 64 hex chars (32 bytes) - Generate with: openssl rand -hex 32
 ## Example for deterministic/nd: key = "1234567890abcdef1234567890abcdef"
-## Example for ndx: key = "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+## Example for ndx/pfx: key = "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ## IMPORTANT: Keep this key secret
 
 key = ""
@@ -165,7 +167,7 @@ Set `algorithm` to `ipcrypt-deterministic` for deterministic encryption, or set 
 
 Then create a 16-byte key with the `openssl rand -hex 16` command, and copy the output into the `key` property.
 
-`ipcrypt-ndx` is another option for non-deterministic encryption that requires a 32-byte key and produces longer output for more theoretical security. But `ipcrypt-nd` is generally recommended as it is plenty secure, more compact, and faster.
+`ipcrypt-ndx` is another option for non-deterministic encryption that requires a 32-byte key and produces longer output. `ipcrypt-pfx` is a 32-byte-key, prefix-preserving mode that emits encrypted IP addresses. But `ipcrypt-nd` is generally recommended as it is plenty secure, more compact, and faster.
 
 For more information, see the [IPCrypt](https://ipcrypt-std.github.io/) website.
 

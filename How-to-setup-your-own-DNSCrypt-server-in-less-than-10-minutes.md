@@ -12,13 +12,9 @@ You don't need an expensive, beefy server. A common belief is that a public DNS 
 
 I chose a Scaleway VC1S. For Eur 2.99 (~ $3.67) a month, this gets you unlimited bandwidth, 2 GB RAM, and way more CPU power than you will ever need to run a typical public DNS cache. Since I'm not going to store any logs, disk space is not important.
 
-![1](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/1.jpg)
-
 I then chose "Docker" as an image, and made sure that "allocate a public IP" was checked.
 
 1 minute later, the host was up and running, my public IP was allocated, and I could ssh to it right away.
-
-![2](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/2.jpg)
 
 ## Ensure that the system is up-to-date
 
@@ -26,19 +22,11 @@ After a new instance of a base image has been spawned, it might not be a bad ide
 
 `apt update; apt dist-upgrade` confirmed that it was well worth it.
 
-![3](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/3.jpg)
-
 Looks like the Scaleway Docker image comes with a change to the default Docker configuration, so `apt` asked whether that change should be kept.
-
-![4](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/4.jpg)
 
 These changes look pretty legit, so I didn't want to overwrite them, and just chose "No, keep the file as is".
 
-![5](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/5.jpg)
-
 At that point, you can use `apt autoremove` to remove unneeded packages if you like. Then, reboot the system. Not strictly necessary, but since nothing's running on the server yet, now is a good time to check that it can still boot perfectly.
-
-![6](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/6.jpg)
 
 ## Install the DNSCrypt server
 
@@ -47,17 +35,13 @@ docker run --ulimit nofile=90000:90000 --name=dnscrypt-server -p 443:443/udp -p 
 jedisct1/dnscrypt-server init -N example.com -E 51.15.38.62:443
 ```
 
-Note: `unbound-dnscrypt-server` was renamed `dnscrypt-server`. This screenshot needs an update. Use the command above.
-
-![7](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/7.jpg)
+Note: `unbound-dnscrypt-server` was renamed `dnscrypt-server`. Use the command above.
 
 `51.15.38.62` is the external IP address of the server; the one I ssh'd to.
 
 `example.com` is the name of my forthcoming brand new shiny DNSCrypt server. That's a pretty bad name. Try to be more creative, and more unique. It doesn't have to be an existing domain name.
 
 The command quickly downloads and configures the image.
-
-![8](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/8.jpg)
 
 Boom, the server is configured. Keep a copy of what the command just printed, such as the stamp. This is what you will need to give to clients so they can connect.
 
@@ -67,8 +51,6 @@ Boom, the server is configured. Keep a copy of what the command just printed, su
 docker start dnscrypt-server
 ```
 
-![9](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/9.jpg)
-
 Done. Your DNSCrypt server is up and running. It's doing caching, DNSSEC validation, it supports the latest version of the DNSCrypt protocol, it monitors itself.
 
 If you want to make it start automatically after the server reboots, just type:
@@ -76,8 +58,6 @@ If you want to make it start automatically after the server reboots, just type:
 ```sh
 docker update --restart=unless-stopped dnscrypt-server
 ```
-
-![10](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/10.jpg)
 
 ## Done
 
@@ -94,8 +74,6 @@ server_names = ['scaleway-ams']
 Note that the name can be different from the one used in the certificate (the `-N` parameter used when setting up the service). That name is just for people to be able to refer to a specific server. A certificate, on the other hand, can be reused on multiple servers.
 
 Enjoy your new server, and share it with the world!
-
-![11](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-server-docker/doc/assets/11.jpg)
 
 ## Backing up important data
 

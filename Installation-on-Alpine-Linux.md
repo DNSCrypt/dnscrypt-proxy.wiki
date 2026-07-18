@@ -2,7 +2,7 @@
 
 ## Enabling the Community Repository
 
-dnscrypt-proxy is in the 'community' repository which needs to be enabled in `/etc/apk/respositories` by removing the comment `#` on the appropriate line e.g.
+dnscrypt-proxy is in the 'community' repository which needs to be enabled in `/etc/apk/repositories` by removing the comment `#` on the appropriate line e.g.
 
 ```text
 # main and community enabled, testing disabled on the 'edge' branch
@@ -51,7 +51,7 @@ or
 ```
 ## Files
 Configuration of the `/etc/dnscrypt-proxy/dnscrypt-proxy.toml` file is discussed elsewhere on this wiki.
-There are also some examples on [https://wiki.alpinelinux.org/wiki/DNSCrypt-Proxy](https://wiki.alpinelinux.org/wiki/DNSCrypt-Proxy). 
+There are also some examples in the [Alpine package sources](https://github.com/alpinelinux/aports/tree/master/community/dnscrypt-proxy).
 
 Example configuration files are stored in `/usr/share/dnscrypt-proxy`.
 

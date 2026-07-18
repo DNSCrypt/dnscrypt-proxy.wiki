@@ -2,7 +2,7 @@ Following instruction was tested on ERLite-3 running 1.10.x EdgeOS.
 
 # Prerequisites
 
-Install `dnsutils`. Check [this](https://help.ubnt.com/hc/en-us/articles/205202560-EdgeRouter-Add-Debian-Packages-to-EdgeOS) in case of problems with installation.
+Install `dnsutils`. Consult the EdgeOS documentation if you encounter problems with the installation.
 
 ```sh
 sudo apt-get install -y dnsutils
@@ -11,7 +11,7 @@ sudo ntpdate -b 216.239.35.0
 
 Remove the `dnssec` option from `/etc/dnsmasq.conf`.
 
-It's safe to set system DNS for the router, even if it will be ignored by dnsmaq. This can prevent problems while rourer boots and dnscrypt-proxy is not yet available. Call:
+It's safe to set system DNS for the router, even if it will be ignored by dnsmasq. This can prevent problems while the router boots and dnscrypt-proxy is not yet available. Call:
 
 ```text
 show dns forwarding nameservers
@@ -30,7 +30,7 @@ save
 Login to your router with ssh. Download MIPS64 binary from [releases](https://github.com/DNSCrypt/dnscrypt-proxy/releases/latest) page (update version number):
 
 ```sh
-curl -L -o dnscrypt-proxy.tar.gz https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.0.45/dnscrypt-proxy-linux_mips64-2.0.45.tar.gz
+curl -L -o dnscrypt-proxy.tar.gz https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.17/dnscrypt-proxy-linux_mips64-2.1.17.tar.gz
 ```
 
 Unpack the content of this archive:
@@ -57,13 +57,15 @@ cp linux-mips64/example-dnscrypt-proxy.toml linux-mips64/dnscrypt-proxy.toml
 vi linux-mips64/dnscrypt-proxy.toml
 ```
 
-Most important part is to edit `listen_address`. I propose the following change:
-```sh
+Most important part is to edit `listen_addresses`. I propose the following change:
+
+```toml
 listen_addresses = ['127.0.0.1:5353']
 ```
 
 Optionally, improve performance enabling this entry:
-```sh
+
+```toml
 tls_cipher_suite = [52392, 49199]
 ```
 
@@ -129,7 +131,7 @@ Make sure dnsmasq is not using system nameserver:
 delete service dns forwarding system 
 ```
 
-Remove dnsmasq cache, because dnscrypt-proxy caches internally and it's unnecesary to double-cache queries:
+Remove dnsmasq cache, because dnscrypt-proxy caches internally and it's unnecessary to double-cache queries:
 
 ```text
 set service dns forwarding cache-size 0

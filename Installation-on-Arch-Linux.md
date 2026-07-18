@@ -28,7 +28,6 @@ systemctl enable --now dnscrypt-proxy.service
 
 # Further Reading
 
-For more on the [`dnscrypt-proxy`](https://www.archlinux.org/packages/community/x86_64/dnscrypt-proxy/) package, refer to its [Arch Wiki page](https://wiki.archlinux.org/index.php/Dnscrypt-proxy). Consider also the [forums](https://bbs.archlinux.org/) if you have questions.
+For more on the [`dnscrypt-proxy`](https://archlinux.org/packages/extra/x86_64/dnscrypt-proxy/) package, refer to its [Arch Wiki page](https://wiki.archlinux.org/index.php/Dnscrypt-proxy). Consider also the [forums](https://bbs.archlinux.org/) if you have questions.
 
 Refer to the [official systemd manual pages](https://www.freedesktop.org/software/systemd/man/) for more on how to work with services and sockets.
-

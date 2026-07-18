@@ -12,7 +12,7 @@ This particular list is also visible as a nice web component here: https://dnscr
 
 First, you don't have to manually enter names and stamps any more. In fact, the `[static]` section is generally useless unless you run your own servers.
 
-`dnscrypt-proxy` can download lists, verify them, and automatically download updates. All the resolvers defined in a list can then be used just by adding their name to the `resolver_names` property.
+`dnscrypt-proxy` can download lists, verify them, and automatically download updates. All the resolvers defined in a list can then be used just by adding their name to the `server_names` property.
 
 For example, the `public-resolvers` list above is loaded by the example configuration file. So you can use any resolver names it contains without having to provide any other information. This, for example, should work out of the box:
 
@@ -24,7 +24,7 @@ Just as a static configuration would, creating and maintaining these lists still
 
 Anyone can create a list, sign it, and publish it on any website for everybody else to use. This defines a "source": a mechanism to subscribe to lists, automatically download them and keep them always up to date.
 
-Do you wish you had a list that only includes resolves in some specific countries? Create such a list, possibly by copy/pasting resolvers from another list, sign it, and share it online.
+Do you wish you had a list that only includes resolvers in some specific countries? Create such a list, possibly by copy/pasting resolvers from another list, sign it, and share it online.
 
 Are you running several public resolvers? Put their information in a list, and people will have a simple way to use your resolvers, and have a configuration that includes all the changes you are going to make to them over time.
 
@@ -57,13 +57,13 @@ What happens if two lists define different servers with the same name? The last 
 
 In order to prevent this, a prefix can be prepended to all the names of a list.
 
-For example, if `prefix` is set to `main` and that list includes a resolver called `example`, the name `main-example` should be used as the `resolver_names` value instead of `example`.
+For example, if `prefix` is set to `main` and that list includes a resolver called `example`, the name `main-example` should be used as the `server_names` value instead of `example`.
 
 As implied by the previous statement, multiple lists can be used simultaneously. They just need to have different names (`[source.xyz]`).
 
 The `refresh_delay` and `prefix` properties are optional.
 
-Manually downloading the files is not recommended, but if you have a good reason to do so, just remove the `urls` property. Downloaded files will still be cache files, and will expire after `refresh_delay` hours. If this is not what you want, either make sure to download updates regularily, or bump `refresh_delay` up.
+Manually downloading the files is not recommended, but if you have a good reason to do so, just remove the `urls` property. Downloaded files will still be cache files, and will expire after `refresh_delay` hours. If this is not what you want, either make sure to download updates regularly, or bump `refresh_delay` up.
 
 ## Filters
 
@@ -113,12 +113,12 @@ server_names = []
 require_dnssec = true
 ```
 
-`maria` will not be used even if found in the sources, because it doesn't support DNSSEC.
+`libredns` will not be used even if found in the sources, because it doesn't support DNSSEC.
 
 But adding explicit names instead of letting the proxy find the fastest among all choices automatically:
 
 ```toml
-server_names = ['maria', 'maria-ipv6']
+server_names = ['libredns']
 ```
 
 will use the listed set of resolvers, no matter what the filters are.
@@ -128,7 +128,7 @@ will use the listed set of resolvers, no matter what the filters are.
 No matter what features they support, one or more servers can also be excluded from automatic selection:
 
 ```toml
-disabled_server_names = ['galland', 'galland-ipv6']
+disabled_server_names = ['cloudflare', 'cloudflare-ipv6']
 ```
 
 ## Where to find more sources?

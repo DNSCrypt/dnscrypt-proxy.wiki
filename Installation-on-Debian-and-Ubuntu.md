@@ -159,13 +159,13 @@ sudo nano /etc/systemd/resolved.conf
 
 Locate the `[Resolve]` section. There should be a line like the following:
 
-```toml
+```ini
 #DNS=
 ```
 
 Replace it with:
 
-```toml
+```ini
 DNS=127.0.0.1
 ```
 

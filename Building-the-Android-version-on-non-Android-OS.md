@@ -1,6 +1,6 @@
 There are some extra steps to take before you can successfully build the Android version of dnscrypt-proxy on Linux or Windows. Following the [main guide](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Building-from-source) only will not work.
 
-First download and extract the [Android NDK r15c](https://github.com/android-ndk/ndk/wiki#r15c) (r16b gives a warning with arm64 binaries, see [ndk #602](https://github.com/android-ndk/ndk/issues/602)).
+First download and extract the [Android NDK r15c](https://github.com/android-ndk/ndk/wiki#r15c) (r16b gives a warning with arm64 binaries, see [ndk #602](https://github.com/android/ndk/issues/602)).
 
 Android-ndk-r18-beta2 and later can build for API 16. On previous versions, use `-D__ANDROID_API__=19`.
 

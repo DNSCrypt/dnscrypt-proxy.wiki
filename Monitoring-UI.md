@@ -30,7 +30,7 @@ privacy_level = 1
 - `enable_query_log`: Set to `true` to show recent queries in the UI (works for `privacy_level < 2`)
 - `privacy_level`: Controls the level of detail shown in the UI
   - `0`: Show all details including client IPs
-  - `1`: Anonymize client IPs (default)
+  - `1`: Anonymize client IPs
   - `2`: Aggregate data only (no individual queries or domains shown)
 - `max_query_log_entries`: Maximum number of recent query log entries to keep in memory.
   Helps control memory usage on high-traffic servers (default: `100`)
@@ -65,7 +65,6 @@ The Monitoring UI provides several useful features:
 - **Query Log**: Recent DNS queries with response details (when `enable_query_log = true`)
 - **Server Status**: Information about connected DNS servers and their performance
 - **Cache Status**: Details about the DNS cache utilization
-- **Resolver Selection**: View and customize resolver selection
 
 ## Performance Impact
 

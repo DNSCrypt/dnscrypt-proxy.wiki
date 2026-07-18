@@ -51,9 +51,3 @@ Ref: https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions#Tools.
     Turn on your query log (`query_log` section), and then check the logs, to make sure:
     1. Queries for the first row passes. There must be 1 query passes for each column.
     2. And other rows **all** fails. Disable those servers passed but should fail.
-
-## Known `disabled_server_names`
-
-```
-disabled_server_names = ['plan9dns-fl', 'plan9dns-fl-ipv6', 'plan9dns-mx', 'plan9dns-mx-ipv6', 'plan9dns-nj', 'plan9dns-nj.ipv6', 'plan9dns-fl-doh', 'plan9dns-fl-doh-ipv6', 'plan9dns-mx-doh', 'plan9dns-mx-doh-ipv6', 'plan9dns-nj-doh', 'plan9dns-nj-doh-ipv6']
-```

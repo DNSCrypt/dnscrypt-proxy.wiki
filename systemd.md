@@ -188,7 +188,7 @@ sudo systemctl daemon-reload
 
 # Edit DNSCrypt-Proxy configuration file, next add
 # the IP address and port number ('IP:port' format)
-# to the `listen_address` option, e.g. '127.0.0.1:53'.
+# to the `listen_addresses` option, e.g. '127.0.0.1:53'.
 # ----------------------------------------------------
 sudo mousepad /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 
@@ -213,10 +213,8 @@ systemctl status dnscrypt-proxy.service
 
 ## UPDATE for v2.0.45
 for setting up v2.0.45 with systemd (tested on linuxmint 18.3 & linuxmint 19.3):
-remove line with `dnscrypt-proxy-resolvconf` from dnscrypt-proxy.socket from the instruction above, change in the dnscrypt-proxy.toml 2 lines to `listen =['127.0.0.1:53']` and  `ipv6_servers = false` and set appropriate cache and log directories (i.e. /var/cache/dnscrypt-proxy and /var/log/dnscrypt-proxy), disable and delete dnscrypt-proxy-resolvconf.service from the systemctl, delete file `/lib/systemd/system/dnscrypt-proxy-resolvconf.service` and reboot. 
+remove line with `dnscrypt-proxy-resolvconf` from dnscrypt-proxy.socket from the instruction above, change in the dnscrypt-proxy.toml 2 lines to `listen_addresses = ['127.0.0.1:53']` and  `ipv6_servers = false` and set appropriate cache and log directories (i.e. /var/cache/dnscrypt-proxy and /var/log/dnscrypt-proxy), disable and delete dnscrypt-proxy-resolvconf.service from the systemctl, delete file `/lib/systemd/system/dnscrypt-proxy-resolvconf.service` and reboot.
 
 --
 
 Are you familiar with systemd? Please update this Wiki page with relevant information!
-
-

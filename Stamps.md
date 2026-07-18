@@ -211,7 +211,6 @@ DNS stamps are known to be used in the following applications:
 - [dnscrypt-wrapper](https://github.com/cofyc/dnscrypt-wrapper)
 - [encrypted-dns-server](https://github.com/DNSCrypt/encrypted-dns-server)
 - [simple dnscrypt](https://github.com/instantsc/SimpleDnsCrypt)
-- [dnscloak](https://apps.apple.com/us/app/dnscloak-dnscrypt-doh-client/id1330471557)
 - [yourfriendlydns](https://github.com/softwareengineer1/YourFriendlyDNS)
 - [adguard](https://adguard.com)
 - [nextdns](https://www.nextdns.io)
@@ -220,7 +219,7 @@ DNS stamps are known to be used in the following applications:
 
 ### Servers lists as DNS stamps
 
-- [Quad9 resolvers list](https://www.quad9.net/quad9-resolvers.md)
+- [Quad9 resolvers list](https://quad9.net/dnscrypt/quad9-resolvers.md)
 - [CleanBrowsing DNSCrypt](https://cleanbrowsing.org/dnscrypt) and [DoH](https://cleanbrowsing.org/dnsoverhttps) servers
 - [Public resolvers list](https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md)
 - [OpenNIC resolvers list](https://download.dnscrypt.info/resolvers-list/v3/opennic.md)

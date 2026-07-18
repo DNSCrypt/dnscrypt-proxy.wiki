@@ -39,7 +39,7 @@ git clone --depth=1 https://github.com/DNSCrypt/dnscrypt-proxy src
 
 ### 4. Set environment variables
 
-`GOOS` and `GOARCH` don't need to be set if you're only building for your current OS install, they're already set to the right values (see `go env  GOOS GOARCH`). Otherwise, possible values can be found [here](https://github.com/golang/go/blob/master/src/go/build/syslist.go). You may also want to set `GOARM` when using `GOARCH=arm`, see [GoArm wiki](https://github.com/golang/go/wiki/GoArm).
+`GOOS` and `GOARCH` don't need to be set if you're only building for your current OS install, they're already set to the right values (see `go env GOOS GOARCH`). Otherwise, run `go tool dist list` to list supported `GOOS/GOARCH` pairs. You may also want to set `GOARM` when using `GOARCH=arm`, see [GoArm wiki](https://github.com/golang/go/wiki/GoArm).
 
 ```sh
 # Windows
