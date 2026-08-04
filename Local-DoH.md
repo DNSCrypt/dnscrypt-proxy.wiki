@@ -98,6 +98,7 @@ Next, type `about:config` in the URL bar, search for `trr` and make the followin
 - Set `network.dns.echconfig.enabled` to `true`
 - Set `network.dns.use_https_rr_as_altsvc` to `true`
 - Set `network.security.esni.enabled` to `true` (deprecated)
+- Set `network.trr.allow-rfc1918` to `true` (if you use cloaking or forwarding rules which return private addresses like 192.168.0.0/16)
 - Restart Firefox
 
 You can finally check if the Firefox+Cloudflare ECH experiment is enabled [here](https://www.cloudflare.com/ssl/encrypted-sni/) (don't pay attention to the "Secure DNS" column, the green mark will only be shown when using Cloudflare). Note that this test page was built for ESNI and doesn't yet detect ECH.
