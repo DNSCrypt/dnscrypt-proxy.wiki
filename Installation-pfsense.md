@@ -55,7 +55,8 @@ To make proper use of dnscrypt-proxy, you'll likely want to configure the regula
 Assuming that Unbound is in use (referred to as *DNS Resolver* in the pfSense UI), this can be done by putting something like this in *Services* -> *DNS Resolver* -> *Custom options* (make sure that the IP and port numbers correspond to what you configured in `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml`):
 
 ```
-do-not-query-localhost: no
+server:
+  do-not-query-localhost: no
 
 forward-zone:
   name: "."
