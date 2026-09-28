@@ -1,1 +1,0 @@
-https://github.com/DNSCrypt/dnscrypt-proxy.wiki.git
