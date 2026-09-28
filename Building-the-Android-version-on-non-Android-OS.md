@@ -4,7 +4,7 @@ First download and extract the [Android NDK r15c](https://github.com/android-ndk
 
 Android-ndk-r18-beta2 and later can build for API 16. On previous versions, use `-D__ANDROID_API__=19`.
 
-Now create the standalone toolchain. You'll need to install python if you don't have it already.
+Now create the standalone toolchain. You'll need to install Python if you don't have it already.
 
 ```sh
 # Set paths for the extracted ndk and standalone toolchain install
@@ -26,9 +26,9 @@ python $MAKE_TOOLCHAIN --arch x86_64 --install-dir $INSTALL_DIR/x86_64
 python $MAKE_TOOLCHAIN --arch x86    --install-dir $INSTALL_DIR/x86
 ```
 
-**The next steps should be done during step 4 of the main guide, they are extra environment variables that need to be set**.
+**The next steps should be done during step 4 of the main guide; they set extra environment variables.**
 
-Add the standalone NDK executables to path. Again, omit any archs you don't need. `NDK_STANDALONE` should be the full path to `INSTALL_DIR` from the previous step.
+Add the standalone NDK executables to the path. Again, omit any architectures you don't need. `NDK_STANDALONE` should be the full path to `INSTALL_DIR` from the previous step.
 
 ```sh
 # Windows (PowerShell)
@@ -46,7 +46,7 @@ PATH=$PATH:$NDK_STANDALONE/x86_64/bin
 PATH=$PATH:$NDK_STANDALONE/x86/bin
 ```
 
-Then set the the compile commands to the standalone NDK clang. This must be set for each different arch you build (i.e for each `go build` command).
+Then set the compile commands to the standalone NDK clang. This must be set for each different architecture you build (that is, for each `go build` command).
 
 ```sh
 # Windows (PowerShell)

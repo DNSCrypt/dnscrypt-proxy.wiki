@@ -40,7 +40,7 @@ file = 'nx.log'
 
 can be used to log queries that were sent by clients to domains that don't exist.
 
-Such queries can be due to obsolete software, misconfigured software, or even by malware trying to call home. They are important to review from time to time.
+Such queries can be due to obsolete software, misconfigured software, or malware trying to call home. They are important to review from time to time.
 
 ## Blocked names
 
@@ -92,7 +92,7 @@ Instead of being directly stored to a file, logs can be pushed to named pipes:
 mkfifo /tmp/query.log.pipe
 ```
 
-Check that it is be writable by the user `dnscrypt-proxy` will be running as.
+Check that it is writable by the user that `dnscrypt-proxy` will run as.
 
 Then, configure `dnscrypt-proxy` to write to that pipe instead of an actual file:
 
@@ -110,7 +110,7 @@ They can also be transformed to different formats. For example, the following sh
 exec cut -f1,3- /tmp/query.log.pipe >> /tmp/query.log.noips
 ```
 
-All log produced by `dnscrypt-proxy`, including blocked queries and nonexistent domains can be redirected to other applications that way.
+All logs produced by `dnscrypt-proxy`, including blocked queries and nonexistent domains, can be redirected to other applications that way.
 
 ## IP address encryption and obfuscation
 

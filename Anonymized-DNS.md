@@ -12,11 +12,11 @@ Anonymized DNS prevents servers from learning anything about client IP addresses
 
 ## How does it work?
 
-Instead of directly reaching a server, that is one of the public resolvers, an Anonymized DNS client encrypts the query for the final server, but sends it to a relay.
+Instead of directly reaching a server that is one of the public resolvers, an Anonymized DNS client encrypts the query for the final server but sends it to a relay.
 
 The relay doesn't know the secret key, and cannot learn anything about the content of the query. It can only blindly forward the query to the DNS recursive resolver, the only server that can decrypt it.
 
-The DNS resolver itself receives a connection from the relay, not from the actual client. So the only IP address it knows about is the IP of the relay, making it impossible to map queries to clients
+The DNS resolver itself receives a connection from the relay, not from the actual client. So the only IP address it knows about is the IP of the relay, making it impossible to map queries to clients.
 
 ## Anonymized DNSCrypt
 
@@ -36,7 +36,7 @@ Anonymization only works with DNSCrypt servers. If you need to use DoH servers, 
 
 Enabling both DoH and DNSCrypt servers in your configuration is totally fine, but DoH traffic will not be anonymized.
 
-The configuration file includes an `[anonymized_dns]` defining a set of "routes". A route describes how to reach a server via a relay.
+The configuration file includes an `[anonymized_dns]` section defining a set of "routes". A route describes how to reach a server via a relay.
 
 ```toml
 [anonymized_dns]
@@ -60,7 +60,7 @@ These are relays. A list of relays can be found in the [`relays.md`](https://git
 
 So, neither the servers nor `dnscrypt-proxy` chooses what relays will be used to reach a server. You are in control.
 
-You probably want relays and the servers they relay to to be operated by different entities. If you want to minimized latency, choose relays and servers that are close from a network perspective. If you feel paranoid, choose relays and servers in different countries. You decide.
+You probably want relays and the servers they relay to to be operated by different entities. If you want to minimize latency, choose relays and servers that are close from a network perspective. If you feel paranoid, choose relays and servers in different countries. You decide.
 
 As many routes as needed can be defined. And each server can use a different set of relays:
 
@@ -78,7 +78,7 @@ If a resolver also acts as a relay, it's possible to use its regular stamp inste
 
 A wildcard (`*`) can be used instead of a server name in order to apply a set of relays to all servers. Only use this if you have `server_names` defined, with a small set of servers that don't overlap with relays.
 
-A wildcard can also be used as a relay (`via=["*"]`). In that case, the proxy will automatically choose the relays, selecting them by trying to avoid relays and servers to be on the same network.
+A wildcard can also be used as a relay (`via=["*"]`). In that case, the proxy will automatically choose the relays, selecting them by trying to avoid relays and servers that are on the same network.
 
 ## Caveats
 
@@ -137,7 +137,7 @@ skip_incompatible = true
 
 With the above configuration, there is no possibility to use a server and a relay operated by the same entities, which is very important from a privacy point of view. Also, the `skip_incompatible` option skips resolvers incompatible with anonymization instead of using them directly (cf. the `example-dnscrypt-proxy.toml` file) when set to `true`.
 
-After applying above changes, restart the `dnscrypt-proxy` service and check the logs and/or status - there should be the following information:
+After applying the above changes, restart the `dnscrypt-proxy` service and check the logs and/or status. There should be the following information:
 
 ```
 [NOTICE] Anonymized DNS: routing everything via [anon-cs-fr anon-scaleway-ams]

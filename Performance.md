@@ -41,7 +41,7 @@ The proxy has a built-in DNS cache, that keeps responses to recent queries in me
 
 The first time a query is made, a network exchange is required. But the second time the same query is made, if the response is still valid, it will be immediately sent from memory.
 
-This improves resiliency against network failure, drastically reduces latency, and enhances privacy as less queries will be sent to 3rd party servers.
+This improves resilience against network failures, drastically reduces latency, and enhances privacy because fewer queries are sent to third-party servers.
 
 The cache is enabled by default (`cache = true`), and has a couple knobs you can turn:
 

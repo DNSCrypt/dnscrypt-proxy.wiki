@@ -1,4 +1,4 @@
-(DNSCloak from the App Store provides dnscrypt-proxy2 and it can be ran on a non-jailbroken device. You may consider it a better use of your time to look at that first. However, its dnscrypt-proxy binary only supports 64-bit devices.)
+(DNSCloak from the App Store provides dnscrypt-proxy2 and can be run on a non-jailbroken device. You may consider it a better use of your time to look at that first. However, its dnscrypt-proxy binary only supports 64-bit devices.)
 
 ### Things that should be pointed out:
 
@@ -19,7 +19,7 @@
 
 ### Installing needed programs
 
-1. Install XCode from the App Store. Run it after installation so that it can make system changes as necessary
+1. Install Xcode from the App Store. Run it after installation so that it can make system changes as necessary.
 
 2. Install the [Xcode Command Line Tools](https://developer.apple.com/downloads/)
 
@@ -103,11 +103,11 @@ go build -ldflags="-s -w" -o $GOPATH/$GOOS-$GOARCH/dnscrypt-proxy
 
 6. Place the dnscrypt-proxy binary onto the target iOS device
 
-If all went well, $GOPATH/$GOOS-$GOARCH/dnscrypt-proxy should contain built dnscrypt-proxy for your device. `scp` etc. it over to the phone or tablet.
+If all went well, $GOPATH/$GOOS-$GOARCH/dnscrypt-proxy should contain the dnscrypt-proxy binary built for your device. Use `scp` or a similar tool to copy it to the phone or tablet.
 
 ### Adding entitlements
 
-Before the binary can be ran on your iOS device, it needs to be [signed](https://www.saurik.com/codesign.html).
+Before the binary can be run on your iOS device, it needs to be [signed](https://www.saurik.com/codesign.html).
 The following steps assume that they are being performed on the iOS device itself as root.
 
 1. Install ldid using Cydia or `apt-get`.

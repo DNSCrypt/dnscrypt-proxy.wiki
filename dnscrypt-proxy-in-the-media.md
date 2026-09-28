@@ -1,4 +1,4 @@
-### This page is designed to list some media reviews and guides which is directly related to the dnscrypt-proxy project. 
+### This page lists media reviews and guides that are directly related to the dnscrypt-proxy project.
 
 * [Ars Technica](https://arstechnica.com/information-technology/2018/04/how-to-keep-your-isps-nose-out-of-your-browser-history-with-encrypted-dns/)
 * [ArchWiki DNSCrypt](https://wiki.archlinux.org/index.php/DNSCrypt)

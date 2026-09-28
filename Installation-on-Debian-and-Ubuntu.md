@@ -26,7 +26,7 @@ And complete the setup with a reboot.
 
 ### Ubuntu
 
-DNSCrypt-Proxy 2.x is included in Ubuntu 18.10+ repositories, install it with `sudo apt install dnscrypt-proxy`
+DNSCrypt-Proxy 2.x is included in Ubuntu 18.10+ repositories; install it with `sudo apt install dnscrypt-proxy`.
 
 ## Configuration
 
@@ -60,7 +60,7 @@ cd /etc/dnscrypt-proxy
 dnscrypt-proxy -check
 ```
 
-If should print `Configuration successfully checked`.
+It should print `Configuration successfully checked`.
 
 You can also print the list of configured resolvers with:
 
@@ -142,7 +142,7 @@ Whenever you change the configuration, the service can be restarted with the fol
 sudo dnscrypt-proxy -service restart
 ```
 
-Note that if you ever want to stop `dnscrypt-proxy` from running at boot (obviously, don't do it now as the next steps wouldn't work), type:
+Note that if you ever want to stop `dnscrypt-proxy` from running at boot (obviously, don't do it now, as the next steps would not work), type:
 
 ```sh
 sudo dnscrypt-proxy -service stop

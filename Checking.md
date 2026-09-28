@@ -1,6 +1,6 @@
 # Checking that your DNS traffic is encrypted and authenticated
 
-Once everything has been setup, in order to verify that your DNS traffic is actually encrypted and authenticated, here are a couple options
+Once everything has been set up, here are a couple of options to verify that your DNS traffic is actually encrypted and authenticated:
 
 For these tests to be relevant, `dnscrypt-proxy` (usually `127.0.0.1`) should be the only resolver configured on your system.
 
@@ -20,13 +20,13 @@ To resume execution, use the following command:
 pkill -CONT dnscrypt-proxy
 ```
 
-On Windows systems, the service can be stopped and restarted with the `service-uninstall.bat` and `service-start.bat` script, or by using the Task Manager.
+On Windows systems, the service can be stopped and restarted with the `service-uninstall.bat` and `service-start.bat` scripts, or by using Task Manager.
 
 ## Block a domain
 
 Add a [filter](Filters) to block a name that is very likely to resolve under normal circumstances.
 
-If you can't access it any more, it means that your DNS traffic is using the proxy, and is therefore encrypted. If you still do, then make sure to flush your DNS caches and restart dnscrypt-proxy service.
+If you can't access it anymore, it means that your DNS traffic is using the proxy and is therefore encrypted. If you still can, make sure to flush your DNS caches and restart the dnscrypt-proxy service.
 
 ## Enable query logging
 
@@ -46,7 +46,7 @@ sudo tcpdump -n dst port 53 and \
 The [dnsleaktest.com](https://www.dnsleaktest.com/) is a popular website to check what DNS resolvers you may be using.
 
 Note that it will only check the configuration of your web browser. Other software may be using a different DNS configuration.
-A HTTP proxy can also cause this test to return incorrect results.
+An HTTP proxy can also cause this test to return incorrect results.
 
 Below, there is an example of the Extended test, with two configured resolvers:
 
@@ -65,9 +65,9 @@ For proxy/VPN users, the first thing is you are using a proxy/VPN to visit websi
 
 Fundamental factors:
 
-1. there always will be a DNS resolver knows who (IP) is querying what (server name),
-2. you would expect it provide you a quick/nearby IP,
-3. the website always knows who (IP) is querying what (target IP, host name and resources), and they can check if the IP you connect to is the expected one based on your (proxy) IP.
+1. there will always be a DNS resolver that knows who (IP) is querying what (server name),
+2. you would expect it to provide you with a quick or nearby IP address,
+3. the website always knows who (IP) is querying what (target IP, hostname, and resources), and it can check whether the IP you connect to is the expected one based on your proxy IP.
 
 So, what's important is who this DNS resolver is. **Keeping DNS queries at the same exit node as the proxy which directly connects to the target website**, will make it most likely that you are the exit node. It is critical when you are using a proxy/VPN!
 

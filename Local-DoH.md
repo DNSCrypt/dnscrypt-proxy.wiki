@@ -11,7 +11,7 @@ openssl req -x509 -nodes -newkey rsa:2048 -days 5000 -sha256 -keyout \
   localhost.pem -out localhost.pem
 ```
 
-Generating the TLS key requires answering a couple questions (e.g. `Country Name`, `Organization Name`, `Email Address` and so on). However, answers fields can be empty or left to the default values.
+Generating the TLS key requires answering a couple of questions (for example, `Country Name`, `Organization Name`, and `Email Address`). However, the answer fields can be empty or left at their default values.
 
 Next, edit `dnscrypt-proxy.toml` configuration file, search for the `local_doh` section and uncomment the following lines:
 
@@ -23,9 +23,9 @@ cert_file = "localhost.pem"
 cert_key_file = "localhost.pem"
 ```
 
-The path to the `localhost.pem` file, should be set in the `cert_file` and `cert_key_file` options. Make sure that the file can be read by the user the `dnscrypt-proxy` service will be running as.
+The path to the `localhost.pem` file should be set in the `cert_file` and `cert_key_file` options. Make sure that the file can be read by the user that the `dnscrypt-proxy` service will run as.
 
-Now, `dnscrypt-proxy` should be restarted. With the above settings, the URL of the local DoH server would be `https://127.0.0.1:3000/dns-query`. Here is a small exception of the system logs/status:
+Now, `dnscrypt-proxy` should be restarted. With the above settings, the URL of the local DoH server would be `https://127.0.0.1:3000/dns-query`. Here is a short excerpt from the system logs/status:
 
 ```text
 [NOTICE] Now listening to https://127.0.0.1:3000/dns-query [DoH]
@@ -37,13 +37,13 @@ Now, `dnscrypt-proxy` should be restarted. With the above settings, the URL of t
 
 ## Creating your own certification
 
-Firefox allows you to bypass complain on self-signed certificates using the method described above. However, other browsers (Chrome/Chromium, Edge, Safari, etc…) prevent you from using DoH with invalid certificate.
+Firefox allows you to bypass warnings about self-signed certificates using the method described above. However, other browsers (Chrome/Chromium, Edge, Safari, etc.) prevent you from using DoH with an invalid certificate.
 
-Generally, you can make yourself a local certificate authority (CA) and validate your self-signed certificate, but this job maybe tedious and varied from systems to systems. Thanks to `mkcert`, you can facilitate this process and generate a valid certificate for usage with other browsers.
+Generally, you can create a local certificate authority (CA) and validate your self-signed certificate, but this process may be tedious and varies from system to system. With `mkcert`, you can simplify the process and generate a valid certificate for use with other browsers.
 
 - Install `mkcert` from [here](https://github.com/FiloSottile/mkcert)
-- Make yourself a local CA by running: `mkcert -install`
-- Make validated certificate for "localhost", "127.0.0.1", and "::1" by running: `mkcert localhost 127.0.0.1 ::1`
+- Create a local CA by running: `mkcert -install`
+- Create a validated certificate for "localhost", "127.0.0.1", and "::1" by running: `mkcert localhost 127.0.0.1 ::1`
 - Edit your `dnscrypt-proxy.toml` to use the generated certificate and key
 
 Restart `dnscrypt-proxy`. Now your certificate is locally valid and you can use your local DoH with Chrome and other browsers.
@@ -85,7 +85,7 @@ After having set up the `local DoH` feature as documented above, open the DoH se
 The first time, the web browser will notice that the certificate is self-signed and complain about it.
 This is expected. Click "Advanced" and "I accept the risks". This is okay, you are only going to connect to your own machine.
 
-Without the above step, TLS hanshakes will fail and `dnscrypt-proxy` will record entries such as:
+Without the above step, TLS handshakes will fail and `dnscrypt-proxy` will record entries such as:
 
 ```text
 dnscrypt-proxy[13628]: http: TLS handshake error from 127.0.0.1:38984: remote error: tls: bad certificate

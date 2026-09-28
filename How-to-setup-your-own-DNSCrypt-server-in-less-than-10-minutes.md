@@ -85,7 +85,7 @@ docker cp dnscrypt-server:/opt/encrypted-dns/etc/keys /tmp/keys
 
 This makes a copy of the containers' `key` directory into a local directory. Maybe use a safer directory than `/tmp`. Keep that copy encrypted in the safest physical location you can think about.
 
-By the way, in case you forget the public parameters users should configure in order to use your server, These can be found in the `keys/provider-info.txt` file.
+By the way, if you forget the public parameters users should configure to use your server, they can be found in the `keys/provider-info.txt` file.
 
 After having upgraded or reinstalled the image, just copy the keys back:
 

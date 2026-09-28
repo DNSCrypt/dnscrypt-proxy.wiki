@@ -16,16 +16,16 @@ In order to use `systemd` sockets, and only these, the `listen_addresses` option
 listen_addresses = []
 ```
 
-While using socket activation, following warnings are expected and can be safely ignored:
+While using socket activation, the following warnings are expected and can be safely ignored:
 
 ```
 systemd[1]: dnscrypt-proxy.socket: TCP_NODELAY failed: Protocol not available
 systemd[1]: dnscrypt-proxy.socket: TCP_DEFER_ACCEPT failed: Protocol not available
 ```
 
-They happen because systemd tries to apply TCP only options for UDP socket. This shouldn't affect functionality.
+They occur because systemd tries to apply TCP-only options to a UDP socket. This should not affect functionality.
 
-If `DynamicUser=yes` option is enabled in `systemd` service then you may need to adjust log and cache files paths in `dnscrypt-proxy.toml`. Those should be put under `/var/log/dnscrypt-proxy/` and `/var/cache/dnscrypt-proxy/` accordingly (create those folders if needed).
+If the `DynamicUser=yes` option is enabled in the `systemd` service, you may need to adjust the log and cache file paths in `dnscrypt-proxy.toml`. Put them under `/var/log/dnscrypt-proxy/` and `/var/cache/dnscrypt-proxy/`, respectively (create those directories if needed).
 
 Here are sample systemd units for a standalone installation:
 
@@ -46,9 +46,9 @@ ProtectHome=yes
 ProtectControlGroups=yes
 ProtectKernelModules=yes
 
-# Run dnscrypt-proxy as unprivileged user with
-# temporary assigned UID/GID. See man:systemd.exec
-# for more info. Requires systemd 232+.
+# Run dnscrypt-proxy as an unprivileged user with
+# a temporarily assigned UID/GID. See man:systemd.exec
+# for more information. Requires systemd 232+.
 DynamicUser=yes
 CacheDirectory=dnscrypt-proxy
 LogsDirectory=dnscrypt-proxy
@@ -103,7 +103,7 @@ WantedBy=multi-user.target
 Also=dnscrypt-proxy.socket
 ```
 
-If you would like to use use multiple interfaces, you can use multiple socket files to hook into the same service.
+If you would like to use multiple interfaces, you can use multiple socket files to connect to the same service.
 `/lib/systemd/system/dnscrypt-proxy-lo.socket`:
 ```
 [Unit]
@@ -134,8 +134,8 @@ Wants=nss-lookup.target
 Wants=dnscrypt-proxy-resolvconf.service
 
 [Socket]
-# use the values from ifconfig to uncomment and fill in the appropriate values for
-# the 'BindToDevice', 'ListenStream', and 'ListenDatagram' fields
+# Use the values from ifconfig to uncomment and fill in the appropriate values for
+# the 'BindToDevice', 'ListenStream', and 'ListenDatagram' fields.
 #BindToDevice=eth0
 Service=dnscrypt-proxy.service
 #ListenStream=192.168.0.0:53
@@ -150,7 +150,7 @@ DeferAcceptSec=1
 WantedBy=sockets.target
 ```
 
-Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf`. It seems, that using following commands are also sufficient:
+Enable the services with `systemctl enable dnscrypt-proxy dnscrypt-proxy-resolvconf`. The following commands also appear to be sufficient:
 
 ```
 sudo systemctl start dnscrypt-proxy.socket
@@ -163,18 +163,18 @@ sudo systemctl enable dnscrypt-proxy.service
 
 ### Disable systemd socket activation
 
-In order to use DNSCrypt-Proxy but without systemd socket activation, User should consider various pros and cons. For example, main Developer - Mr Frank Denis suggests to not using systemd socket at all. On the other hand, some Users express their own opinions, saying that systemd socket activaction is a better choice (for more informations, please check **[1]** - there are various threads about systemd and socket activation etc.)
+Before using DNSCrypt-Proxy without systemd socket activation, consider the advantages and disadvantages. For example, lead developer Frank Denis recommends not using systemd sockets at all. On the other hand, some users consider systemd socket activation a better choice (for more information, see **[1]**, which contains various threads about systemd and socket activation).
 
-Anyway, disabling systemd socket activation is relative simple, not to say trivial. Below, there is a short  "description" with comments and various commands used to achieve this goal. (Please note, that **mousepad** is a simple text editor. Everything depends on User preferences - just use your favorite application/editor).
+Disabling systemd socket activation is relatively simple, if not trivial. The following short description includes comments and commands to achieve this goal. (Please note that **mousepad** is a simple text editor. Use your preferred application or editor.)
 
 ```sh
 # Stop and disable socket units (it seems,
-# that using `masking` option is not needed).
+# that using the `mask` command is not needed).
 # -------------------------------------------
 sudo systemctl stop dnscrypt-proxy.socket
 sudo systemctl disable dnscrypt-proxy.socket
 
-# Edit and comment all systemd socket related options
+# Edit and comment out all systemd socket-related options
 # (e.g. `#Also=dnscrypt-proxy.socket`) found in both files.
 # ---------------------------------------------------------
 sudo mousepad /lib/systemd/system/dnscrypt-proxy.service
@@ -182,12 +182,12 @@ sudo mousepad /lib/systemd/system/dnscrypt-proxy-resolvconf.service
 
 # Reload the systemd configuration manager to make
 # the new changes available (NOTE: this command should
-# be used every time user modify the `.service` files).
+# be used every time the user modifies the `.service` files).
 # -----------------------------------------------------
 sudo systemctl daemon-reload
 
-# Edit DNSCrypt-Proxy configuration file, next add
-# the IP address and port number ('IP:port' format)
+# Edit the DNSCrypt-Proxy configuration file, then add
+# the IP address and port number (in 'IP:port' format)
 # to the `listen_addresses` option, e.g. '127.0.0.1:53'.
 # ----------------------------------------------------
 sudo mousepad /etc/dnscrypt-proxy/dnscrypt-proxy.toml
@@ -196,24 +196,24 @@ sudo mousepad /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 # -------------------------------
 sudo systemctl restart dnscrypt-proxy.service
 
-# Check if everything is okay (there shouldn't be any
-# 'WARNING' or 'FATAL' messages and information about
+# Check that everything is working (there should be no
+# 'WARNING' or 'FATAL' messages, and the information about
 # "wiring systemd TCP/UDP sockets" should be replaced
-# with: "Now listening on TCP/UDP").
+# with "Now listening on TCP/UDP").
 # ---------------------------------------------------
 journalctl -u dnscrypt-proxy.service
 systemctl status dnscrypt-proxy.service
 ```
-**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (vide `ExecStart=` option) but it seems, that this file is not needed when systemd socket activation is disabled and there is no difference with `dnscrypt-proxy-resolvconf.service` enabled or not. A short discussion: see **[2]**.
+**NOTE**: "_dnscrypt-proxy-resolvconf.service explicitly makes use of dnscrypt-proxy.socket_" (see the `ExecStart=` option), but this file does not appear to be needed when systemd socket activation is disabled. There is no apparent difference whether `dnscrypt-proxy-resolvconf.service` is enabled or not. For a short discussion, see **[2]**.
 
 [1]. https://github.com/DNSCrypt/dnscrypt-proxy/issues?q=systemd+socket
 [2]. https://github.com/DNSCrypt/dnscrypt-proxy/issues/1394
 
 --
 
-## UPDATE for v2.0.45
-for setting up v2.0.45 with systemd (tested on linuxmint 18.3 & linuxmint 19.3):
-remove line with `dnscrypt-proxy-resolvconf` from dnscrypt-proxy.socket from the instruction above, change in the dnscrypt-proxy.toml 2 lines to `listen_addresses = ['127.0.0.1:53']` and  `ipv6_servers = false` and set appropriate cache and log directories (i.e. /var/cache/dnscrypt-proxy and /var/log/dnscrypt-proxy), disable and delete dnscrypt-proxy-resolvconf.service from the systemctl, delete file `/lib/systemd/system/dnscrypt-proxy-resolvconf.service` and reboot.
+## Update for v2.0.45
+
+To set up v2.0.45 with systemd (tested on Linux Mint 18.3 and Linux Mint 19.3), remove the `dnscrypt-proxy-resolvconf` line from `dnscrypt-proxy.socket` in the preceding instructions. In `dnscrypt-proxy.toml`, change the two lines to `listen_addresses = ['127.0.0.1:53']` and `ipv6_servers = false`, and set appropriate cache and log directories (i.e., `/var/cache/dnscrypt-proxy` and `/var/log/dnscrypt-proxy`). Disable and delete `dnscrypt-proxy-resolvconf.service` with systemctl, delete `/lib/systemd/system/dnscrypt-proxy-resolvconf.service`, and reboot.
 
 --
 

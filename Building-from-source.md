@@ -31,7 +31,7 @@ cd dnscrypt-proxy-src
 
 ### 3. Clone this repo
 
-Must be cloned into a folder called `src`.
+It must be cloned into a folder called `src`.
 
 ```sh
 git clone --depth=1 https://github.com/DNSCrypt/dnscrypt-proxy src
@@ -39,7 +39,7 @@ git clone --depth=1 https://github.com/DNSCrypt/dnscrypt-proxy src
 
 ### 4. Set environment variables
 
-`GOOS` and `GOARCH` don't need to be set if you're only building for your current OS install, they're already set to the right values (see `go env GOOS GOARCH`). Otherwise, run `go tool dist list` to list supported `GOOS/GOARCH` pairs. You may also want to set `GOARM` when using `GOARCH=arm`, see [GoArm wiki](https://github.com/golang/go/wiki/GoArm).
+`GOOS` and `GOARCH` don't need to be set if you're only building for your current OS install; they are already set to the right values (see `go env GOOS GOARCH`). Otherwise, run `go tool dist list` to list supported `GOOS/GOARCH` pairs. You may also want to set `GOARM` when using `GOARCH=arm`; see the [GoArm wiki](https://github.com/golang/go/wiki/GoArm).
 
 ```sh
 # Windows

@@ -1,6 +1,6 @@
 # DNS server sources
 
-Here are some public feeds of DNS servers lists.
+Here are some public feeds of DNS server lists.
 
 ## OpenNIC servers
 
@@ -47,11 +47,11 @@ minisign_key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
 
 ## Mirrors
 
-Mirrors of Frank Denis' lists provided by evilvibes
+Mirrors of Frank Denis' lists provided by evilvibes.
 
 Visible online here: https://dnsr.evilvibes.com
 
-Mirrors of Frank Denis' lists provided by jsDelivr
+Mirrors of Frank Denis' lists provided by jsDelivr.
 
 https://cdn.jsdelivr.net/gh/DNSCrypt/dnscrypt-resolvers@master/v3/opennic.md
 

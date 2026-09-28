@@ -1,4 +1,4 @@
-Following instruction was tested on ERLite-3 running 1.10.x EdgeOS.
+The following instructions were tested on an ERLite-3 running EdgeOS 1.10.x.
 
 # Prerequisites
 
@@ -16,7 +16,7 @@ It's safe to set system DNS for the router, even if it will be ignored by dnsmas
 ```text
 show dns forwarding nameservers
 ```
-If there are no nameservers provided via system, or there is only nameserver from your ISP, configure one:
+If there are no nameservers provided by the system, or there is only one nameserver from your ISP, configure one:
 
 ```text
 configure
@@ -27,7 +27,7 @@ save
 
 # Download pre-compiled package
 
-Login to your router with ssh. Download MIPS64 binary from [releases](https://github.com/DNSCrypt/dnscrypt-proxy/releases/latest) page (update version number):
+Log in to your router with SSH. Download the MIPS64 binary from the [releases](https://github.com/DNSCrypt/dnscrypt-proxy/releases/latest) page (update the version number):
 
 ```sh
 curl -L -o dnscrypt-proxy.tar.gz https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.17/dnscrypt-proxy-linux_mips64-2.1.17.tar.gz
@@ -39,43 +39,43 @@ Unpack the content of this archive:
 tar xzf dnscrypt-proxy.tar.gz
 ```
 
-This will create linux-mips64 folder.
-Check, if the downloaded binary is compatible with your processor:
+This will create the `linux-mips64` folder.
+Check whether the downloaded binary is compatible with your processor:
 
 ```sh
 linux-mips64/dnscrypt-proxy -version
 ```
 
-If you see version, it's all good. Otherwise, try different binary. Maybe you have ER-X, so try MIPSLE binary.
+If you see a version, it's all good. Otherwise, try a different binary. Maybe you have an ER-X, so try the MIPSLE binary.
 
 # Configure router
 
-Now is a good moment to create and edit configuration file:
+Now is a good moment to create and edit the configuration file:
 
 ```sh
 cp linux-mips64/example-dnscrypt-proxy.toml linux-mips64/dnscrypt-proxy.toml
 vi linux-mips64/dnscrypt-proxy.toml
 ```
 
-Most important part is to edit `listen_addresses`. I propose the following change:
+The most important part is to edit `listen_addresses`. I propose the following change:
 
 ```toml
 listen_addresses = ['127.0.0.1:5353']
 ```
 
-Optionally, improve performance enabling this entry:
+Optionally, improve performance by enabling this entry:
 
 ```toml
 tls_cipher_suite = [52392, 49199]
 ```
 
-When done, move whole folder to `/config/`, under new name:
+When done, move the whole folder to `/config/` under a new name:
 
 ```sh
 sudo mv linux-mips64 /config/dnscrypt-proxy
 ```
 
-Create executable script, which will reinstall and start dnscrypt-proxy after system upgrade:
+Create an executable script that will reinstall and start dnscrypt-proxy after a system upgrade:
 
 ```sh
 echo '#!/bin/sh' | sudo tee /config/scripts/post-config.d/dnscrypt.sh
@@ -85,18 +85,18 @@ echo '/config/dnscrypt-proxy/dnscrypt-proxy -service start' | sudo tee -a /confi
 sudo chmod +x /config/scripts/post-config.d/dnscrypt.sh
 ```
 
-Now you can try to start dnscrypt-proxy. Use freshly created script:
+Now you can try to start dnscrypt-proxy. Use the freshly created script:
 
 ```sh
 sudo /config/scripts/post-config.d/dnscrypt.sh
 ```
-If no error thrown, see what nameservers dnscrypt-proxy is using:
+If no error is thrown, see which nameservers dnscrypt-proxy is using:
 
 ```sh
 /config/dnscrypt-proxy/dnscrypt-proxy -list
 ```
 
-Check, if proxy is able to resolve names:
+Check whether the proxy is able to resolve names:
 
 ```sh
 /config/dnscrypt-proxy/dnscrypt-proxy -resolve dnscrypt.info
@@ -106,7 +106,7 @@ dig @localhost -p 5353 google.com
 
 You should get an answer. Refer to `/var/log/messages` for debugging.
 
-If all went well, configure router settings:
+If all went well, configure the router settings:
 
 ```text
 configure
@@ -119,19 +119,19 @@ set service dns forwarding options 'server=127.0.0.1#5353'
 set service dns forwarding options proxy-dnssec
 ```
 
-Prevent dnsmasq using your ISP's DNS (eth0 is WAN port):
+Prevent dnsmasq from using your ISP's DNS (`eth0` is the WAN port):
 
 ```text
 set interfaces ethernet eth0 dhcp-options name-server no-update
 ```
 
-Make sure dnsmasq is not using system nameserver:
+Make sure dnsmasq is not using the system nameserver:
 
 ```text
 delete service dns forwarding system 
 ```
 
-Remove dnsmasq cache, because dnscrypt-proxy caches internally and it's unnecessary to double-cache queries:
+Remove the dnsmasq cache because dnscrypt-proxy caches internally, and it's unnecessary to double-cache queries:
 
 ```text
 set service dns forwarding cache-size 0
@@ -151,24 +151,24 @@ commit
 
 # Test
 
-Check the connection. Initially, it can take a while until all your devices will react correctly.
+Check the connection. Initially, it can take a while until all your devices react correctly.
 
-Test, if there are no queries sent in "open text":
+Test whether there are no queries sent in "plain text":
 
 ```sh
 sudo tcpdump -i eth0 dst port 53 or src port 53 -n -x -X -v
 ```
 
-**Important**: make tests while using internet from devices within your local network. For comparison, run this from another session on router:
+**Important**: perform tests while using the internet from devices within your local network. For comparison, run this from another session on the router:
 
 ```sh
 sudo nslookup dnscrypt.info
 ping github.com
 ```
 
-This will produce tons of open text output, as locally run requests travel through system nameserver and are not encrypted.
+This will produce a large amount of plain-text output, as locally run requests travel through the system nameserver and are not encrypted.
 
-If nothing works, check logs in `/var/log/messages`. Revert back router DNS redirect with:
+If nothing works, check the logs in `/var/log/messages`. Revert the router DNS redirect with:
 
 ```text
 load; commit

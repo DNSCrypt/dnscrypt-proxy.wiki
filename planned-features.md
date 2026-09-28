@@ -5,4 +5,4 @@
 * Anonymized DoH
 * Local DNSSEC validation
 
-Pull requests and ideas or documentation and reviews are welcome.
+Pull requests, ideas, documentation, and reviews are welcome.
