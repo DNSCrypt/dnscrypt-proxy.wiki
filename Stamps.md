@@ -1,7 +1,7 @@
 # DNS Stamps
 
 Server stamps encode all the parameters required to connect to a secure DNS server as a single string.
-Think about stamps as QR code, but for DNS.
+Think of stamps as a QR code, but for DNS.
 
 ## Online DNS stamp calculator
 
@@ -17,7 +17,7 @@ An example list of [public secure DNS resolvers](https://github.com/DNSCrypt/dns
 - `a | b` is the result of the logical `OR` operation between `a` and `b`.
 - `len(x)` is a single byte representation of the length of `x`, in bytes. Strings don't have to be zero-terminated and do not require individual encoding.
 - `vlen(x)` is equal to `len(x)` if `x` is the last element of a set, and `0x80 | len(x)` if there are more elements in the set.
-- `LP(x)` is `len(x) || x`, i.e `x` prefixed by its length.
+- `LP(x)` is `len(x) || x`, i.e., `x` prefixed by its length.
 - `VLP(x1, x2, ...xn)` encodes a set, as `vlen(x1) || x1 || vlen(x2) || x2 ... || vlen(xn) || xn`. Since `vlen(xn) == len(xn)` (length of the last element doesn't have the high bit set), for a set with a single element, we have `VLP(x) == LP(x)`.
 - `[ Q ]` means that `Q` is optional.
 - `base64url(s)` is the URL-safe base64 encoding of `s`. None of the parameters are individually base64-encoded. Base64-encoding is only applied once, on the entire concatenation of all length-prefixed parameters.
@@ -66,7 +66,7 @@ Format:
 `addr` is the IP address of the server.
 It can be an empty string. In that case, the host name will be resolved to an IP address using another resolver.
 
-`hashi` is the SHA256 digest of one of the TBS certificate found in the validation chain,
+`hashi` is the SHA256 digest of one of the TBS certificates found in the validation chain,
 typically the certificate used to sign the resolver's certificate. Multiple hashes can
 be provided for seamless rotations.
 
@@ -75,7 +75,7 @@ The port number is optional, and is assumed to be `443` if missing.
 
 `path` is the absolute URI path, such as `/dns-query`.
 
-`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS
+`bootstrap_ipi` are the IP addresses of recommended resolvers accessible over standard DNS
 in order to resolve `hostname`. This is optional, and clients can ignore this information.
 
 ## DNS-over-TLS stamps
@@ -100,7 +100,7 @@ be provided for seamless rotations.
 `hostname` is the server host name which will also be used as a SNI name.
 The port number is optional, and is assumed to be `443` if missing.
 
-`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS
+`bootstrap_ipi` are the IP addresses of recommended resolvers accessible over standard DNS
 in order to resolve `hostname`. This is optional, and clients can ignore this information.
 
 ## DNS-over-QUIC stamps
@@ -125,7 +125,7 @@ be provided for seamless rotations.
 `hostname` is the server host name which will also be used as a SNI name.
 The port number is optional, and is assumed to be `443` if missing.
 
-`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS
+`bootstrap_ipi` are the IP addresses of recommended resolvers accessible over standard DNS
 in order to resolve `hostname`. This is optional, and clients can ignore this information.
 
 ## Oblivious DoH target stamps
@@ -151,7 +151,7 @@ Format:
 
 `0x81` is the protocol identifier for a DNSCrypt relay.
 
-addr is the IP address and port, as a string. IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]:443`.
+`addr` is the IP address and port, as a string. IPv6 strings must be included in square brackets: `[fe80::6d6d:f72c:3ad:60b8]:443`.
 
 ## Oblivious DoH relay stamps
 
@@ -177,7 +177,7 @@ The port number is optional, and is assumed to be `443` if missing.
 
 `path` is the absolute URI path, such as `/dns-query`.
 
-`bootstrap_ipi` are IP addresses of recommended resolvers accessible over standard DNS in order to resolve `hostname` and get the oDoH target public key. This is optional, and clients can ignore this information.
+`bootstrap_ipi` are the IP addresses of recommended resolvers accessible over standard DNS in order to resolve `hostname` and get the oDoH target public key. This is optional, and clients can ignore this information.
 
 ## Plain DNS stamps
 
@@ -200,7 +200,7 @@ Scopes are permitted.
 - A [Rust implementation of DNS stamps](https://github.com/jedisct1/rust-dnsstamps/)
 - [Another Rust implementation](https://github.com/LinkTed/dns-stamp-parser)
 - A [Python implementation of DNS stamps](https://github.com/chrisss404/python-dnsstamps)
-- A [Javascript implementation of DNS stamps](https://github.com/rs/node-dnsstamp)
+- A [JavaScript implementation of DNS stamps](https://github.com/rs/node-dnsstamp)
 - A [Swift implementation of DNS stamps](https://github.com/x13a/dnsstamp-swift)
 
 ### Applications
@@ -217,7 +217,7 @@ DNS stamps are known to be used in the following applications:
 - [yogadns](https://yogadns.com)
 - [Texnomic SecureDNS](https://github.com/Texnomic/SecureDNS)
 
-### Servers lists as DNS stamps
+### Server lists as DNS stamps
 
 - [Quad9 resolvers list](https://quad9.net/dnscrypt/quad9-resolvers.md)
 - [CleanBrowsing DNSCrypt](https://cleanbrowsing.org/dnscrypt) and [DoH](https://cleanbrowsing.org/dnsoverhttps) servers

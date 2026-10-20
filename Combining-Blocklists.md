@@ -14,9 +14,8 @@ Named `generate-domains-blocklist.py`, the tool requires a Python interpreter. P
 
 The script is included in the `dnscrypt-proxy` source code in the `utils` directory. It can also be downloaded directly here:
 
-- [`generate-domains-blocklist.py`](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/utils/generate-domains-blocklist/generate-domains-blocklist.py) [`(raw)`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/utils/generate-domains-blocklist/generate-domains-blocklist.py)
-- [example configuration files](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/utils/generate-domains-blocklist/domains-blocklist.conf)
-[`(raw)`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/refs/heads/master/utils/generate-domains-blocklist/domains-blocklist.conf)
+- [`generate-domains-blocklist.py`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/utils/generate-domains-blocklist/generate-domains-blocklist.py)
+- [example configuration files](https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/utils/generate-domains-blocklist/generate-domains-blocklist.py)
 
 It can be run with the `python3 generate-domains-blocklist.py` command, followed by relevant parameters.
 
@@ -43,7 +42,7 @@ optional arguments:
                         provided file name
 ```
 
-The most common usage pattern is simply from the directory where the script locates:
+The most common usage pattern is to run the script from the directory where it is located:
 
 ```sh
 python3 generate-domains-blocklist.py -o blocklist.txt
@@ -53,10 +52,10 @@ which will load its configuration from a [`domains-blocklist.conf`](https://raw.
 
 Edit that configuration file to include a combination of local (starting with `file:`) files and remote (starting with `https://`) lists.
 
-The example configuration already includes some popular sources, that you can comment or uncomment according to your needs.
+The example configuration already includes some popular sources that you can comment or uncomment according to your needs.
 
 Be aware that all 3rd party lists include false positives and obsolete entries. Using a few high-quality, well-maintained lists is always preferable to trying to create the biggest possible list.
 
-If an external source is unreachable or returns temporary errors, an existing output list will not be overwritten, so that the previous version can still be used. That behavior can be changed with the `--ignore-retrieval-failure` options.
+If an external source is unreachable or returns temporary errors, an existing output list will not be overwritten, so that the previous version can still be used. That behavior can be changed with the `--ignore-retrieval-failure` option.
 
 For automated background updates, the script can be run as a `cron` job.

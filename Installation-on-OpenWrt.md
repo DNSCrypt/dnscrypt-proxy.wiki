@@ -4,19 +4,19 @@
 * [Verifying the configuration](#verifying-the-configuration)
 
 ## Package installation
-The following instructions are for installing from the official OpenWrt repository but note that updates are at the discretion of the [package maintainer](https://github.com/openwrt/packages/tree/master/net/dnscrypt-proxy2) so the version may not always be up to date.
+The following instructions are for installing from the official OpenWrt repository, but note that updates are at the discretion of the [package maintainer](https://github.com/openwrt/packages/tree/master/net/dnscrypt-proxy2), so the version may not always be up to date.
 
 ### Using the LuCI web interface
 
 `System`  > `Software` > `Update lists...`
 
-Type `dnscrypt-proxy2` in the `Filter` box then `Install` the desired package
+Type `dnscrypt-proxy2` in the `Filter` box, then `Install` the desired package.
 
-Add `127.0.0.53` to `Network` > `DHCP and DNS` > `Forwards` > `DNS Forwards`
+Add `127.0.0.53` to `Network` > `DHCP and DNS` > `Forwards` > `DNS Forwards`.
 
 `Save & Apply`
 
-Restart `dnsmasq` in `System` > `Startup`
+Restart `dnsmasq` in `System` > `Startup`.
 
 ### Using the command line
 
@@ -30,7 +30,7 @@ uci commit dhcp
 
 ### Edit configuration
 
-Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Configuration) at  `/etc/dnscrypt-proxy2/dnscrypt-proxy.toml` e.g:
+Use `ssh` or `scp` to edit the [configuration file](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Configuration) at `/etc/dnscrypt-proxy2/dnscrypt-proxy.toml`, e.g.:
 
 ```sh
 vi /etc/dnscrypt-proxy2/dnscrypt-proxy.toml
@@ -83,9 +83,9 @@ list server '162.159.200.123' # Cloudflare
 list server '162.159.200.1'   # Cloudflare
 ```
 
-And restart the service `/etc/init.d/sysntpd restart`
+Then restart the service: `/etc/init.d/sysntpd restart`.
 
-Alternatively, if you only use DNSCrypt servers, consider the option `cert_ignore_timestamp = true` in `dnscrypt-proxy.toml`
+Alternatively, if you only use DNSCrypt servers, consider the option `cert_ignore_timestamp = true` in `dnscrypt-proxy.toml`.
 
 ### Optional: Completely disable ISP's DNS servers
 For the perfectionists, add this option to `/etc/config/network` to prevent the ISP's DNS servers from being used anywhere:
@@ -96,7 +96,7 @@ config interface 'wan'    # or 'wan6'
 ```
 ### Force LAN clients to send DNS queries to `dnscrypt-proxy`
 
-By default most clients will use the DNS server assigned by DHCP which is the device running `dnscrypt-proxy`. However there are many ways a client can bypass this with an alternative DNS server. The following firewall rules addresses some common methods.
+By default, most clients will use the DNS server assigned by DHCP, which is the device running `dnscrypt-proxy`. However, there are many ways a client can bypass this with an alternative DNS server. The following firewall rules address some common methods.
 
 Add the following rules into `/etc/config/firewall`:
 
@@ -121,7 +121,7 @@ config rule
     option proto 'tcp'
     option target 'REJECT'
 
-# Optional: Redirect queries for DNS servers running on non-standard ports. Can repeat for 9953, 1512, 54. Check https://github.com/parrotgeek1/ProxyDNS for examples.
+# Optional: Redirect queries for DNS servers running on non-standard ports. Repeat for 9953, 1512, and 54. See https://github.com/parrotgeek1/ProxyDNS for examples.
 # Warning: can break stuff, don't use this one if you run an mDNS server
 config redirect
     option name 'Divert-DNS, port 5353'
@@ -134,10 +134,10 @@ config redirect
 And reload Firewall: `/etc/init.d/firewall reload`
 
 ### Optional: Block LAN clients from using DoH servers directly
-For advanced users, you can block access to IP addresses of known DoH servers with the package [banIP](https://github.com/openwrt/packages/blob/master/net/banip/files/README.md). It has a built-in DoH blocklist or you can use the larger list by [jpgpi250](https://github.com/jpgpi250/piholemanual). Note that you must specify the DoH server(s) that you actually use in its allowlist otherwise dnscrypt-proxy will not be able to use DoH itself.
+For advanced users, you can block access to IP addresses of known DoH servers with the package [banIP](https://github.com/openwrt/packages/blob/master/net/banip/files/README.md). It has a built-in DoH blocklist, or you can use the larger list by [jpgpi250](https://github.com/jpgpi250/piholemanual). Note that you must specify the DoH servers that you actually use in its allowlist; otherwise, dnscrypt-proxy will not be able to use DoH itself.
 
 ### Optional: Use `dnscrypt-proxy` for DNS rebinding protection
-`dnsmasq` can do [DNS rebinding protection](https://openwrt.org/docs/guide-user/base-system/dhcp), but it can be useful to perform this in `dnscrypt-proxy` instead. For example, if you use a filtered DNS service like Cloudflare Security or AdGuard, responses from blocked domains are `0.0.0.0` which causes `dnsmasq` to fill the system log with `possible DNS-rebind attack detected` messages. Using `dnscrypt-proxy` keeps the system log clean and can still optionally log to a separate file (e.g. `ip-blocked.log`). Steps as follows:
+`dnsmasq` can do [DNS rebinding protection](https://openwrt.org/docs/guide-user/base-system/dhcp), but it can be useful to perform this in `dnscrypt-proxy` instead. For example, if you use a filtered DNS service like Cloudflare Security or AdGuard, responses from blocked domains are `0.0.0.0`, which causes `dnsmasq` to fill the system log with `possible DNS-rebind attack detected` messages. Using `dnscrypt-proxy` keeps the system log clean and can still optionally log to a separate file (e.g. `ip-blocked.log`). The steps are as follows:
 
 1. [Enable DNS rebinding protection](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Filters#dns-rebinding-protection) in `dnscrypt-proxy` then restart `dnscrypt-proxy`
 2. Disable DNS rebinding protection in `dnsmasq` by setting `option rebind_protection '0'` in `/etc/config/dhcp` then restart `dnsmasq`
@@ -157,11 +157,11 @@ config dnsmasq
 ```
 /etc/init.d/dnsmasq restart
 ```
-**Note:** These logs accumulate quickly so it is recommended to write to an external share or storage device as embedded devices have limited flash  write cycles and storage space.
+**Note:** These logs accumulate quickly, so it is recommended to write to an external share or storage device, as embedded devices have limited flash write cycles and storage space.
 
 ## Verifying the configuration
 
-#### Check that you are not using your ISP resolver any more:
+#### Check that you are not using your ISP's resolver anymore:
 
 ```sh
 openwrt > dnscrypt-proxy -resolve google.com
@@ -189,6 +189,6 @@ You should make sure that any reported name or IP is **NOT** associated with the
 
 If you see the ISP presence in the test results, something is wrong with the configuration, since it's bypassing your `dnscrypt-proxy` provider.
 
-The following site can check if the resolver can connect to upstream servers using IPv6 IPv6 and does DNSSEC validation: https://en.internet.nl/connection/
+The following site can check whether the resolver can connect to upstream servers using IPv6 and perform DNSSEC validation: https://en.internet.nl/connection/
 
 Cloudflare also has a web page to check that you're using their resolvers: https://www.cloudflare.com/ssl/encrypted-sni/

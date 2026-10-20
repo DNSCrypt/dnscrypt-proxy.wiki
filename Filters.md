@@ -7,7 +7,7 @@
 
 ## Introduction
 
-Filters are a powerful set of built-in features, that let you control exactly what domain names and IP addresses your application are allowed to connect to, and when.
+Filters are a powerful set of built-in features that let you control exactly which domain names and IP addresses your application is allowed to connect to and when.
 
 This can be used to block ads, trackers, malware, or anything you don't want your applications to load, or your devices to phone home to.
 
@@ -79,7 +79,7 @@ For example `www.nytimes.com` doesn't have an IP address. This is actually an al
 
 A name can be allowed even if it wouldn't have been blocked by a blocklist. Since allow lists have their own log file, this can be used to log only names matching specific patterns, without blocking them.
 
-allow lists can be useful when you use a 3rd party blocklist and you want to make sure that some domains are always accessible.
+Allow lists can be useful when you use a third-party blocklist and want to make sure that some domains are always accessible.
 
 They can also be useful if you want to blocklist `*.example.com` but still allow `api.example.com`.
 
@@ -133,7 +133,7 @@ For example,
 tue = [{after='21:00', before='7:00'}]
 ```
 
-Means that the schedule `time-to-sleep` will be active on Tuesday, from midnight to 7:00, and from 21:00 to midnight.
+This means that the schedule `time-to-sleep` will be active on Tuesday, from midnight to 7:00 and from 21:00 to midnight.
 
 Multiple time ranges can be defined for the same day:
 
@@ -151,7 +151,7 @@ For example, the following rule in a blocklist config file (i.e. `dnscrypt-block
 *.youtube.* @time-to-sleep
 ```
 
-would block Youtube only between 23:00 and 7:00.
+would block YouTube only between 23:00 and 7:00.
 
 In order to only allow access to some domains at specific times or on specific days, these domains can also be permanently blocklisted, and time-based exceptions will be defined in the allowlist.
 

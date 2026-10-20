@@ -2,7 +2,7 @@
 
 ## Installation
 
-Example with FreeBSD/amd64 and version 2.0.45. Change accordingly depending on [current version and desired architecture](https://github.com/DNSCrypt/dnscrypt-proxy/releases).
+Example using FreeBSD/amd64 and version 2.0.45. Change it according to the [current version and desired architecture](https://github.com/DNSCrypt/dnscrypt-proxy/releases).
 
 ```sh
 cd /tmp
@@ -22,7 +22,7 @@ Edit the configuration `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml` to su
 
 ## Launching dnscrypt-proxy at boot
 
-Add this script to `/usr/local/etc/rc.d/dnscrypt-proxy.sh` and set execution permissions `chmod +x /usr/local/etc/rc.d/dnscrypt-proxy.sh`
+Add this script to `/usr/local/etc/rc.d/dnscrypt-proxy.sh` and set its execution permissions with `chmod +x /usr/local/etc/rc.d/dnscrypt-proxy.sh`.
 
 ```sh
 #!/bin/sh
@@ -44,8 +44,9 @@ command_args="-p ${pidfile} -f ${procname} -config /usr/local/etc/dnscrypt-proxy
 run_rc_command "$1"
 ```
 
-Dnscrypt-proxy should now start on boot (`.sh` extension for the rc script triggers this without further integration), and is also possible to immediately start with `service dnscrypt-proxy.sh start` (stop with `service dnscrypt-proxy.sh stop`, etc).  
-Log output shows in *Status* -> *System Logs* (System/General section).
+dnscrypt-proxy should now start on boot (the `.sh` extension for the rc script triggers this without further integration), and it can also be started immediately with `service dnscrypt-proxy.sh start` (stop it with `service dnscrypt-proxy.sh stop`, etc.).
+
+Log output appears in *Status* -> *System Logs* (System/General section).
 
 
 ## Configuration of Unbound
@@ -55,7 +56,8 @@ To make proper use of dnscrypt-proxy, you'll likely want to configure the regula
 Assuming that Unbound is in use (referred to as *DNS Resolver* in the pfSense UI), this can be done by putting something like this in *Services* -> *DNS Resolver* -> *Custom options* (make sure that the IP and port numbers correspond to what you configured in `/usr/local/etc/dnscrypt-proxy/dnscrypt-proxy.toml`):
 
 ```
-do-not-query-localhost: no
+server:
+  do-not-query-localhost: no
 
 forward-zone:
   name: "."

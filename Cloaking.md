@@ -2,7 +2,7 @@
 
 Cloaking is a `HOSTS` (or `/etc/hosts`) file on steroids.  You can point to a cloaking file using the `cloaking_rules` key in the dnscrypt-proxy.toml configuration file.  
 
-An example is worth a thousands words:
+An example is worth a thousand words:
 
 ```text
 example.com 192.168.2.37
@@ -44,7 +44,7 @@ This returns the IP address of `forcesafesearch.google.com` for queries to `www.
 
 Target names are resolved and `CNAME` records are flattened. If the IP address for a target changes, the new IP will be automatically picked up.
 
-Unlike `HOSTS` files, `dnscrypt-proxy`'s cloaking module can scale to large number of rules with no significant speed penalty.
+Unlike `HOSTS` files, `dnscrypt-proxy`'s cloaking module can scale to a large number of rules with no significant speed penalty.
 
 Multiple IP entries for the same name are supported.
 

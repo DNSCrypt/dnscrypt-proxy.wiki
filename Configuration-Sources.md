@@ -1,10 +1,10 @@
 # Configuration of server sources
 
-Instead of manually adding servers to the `static` section, these can be read from lists. Human-readable lists, with nice descriptions, and the corresponding stamps.
+Instead of manually adding servers to the `static` section, you can read them from human-readable lists with descriptions and the corresponding stamps.
 
 Here is an example of such a list: https://download.dnscrypt.info/dnscrypt-resolvers/v3/public-resolvers.md
 
-Which is even more readable once rendered as Markdown: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
+It is even more readable once rendered as Markdown: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
 
 This particular list is also visible as a nice web component here: https://dnscrypt.info/public-servers
 
@@ -139,11 +139,11 @@ Feel free to update this page with your own lists if you like.
 
 ## Creating your own source
 
-The format of a list is pretty straightforward. It includes a title for the list (as a markdown title, with a single leading `#` character), followed by a short description of what the list is all about.
+The format of a list is pretty straightforward. It includes a title for the list (as a Markdown title, with a single leading `#` character), followed by a short description of what the list is all about.
 
 Including ways to contact the maintainer is a good idea.
 
-Then, each resolver starts with a name (a markdown subtitle, starting with two leading `#` characters), followed by a free-form description.
+Then, each resolver starts with a name (a Markdown subtitle, starting with two leading `#` characters), followed by a free-form description.
 
 Really, you can include whatever you want here. But one thing the description must include is the stamp. It will be automatically parsed by the proxy to associate it to the server name.
 
@@ -151,7 +151,7 @@ If you use the [dnscrypt server Docker image](https://github.com/DNSCrypt/dnscry
 
 If you use some other server software, you can use the [DNS stamp calculator](https://stamps.dnscrypt.info) to compute it. This works both for DNSCrypt and DNS-over-HTTPS.
 
-Finally, the resulting list need to be signed with [Minisign](https://jedisct1.github.io/minisign/), which is way easier to use than PGP, and produces very short keys and signatures.
+Finally, the resulting list needs to be signed with [Minisign](https://jedisct1.github.io/minisign/), which is much easier to use than PGP and produces very short keys and signatures.
 
 For security purposes, `dnscrypt-proxy` will not accept lists that are not signed.
 

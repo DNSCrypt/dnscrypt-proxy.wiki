@@ -8,9 +8,9 @@ There are two mutually exclusive ways to start `dnscrypt-proxy`: either with sys
 
 # Socket Activation
 
-**Note**: Make sure to edit your `/etc/dnscrypt-proxy/dnscrypt-proxy.toml` accordingly (use an empty set for your `listen_addresses`, aka. `listen_addresses = [ ]`).
+**Note**: Make sure to edit your `/etc/dnscrypt-proxy/dnscrypt-proxy.toml` accordingly (use an empty set for your `listen_addresses`, i.e., `listen_addresses = [ ]`).
 
-Activate & start the systemd socket (defaults to port 53 for ipv4), which will automatically start the service:
+Activate and start the systemd socket (defaults to port 53 for IPv4), which will automatically start the service:
 
 ```sh
 systemctl enable --now dnscrypt-proxy.socket
@@ -20,7 +20,7 @@ systemctl enable --now dnscrypt-proxy.socket
 
 **Note**: Make sure to edit your `/etc/dnscrypt-proxy/dnscrypt-proxy.toml` accordingly (setup `listen_addresses`).
 
-Enable & start the systemd service directly, without using socket activation:
+Enable and start the systemd service directly, without using socket activation:
 
 ```sh
 systemctl enable --now dnscrypt-proxy.service

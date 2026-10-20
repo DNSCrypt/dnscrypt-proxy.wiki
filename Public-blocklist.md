@@ -63,4 +63,4 @@ Based on various sources and custom denylists/extensions that have been optimize
 
 https://github.com/EnergizedProtection/block#%EF%B8%8E-packs
 
-Consolidates several reputable filters, and merges them into couple of protection packs with duplicates and dead/inactive domains removed. Use **Domains** format.
+Consolidates several reputable filters and merges them into a couple of protection packs with duplicates and inactive domains removed. Use the **Domains** format.

@@ -2,7 +2,7 @@
 
 Note: these instructions are for users familiar with the command line.
 
-An alternative to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https://github.com/instantsc/SimpleDnsCrypt) or [YogaDNS](https://yogadns.com) (not opensource) instead.
+An alternative to using `dnscrypt-proxy` on Windows is [Simple DNSCrypt](https://github.com/instantsc/SimpleDnsCrypt) or [YogaDNS](https://yogadns.com) (not open source).
 
 ## Overview
 
@@ -10,7 +10,7 @@ An alternative to use `dnscrypt-proxy` on Windows is via [Simple DNSCrypt](https
 
 Launch `PowerShell` with elevated privileges. `cmd` is similar.
 
-### Step 2: download and run dnscrypt-proxy
+### Step 2: Download and run dnscrypt-proxy
 
 Download dnscrypt-proxy here: [dnscrypt-proxy binaries](https://github.com/DNSCrypt/dnscrypt-proxy/releases).
 
@@ -52,7 +52,7 @@ Does it look like it started properly? If not, try to find out why. Here are som
 
 No errors? Amazing!
 
-### Step 3: change the system DNS settings
+### Step 3: Change the system DNS settings
 
 If dnscrypt-proxy is running, hit `Control` and `C` (or `Control` and `Break`) in the terminal window to stop it. And then to launch the server in an extra window, run:
 ```PowerShell
@@ -85,7 +85,7 @@ Hit `Control` and `C` in the `dnscrypt-proxy` terminal window when you need to s
 
 Are you satisfied? Good, let's jump to step 5!
 
-### Step 5: install the proxy as a system service
+### Step 5: Install the proxy as a system service
 
 Hit `Control` and `C` in the `dnscrypt-proxy` terminal window to stop the proxy.
 
@@ -139,13 +139,13 @@ Want to completely delete that thing?
 
 It's totally fine.
 
-For advanced users, CLI interface will give you many real time information. Combined with other utils, you can minimize the CMD window to system tray. Recommendations:
+For advanced users, the CLI interface provides much real-time information. Combined with other utilities, you can minimize the CMD window to the system tray. Recommendations:
 * https://github.com/plastovicka/HotkeyP
 * https://github.com/fcFn/traymond
 
 Ref: [A software that puts any application to the system tray](https://www.reddit.com/r/software/comments/mskgvn/a_software_that_puts_any_application_to_the/)
 
-For normal users, you can run the proxy in totally hidden mode, using 3rd party launchers or scripts. For example, save the following code as `dnscrypt-proxy.bat` beside `dnscrypt-proxy.exe`, and then run it.
+For normal users, you can run the proxy in a totally hidden mode using third-party launchers or scripts. For example, save the following code as `dnscrypt-proxy.bat` beside `dnscrypt-proxy.exe`, and then run it.
 
 ```bat
 @echo off

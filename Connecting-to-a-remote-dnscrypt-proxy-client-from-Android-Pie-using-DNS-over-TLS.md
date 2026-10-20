@@ -1,12 +1,12 @@
-Since Android Pie supports configurable **DNS-over-TLS** it is very easy to redirect DNS queries from smartphone to your own server running dnscrypt-proxy (with your own blacklists, whitelists, timeblocks, adblocking etc.). No additional app is required.
+Since Android Pie supports configurable **DNS-over-TLS**, it is very easy to redirect DNS queries from a smartphone to your own server running dnscrypt-proxy (with your own blocklists, allowlists, time blocks, ad blocking, etc.). No additional app is required.
 
 You will need:
 
-* server with dnscrypt-proxy of course
-* nginx with stream modules ( build with _--with-stream_, _--with-stream_ssl_module_ options)
-* open port 853
+* a server with dnscrypt-proxy, of course
+* nginx with stream modules (built with _--with-stream_ and _--with-stream_ssl_module_ options)
+* an open port 853
 
-Just add this snippet to nginx.conf
+Just add this snippet to `nginx.conf`:
 
 ```
 stream {
@@ -33,4 +33,4 @@ stream {
 
 Restart nginx.
 
-In Android Pie go to **Settings--Network--Advanced--Private DNS** and add the name of your server. This setting will persists for Wifi and Mobile connections.
+In Android Pie, go to **Settings--Network--Advanced--Private DNS** and add the name of your server. This setting will persist for Wi-Fi and mobile connections.

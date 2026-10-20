@@ -1,20 +1,20 @@
 # DNSSEC on Windows
 
-What is DNSSEC?
+## What is DNSSEC?
 
-[DNSSEC](https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions) is a DNS record extension that delivers digital signatures of the answers. By checking the digital signature, a DNS resolver is able to check if the information is identical (i.e. unmodified and complete) to the information published by the zone owner and served on an authoritative DNS server.
+[DNSSEC](https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions) is a DNS extension that delivers digital signatures with DNS answers. By checking the digital signature, a DNS resolver can verify that the information is identical (i.e., unmodified and complete) to the information published by the zone owner and served by an authoritative DNS server.
 
-DNSSEC does not provide confidentiality of data, not encrypted. It takes up a portion of the limited space of the UDP DNS packets, that increases the failure probability as over the limit.
+DNSSEC does not provide confidentiality; DNS queries and responses are not encrypted. It uses a portion of the limited space in UDP DNS packets, increasing the probability of failure when the packet size exceeds the limit.
 
 ## Unfortunate limits
 
-It seems that all Windows do not support DNSSEC and cannot validate DNSSEC themselves. They use a "security-aware" stub resolver that is able to differentiate between secure and non-secure responses by a recursive name server.
+Windows does not support DNSSEC validation. It uses a "security-aware" stub resolver that can distinguish between secure and non-secure responses from a recursive name server.
 
-So, **Windows can only work together with a trusted DNS server that is using DNSSEC to get DNSSEC capability.**
+Therefore, **Windows must use a trusted DNS server that supports DNSSEC validation to benefit from DNSSEC.**
 
-Ref: https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions#Tools. Even Windows Server 2012, it can support DNSSEC only acting as a server, but not a client.
+Reference: https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions#Tools. Even Windows Server 2012 supports DNSSEC only when acting as a server, not as a client.
 
-## How to config
+## Configuration
 
 1. Turn on the filter
 
@@ -23,9 +23,9 @@ Ref: https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions#Tools.
     require_dnssec = true
     ```
 
-2. If you use a [backup server](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-Windows#optional-configure-a-backup-server), ensure it is also using DNSSEC.
+2. If you use a [backup server](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation-Windows#optional-configure-a-backup-server), ensure that it also supports DNSSEC.
 
-3. Some servers support DNSSEC but don't use it by default. They use it only when you request. So, choose those use DNSSEC by default, or disable those don't.
+3. Some servers support DNSSEC but do not use it by default. They use it only when requested. Choose servers that use DNSSEC by default, or disable the ones that do not.
 
     ```
     # Server names chosen to use
@@ -35,9 +35,9 @@ Ref: https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions#Tools.
     disabled_server_names = []
     ```
 
-    For some people, choose some servers to use is easier.
+    For some people, choosing specific servers is easier.
 
-    How to decide `disabled_server_names`? Take https://dnscheck.tools/ for example:
+    How do you choose `disabled_server_names`? Take https://dnscheck.tools/ as an example:
 
     |  | ECDSA P-256 | ECDSA P-384 | Ed25519 |
     | - | - | - | - |
@@ -49,5 +49,5 @@ Ref: https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions#Tools.
     `12345678` represents your client ID.
 
     Turn on your query log (`query_log` section), and then check the logs, to make sure:
-    1. Queries for the first row passes. There must be 1 query passes for each column.
-    2. And other rows **all** fails. Disable those servers passed but should fail.
+    1. Queries for the first row pass. There must be one successful query for each column.
+    2. Queries for all other rows fail. Disable any servers that pass but should fail.

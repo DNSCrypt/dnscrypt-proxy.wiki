@@ -4,7 +4,7 @@
 
 ### Step 1 - Get a root shell
 
-Launch the `Terminal` application located in `/Applications/Utilities` folder, or any third-party terminal, to get a command-line prompt.
+Launch the `Terminal` application located in the `/Applications/Utilities` folder, or any third-party terminal, to get a command-line prompt.
 
 Type the following command to get a root shell:
 
@@ -12,17 +12,17 @@ Type the following command to get a root shell:
 sudo -s
 ```
 
-_Type your system password, Terminal shows a new prompt. Just if you need to do so, you can go back to the previous prompt by typing `exit` then hit return._
+_Type your system password; Terminal shows a new prompt. If you need to do so, you can go back to the previous prompt by typing `exit`, then pressing Return._
 
 ### Step 2 - Download and run dnscrypt-proxy in Terminal
 
 Download the macOS version, `dnscrypt-proxy-macos-#.##.tar.gz`, from [dnscrypt-proxy binaries](https://github.com/DNSCrypt/dnscrypt-proxy/releases/latest).
 
-Extract it wherever you want, it can be in your home folder, in `/Applications` folder, or wherever you want, really.
+Extract it wherever you want; it can be in your home folder, in the `/Applications` folder, or wherever you want, really.
 
 _It is totally possible to have the executable file in one place, the configuration files in another place, the cache files elsewhere and the log files yet somewhere else.
 
-But if this is the first time you install the software, and you don't have any good reasons to makes things more complicated than they should be, just keep everything in the same directory.
+But if this is the first time you install the software, and you don't have any good reasons to make things more complicated than they should be, just keep everything in the same directory.
 
 At least to start with, and to ensure that everything works as expected.
 
@@ -37,24 +37,24 @@ In Terminal, go to the folder where you just extracted it using the `cd` command
 cd /Users/bob/dnscrypt-proxy
 ```
 
-The `ls -l` command should list a dozen of files, among which you must see `dnscrypt-proxy` and `example-dnscrypt-proxy.toml`.
+The `ls -l` command should list a dozen files, including `dnscrypt-proxy` and `example-dnscrypt-proxy.toml`.
 
-Create the required configuration file using the provided example file, pay attention to type its name correctly:
+Create the required configuration file using the provided example file; pay attention to typing its name correctly:
 
 ```sh
 cp example-dnscrypt-proxy.toml dnscrypt-proxy.toml
 ```
 
-Be sure to be in the dnscrypt-proxy folder, where you have extracted it, and type the following command to start its installation:
+Be sure to be in the dnscrypt-proxy folder where you extracted it, then type the following command to start it:
 
 ```sh
 ./dnscrypt-proxy
 ```
 
-A dozen of `[Notification]` lines appear during the installation.
+A dozen `[Notification]` lines appear during the installation.
 At the end, the prompt will not come back if dnscrypt-proxy is running.
 
-_If and only if, you need to get the prompt back, type `ctrl-C` to stop dnscrypt-proxy in Terminal.
+_If and only if you need to get the prompt back, type `ctrl-C` to stop dnscrypt-proxy in Terminal.
 To restart it, while it's not yet installed as a system service, just type the previous command here above._
 
 Does it look like it started properly?
@@ -89,7 +89,7 @@ You can always remove that later when everything will work fine._
 
 Select each IP, one after another, and click on the `-` button to remove all of them from the `DNS Servers` list.
 
-When the list is empty, click on the `+` button and enter exactly this IP `127.0.0.1`
+When the list is empty, click the `+` button and enter exactly this IP: `127.0.0.1`.
 
 Click on the `OK` button.
 
@@ -133,7 +133,7 @@ Are you satisfied? Good, let's install it permanently.
 
 Hit `ctrl-C` in the dnscrypt-proxy Terminal window to be sure to stop the proxy.
 
-To register it as a system service, you must still have root privileges, type:
+To register it as a system service, you must still have root privileges. Type:
 
 ```sh
 ./dnscrypt-proxy -service install
@@ -148,7 +148,7 @@ If it does not report any errors, your macOS version is compatible with the buil
 
 Let's install it as a permanent background service!
 
-_If you stop or uninstall dnscrypt-proxy service, be sure to restore/have IP(s) of `DNS Servers` in macOS `System Preferences - Network` panel - `DNS` tab! For example, 1.1.1.1 and/or 8.8.8.8. will make it._
+_If you stop or uninstall the dnscrypt-proxy service, be sure to restore or have IP addresses for `DNS Servers` in the macOS `System Preferences - Network` panel's `DNS` tab. For example, 1.1.1.1 and/or 8.8.8.8 will do._
 
 _These commands apply only to dnscrypt-proxy running as a service!_
 
@@ -208,7 +208,7 @@ Restart the service, type
 
 First, check that you are using the latest version!
 
-Then, verify that your configuration file is using correct values, that there is no typing errors,...
+Then, verify that your configuration file is using the correct values and that there are no typing errors.
 
 Also verify that you have not defined an 'impossible/blocking' configuration, carefully read the Configuration chapter in this manual.
 
@@ -220,9 +220,9 @@ During the installation, [Little Snitch](https://www.obdev.at/products/littlesni
 
 `dnscrypt-proxy wants to connect to ... on UDP/TCP port ...`
 
-You must 'Allow' them 'Forever' to run dnscrypt-proxy without problem.
+You must 'Allow' them 'Forever' to run dnscrypt-proxy without problems.
 
-As dnscrypt-proxy service file is not signed, Little Snitch warns you that it might be a 'Suspicious process', it is normal, no need to worry! Always download dnscrypt-proxy from github.com, and if you are paranoid, check it with [Minisign](https://jedisct1.github.io/minisign/) tool and/or build it yourself.
+As the dnscrypt-proxy service file is not signed, Little Snitch warns you that it might be a 'Suspicious process'. This is normal; there is no need to worry. Always download dnscrypt-proxy from github.com, and if you are concerned, check it with the [Minisign](https://jedisct1.github.io/minisign/) tool and/or build it yourself.
 
 **— Drive Pulse**
 

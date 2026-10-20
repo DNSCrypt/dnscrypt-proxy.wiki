@@ -1,4 +1,4 @@
-# Automatic Update For Linux
+# Automatic Updates for Linux
 
 The script below will check to see if dnscrypt-proxy needs updating by comparing the installed version with the latest git version.
 
@@ -8,26 +8,26 @@ Tested on: Ubuntu 18.04
 
 ## Requirements
 
-This script requires `dnscrypt-proxy` to be installed as a service using,`./dnscrypt-proxy -service install` and for `dnscrypt-proxy` to be installed in `/opt/dnscrypt-proxy`.
+This script requires `dnscrypt-proxy` to be installed as a service using `./dnscrypt-proxy -service install` and to be installed in `/opt/dnscrypt-proxy`.
 
 _(optional)_ Install [Minisign](https://jedisct1.github.io/minisign/) to verify downloaded update.
 
 ## Configuration
 
-Initially make sure all the above requirements are met.
+First, make sure all the preceding requirements are met.
 
-Then to get this script to automatically run add this as a cron job under `root` using `sudo crontab -e` but, change the file path to the file path the script is saved.
+To run this script automatically, add it as a cron job for `root` using `sudo crontab -e`, replacing the file path with the path where you saved the script.
 
-Run `sudo crontab -e` in terminal. If running for the first time, it would ask you to choose an editor. nano is the recommended one.
+Run `sudo crontab -e` in a terminal. If you are running it for the first time, it will ask you to choose an editor. Nano is recommended.
 
 Enter this command in a new line:
 `0 */12 * * * /path/dnscrypt-proxy-update.sh`
 
-replace `path` with where you saved the dnscrypt-proxy-update.sh file.
+Replace `path` with the location where you saved the `dnscrypt-proxy-update.sh` file.
 
 This script needs to be run as `root`.
 
-It assumes that you are running Linux on an `x86_64` CPU. Change `linux` and `x86_64` in the `PLATFORM` and `CPU_ARCH` variables respectivly to the actual platform you are running if it is different (for example, on a Raspberry Pi, it should probably be `linux_arm` instead of `linux_x86_64`).
+It assumes that you are running Linux on an `x86_64` CPU. If you use a different platform, change `linux` and `x86_64` in the `PLATFORM` and `CPU_ARCH` variables, respectively (for example, on a Raspberry Pi, it should probably be `linux_arm` instead of `linux_x86_64`).
 
 ```sh
 #! /bin/sh
@@ -108,7 +108,7 @@ if [ "$local_version" != "$remote_version" ]; then
   Update
   exit $?
 else
-  echo "[INFO] No updated needed."
+    echo "[INFO] No update needed."
   exit 0
 fi
 ```

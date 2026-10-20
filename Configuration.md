@@ -70,13 +70,13 @@ The two commented lines can be ignored, or even deleted. We're going to add thes
   stamp = 'sdns://AgUAAAAAAAAAAAAOZG5zLmdvb2dsZS5jb20NL2V4cGVyaW1lbnRhbA'
 ```
 
-A DNS Stamp is a string that encodes all the required parameters to connect to a server. Its IP address and/or name, the protocol to use, some cryptographic keys and other information.
+A DNS stamp is a string that encodes all the required parameters to connect to a server: its IP address and/or name, the protocol to use, some cryptographic keys, and other information.
 
 And the `[static]` section maps names to stamps, i.e. defines how to connect to a server given its name.
 
-That `[static]` section include as many name definitions as you like.
+That `[static]` section includes as many name definitions as you like.
 
-Now, `dnscrypt-proxy` will start, and connect to `exampledns`. Which, as defined by the stamp, happens to be Google here, but this is just an illustration.
+Now, `dnscrypt-proxy` will start and connect to `exampledns`, which the stamp defines as Google in this illustration.
 
 Another server name, `exampledns2`, has been defined, but it is not being used yet. This is something we can do by changing the `server_names` property to:
 
@@ -84,7 +84,7 @@ Another server name, `exampledns2`, has been defined, but it is not being used y
 server_names = ['exampledns', 'exampledns2']
 ```
 
-`dnscrypt-proxy` will automatically balance the load across both servers. Which is pretty useless in this specific example since they both correspond to the same stamp, thus the same Google service, but things become more relevant with a more diverse set of DNS providers.
+`dnscrypt-proxy` will automatically balance the load across both servers. This is not useful in this specific example because both correspond to the same stamp, and therefore the same Google service, but it becomes more relevant with a more diverse set of DNS providers.
 
 If you are running your own DNS resolver, the `static` section can be used to quickly let `dnscrypt-proxy` know how to connect to your server. The server software will either display the DNS stamp you can just copy and paste, or you can compute it using a tool such as the [Online DNS Stamp calculator](https://stamps.dnscrypt.info).
 
