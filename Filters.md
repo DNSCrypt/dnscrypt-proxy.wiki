@@ -170,33 +170,16 @@ In order to do so:
 ```sh
 # Localhost rebinding protection
 0.0.0.0
-127.*
+127.0.0.0/8
 
 # RFC1918 rebinding protection
-10.*
-172.16.*
-172.17.*
-172.18.*
-172.19.*
-172.20.*
-172.21.*
-172.22.*
-172.23.*
-172.24.*
-172.25.*
-172.26.*
-172.27.*
-172.28.*
-172.29.*
-172.30.*
-172.31.*
-192.168.*
+10.0.0.0/8
+192.168.0.0/16
 
 # Link-local address-ranges
-169.254.*
+169.254.0.0/16
+fe80::/10
 ```
-
-**Note:** Also, IPv6 link-local range `fe80::/10`, but it is not exactly represented with blocked-IP entry `fe80:*`.
 
 **Note:** Some applications like [Plex](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/) require rebinding protection to be disabled for local clients to be detected correctly. Instead of disabling it globally, you can allow the relevant domain(s). In the case of Plex, add `plex.direct` to `allowed-names.txt`. For captive portal domains, consider using the [captive portals feature](Captive-Portals) instead, which provides instant responses and works during proxy startup.
 
