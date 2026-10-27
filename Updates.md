@@ -68,17 +68,14 @@ Update() {
 
   echo '[INFO] Initiating update of DNSCrypt-proxy'
 
-  (
-    set -e
-    tar xz -C "$workdir" -f "$workdir/$download_file" ${PLATFORM}-${CPU_ARCH}/dnscrypt-proxy
-    mv -f "${INSTALL_DIR}/dnscrypt-proxy" "${INSTALL_DIR}/dnscrypt-proxy.old"
-    mv -f "${workdir}/${PLATFORM}-${CPU_ARCH}/dnscrypt-proxy" "${INSTALL_DIR}/"
-    chmod u+x "${INSTALL_DIR}/dnscrypt-proxy"
-    cd "$INSTALL_DIR"
-    ./dnscrypt-proxy -check
-    ./dnscrypt-proxy -service install 2>/dev/null || :
+  tar xz -C "$workdir" -f "$workdir/$download_file" ${PLATFORM}-${CPU_ARCH}/dnscrypt-proxy &&
+    mv -f "${INSTALL_DIR}/dnscrypt-proxy" "${INSTALL_DIR}/dnscrypt-proxy.old" &&
+    mv -f "${workdir}/${PLATFORM}-${CPU_ARCH}/dnscrypt-proxy" "${INSTALL_DIR}/" &&
+    chmod u+x "${INSTALL_DIR}/dnscrypt-proxy" &&
+    cd "$INSTALL_DIR" &&
+    ./dnscrypt-proxy -check && ./dnscrypt-proxy -service install 2>/dev/null || : &&
     ./dnscrypt-proxy -service restart || ./dnscrypt-proxy -service start
-  )
+
   updated_successfully=$?
 
   rm -Rf "$workdir"
