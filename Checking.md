@@ -43,7 +43,7 @@ sudo tcpdump -n dst port 53 and \
 
 ## Using 3rd party tools
 
-The [dnsleaktest.com](https://www.dnsleaktest.com/) is a popular website to check what DNS resolvers you may be using.
+[dnsleaktest.com](https://www.dnsleaktest.com/) is a popular website to check what DNS resolvers you may be using.
 
 Note that it will only check the configuration of your web browser. Other software may be using a different DNS configuration.
 An HTTP proxy can also cause this test to return incorrect results.

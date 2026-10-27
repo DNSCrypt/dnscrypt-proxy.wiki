@@ -111,7 +111,7 @@ Does it look like it started properly? If not, try to find out why. Here are som
 * `not found ELF - not found - Syntax error: ")" unexpected` or something similar: you didn't download the correct file for your operating system and CPU.
 * `listen udp 127.0.0.1:53: bind: permission denied`: you are not using a root shell (see step 1). Use `sudo -s` to get one. Or `su` if `sudo` doesn't exist on your system.
 * `listen udp 127.0.0.1:53: bind: address already in use`: something is already listening to the DNS port. Maybe something else, maybe a previous instance of dnscrypt-proxy that you didn't stop before starting a new one. Go back to step 2 and try again.
-* `dnscrypt-proxy.socket: TCP_NODELAY failed: Protocol not available`: Those warnings are expected when using systemd socket activation and can be safely ignored. They happen because systemd tries to apply TCP only options for UDP socket. This shouldn't affect functionality.
+* `dnscrypt-proxy.socket: TCP_NODELAY failed: Protocol not available`: Those warnings are expected when using systemd socket activation and can be safely ignored. They happen because systemd tries to apply TCP-only options for a UDP socket. This shouldn't affect functionality.
 * `dnscrypt-proxy.socket: TCP_DEFER_ACCEPT failed: Protocol not available`: ditto.
 * `systemctl failed`: you jumped the gun and didn't follow the instructions above.
 * `<something about IPv6 not being available>`: edit `dnscrypt-proxy.toml` and remove `, [::1]:53` from `listen_addresses`.

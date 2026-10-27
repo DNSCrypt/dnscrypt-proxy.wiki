@@ -83,7 +83,7 @@ Allow lists can be useful when you use a third-party blocklist and want to make 
 
 They can also be useful if you want to blocklist `*.example.com` but still allow `api.example.com`.
 
-To avoid foot-shooting, allow lists are only applied to the query name, not to all the aliases it may resolve to.
+To avoid foot shooting, allow lists are only applied to the query name, not to all the aliases it may resolve to.
 
 ## Public blocklists
 

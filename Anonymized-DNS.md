@@ -84,7 +84,7 @@ A wildcard can also be used as a relay (`via=["*"]`). In that case, the proxy wi
 
 Relaying is currently incompatible with `cisco`, as this resolver doesn't correctly implement DNSCrypt yet, and doesn't support large queries.
 
-For each server, a random relay from the set is chosen when servers are ranked, and then holds for a period. The cycle period is [cert_refresh_delay](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options#how-the-list-of-servers-is-populated). Per request relay randomization is too hard to measure the route quality, that may break the `lb_strategy` quality.
+For each server, a random relay from the set is chosen when servers are ranked, and then holds for a period. The cycle period is [cert_refresh_delay](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options#how-the-list-of-servers-is-populated). Per-request relay randomization is too hard to measure route quality, which may break the `lb_strategy` quality.
 
 ## Protocol
 
