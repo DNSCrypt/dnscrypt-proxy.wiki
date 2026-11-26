@@ -33,7 +33,7 @@ Multiple comma-separated IP addresses can be specified:
 example.com 192.168.2.1,192.168.2.2
 ```
 
-They will be tried in random order.
+Each query is sent to one of them, picked at random.
 
 ## Forwarding through the configured proxy
 
@@ -114,6 +114,23 @@ As an alternative to an IP address, the special keyword `$DHCP` can be used in o
 example.com  $DHCP
 example2.com 192.168.1.0,$DHCP,$BOOTSTRAP
 ```
+
+## When a server doesn't answer
+
+Servers in a rule are tried from left to right:
+
+```text
+example.com 192.168.1.1,$BOOTSTRAP
+```
+
+If `192.168.1.1` doesn't respond, or says the name doesn't exist, the bootstrap resolvers are asked instead.
+
+The last server on the line always has the final word.
+If it doesn't respond either, the query fails, and the application can try again later.
+
+An earlier "this name doesn't exist" answer is not used, because that server may simply not know about the name.
+
+When several IP addresses are listed, they act as a single server: one of them is picked at random for each query.
 
 ## Forwarding and caching
 
