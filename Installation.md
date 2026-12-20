@@ -69,17 +69,39 @@ should return one of the chosen DNS servers instead of your ISP's resolver.
 
 ### Verification of downloaded files
 
-Pre-compiled binaries can be verified with [Minisign](https://jedisct1.github.io/minisign/):
+Pre-compiled binaries can be verified with [Minisign](https://jedisct1.github.io/minisign/).
 
-(warning: long line, that may require horizontal scrolling if you use a large font. Make sure to copy the whole of it; the last characters are `jB5`)
+Starting with version 2.1.22, archives are signed twice.
+
+The `.minisig2` file contains a post-quantum signature, which requires Minisign 2.0 or later.
+
+The `.minisig` file contains a signature made with the previous key, which any version of Minisign can check.
+
+Older releases only have a `.minisig` file, so use the previous key for them.
+
+Run `minisign -v` to see which version you have, then download the matching signature file into the same directory as the archive.
+
+With Minisign 2.0 or later, use the new key:
+
+(warning: long line, that may require horizontal scrolling if you use a large font. Make sure to copy the whole of it; the last characters are `cgo`)
+
+```sh
+minisign -Vm dnscrypt-proxy-*.tar.gz -P U0xEFacXPpRifXgj4wjpv5ao9T5cdkYn9jzCY+GVFEjphrXWXgBARcgo
+```
+
+Minisign picks the `.minisig2` file next to the archive on its own.
+
+If it reports `Unsupported signature algorithm`, your version of Minisign is too old.
+
+Upgrade it, or use the previous key instead (the last characters are `jB5`):
 
 ```sh
 minisign -Vm dnscrypt-proxy-*.tar.gz -P RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5
 ```
 
-On Windows, archives are ZIP files, not `.tar.gz` files, so use `dnscrypt-proxy-*.zip` in the command above.
+On Windows, macOS and Android, archives are ZIP files, not `.tar.gz` files, so use `dnscrypt-proxy-*.zip` in the commands above.
 
-The public key can also be obtained using a (DNSSEC-signed) DNS query:
+The previous public key can also be obtained using a (DNSSEC-signed) DNS query:
 
 ```sh
 dig txt dnscrypt-proxy.key.dnscrypt.info.

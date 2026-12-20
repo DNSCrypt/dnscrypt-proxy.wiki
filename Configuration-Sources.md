@@ -38,7 +38,7 @@ The example configuration file includes a `sources` section:
   [sources.'public-resolvers']
   urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md', 'https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md']
   cache_file = 'public-resolvers.md'
-  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  minisign_key = 'U0zhu61xblqoK2a1r2tjANyXlfw0R8D1n7ab3K3QIEjwnLgO2rvlBDCh'
   refresh_delay = 72
   prefix = ''
 ```
@@ -49,7 +49,13 @@ This declares a source named `public-resolvers`, for a list that can be download
 
 `minisign_key` is a public key, used to verify that the content is legitimate. Lists can thus be served from any location, even from an untrusted ISP: `dnscrypt-proxy` will immediately detect and reject something that has been tampered with.
 
-In order to do so, a second file is automatically downloaded; its name is identical to the one containing the list, with a `.minisig` suffix, and this is a signature that only whoever maintains the list can create.
+In order to do so, a second file is automatically downloaded, and this is a signature that only whoever maintains the list can create.
+
+Its name is identical to the one containing the list, with a `.minisig2` suffix if the key starts with `U0` (a post-quantum key), or a `.minisig` suffix if it starts with `RW`.
+
+Post-quantum keys require dnscrypt-proxy 2.1.22 or later.
+
+The lists maintained by the dnscrypt-proxy project are signed with both kinds of keys, so older versions can keep using the previous key: `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`.
 
 `refresh_delay` is optional and controls how frequently the proxy will check if an update is available. Be nice with web server operators and don't set something crazy here. `72` (hours) is fine.
 
@@ -151,7 +157,29 @@ If you use the [dnscrypt server Docker image](https://github.com/DNSCrypt/dnscry
 
 If you use some other server software, you can use the [DNS stamp calculator](https://stamps.dnscrypt.info) to compute it. This works both for DNSCrypt and DNS-over-HTTPS.
 
-Finally, the resulting list needs to be signed with [Minisign](https://jedisct1.github.io/minisign/), which is much easier to use than PGP and produces very short keys and signatures.
+Finally, the resulting list needs to be signed with [Minisign](https://jedisct1.github.io/minisign/), which is much easier to use than PGP and produces very short keys.
+
+With Minisign 2.0 or later, create a post-quantum key pair once:
+
+```sh
+minisign -G
+```
+
+The public key it prints is the one to share as `minisign_key`.
+
+Then sign the list every time it changes:
+
+```sh
+minisign -Sm my-list.md
+```
+
+This creates `my-list.md.minisig2`, which has to be published next to the list.
+
+Post-quantum keys require dnscrypt-proxy 2.1.22 or later.
+
+If your list should also work with older versions, create an Ed25519 key pair with `minisign -G -E`, sign the list a second time with `minisign -S -E -m my-list.md`, and publish the resulting `.minisig` file as well.
+
+Users of older versions then set `minisign_key` to that Ed25519 public key.
 
 For security purposes, `dnscrypt-proxy` will not accept lists that are not signed.
 

@@ -12,6 +12,10 @@ This script requires `dnscrypt-proxy` to be installed as a service using `./dnsc
 
 _(optional)_ Install [Minisign](https://jedisct1.github.io/minisign/) to verify downloaded update.
 
+With Minisign 2.0 or later, the script checks the post-quantum signature.
+
+With older versions, it falls back to the previous key.
+
 ## Configuration
 
 First, make sure all the preceding requirements are met.
@@ -34,13 +38,14 @@ It assumes that you are running Linux on an `x86_64` CPU. If you use a different
 
 INSTALL_DIR="/opt/dnscrypt-proxy"
 LATEST_URL="https://api.github.com/repos/DNSCrypt/dnscrypt-proxy/releases/latest"
-DNSCRYPT_PUBLIC_KEY="RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5"
+DNSCRYPT_PUBLIC_KEY="U0xEFacXPpRifXgj4wjpv5ao9T5cdkYn9jzCY+GVFEjphrXWXgBARcgo"
+DNSCRYPT_LEGACY_PUBLIC_KEY="RWTk1xXqcTODeYttYMCMLo0YJHaFEHn7a3akqHlb/7QvIQXHVPxKbjB5"
 PLATFORM="linux"
 CPU_ARCH="x86_64"
 
 Update() {
   workdir="$(mktemp -d)"
-  download_url="$(curl -sL "$LATEST_URL" | grep dnscrypt-proxy-${PLATFORM}_${CPU_ARCH}- | grep browser_download_url | head -1 | cut -d \" -f 4)"
+  download_url="$(curl -sL "$LATEST_URL" | grep dnscrypt-proxy-${PLATFORM}_${CPU_ARCH}- | grep browser_download_url | grep '\.tar\.gz"' | head -1 | cut -d \" -f 4)"
   echo "[INFO] Downloading update from '$download_url'..."
   download_file="dnscrypt-proxy-update.tar.gz"
   curl --request GET -sL --url "$download_url" --output "$workdir/$download_file"
@@ -53,8 +58,16 @@ Update() {
   fi
 
   if [ -x "$(command -v minisign)" ]; then
-    curl --request GET -sL --url "${download_url}.minisig" --output "$workdir/${download_file}.minisig"
-    minisign -Vm "$workdir/$download_file" -P "$DNSCRYPT_PUBLIC_KEY"
+    minisign_major="$(minisign -v | sed -n 's/^minisign \([0-9]*\)\..*/\1/p')"
+    if [ "${minisign_major:-0}" -ge 2 ]; then
+      public_key="$DNSCRYPT_PUBLIC_KEY"
+      sig_suffix="minisig2"
+    else
+      public_key="$DNSCRYPT_LEGACY_PUBLIC_KEY"
+      sig_suffix="minisig"
+    fi
+    curl --request GET -sL --url "${download_url}.${sig_suffix}" --output "$workdir/${download_file}.${sig_suffix}"
+    minisign -Vm "$workdir/$download_file" -P "$public_key"
     valid_file=$?
 
     if [ $valid_file -ne 0 ]; then
